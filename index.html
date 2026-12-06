@@ -7,6 +7,9 @@
 <meta name="description" content="山本卓立のポートフォリオ。早稲田大学大学院 会計研究科。会計 × AI × 統計。">
 <meta name="theme-color" content="#07080D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://takuto-yamamoto.github.io/homepage/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"山本卓立","alternateName":"Yamamoto Takuto","url":"https://takuto-yamamoto.github.io/homepage/","affiliation":{"@type":"CollegeOrUniversity","name":"早稲田大学大学院 会計研究科","alternateName":"Waseda University Graduate School of Accountancy"},"sameAs":["https://github.com/takuto-yamamoto"],"knowsAbout":["管理会計","統計学","機械学習","因果推論"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="山本卓立 — Yamamoto Takuto">
 <meta property="og:description" content="会計 × AI × 統計。早稲田大学大学院 会計研究科。夜の机から、研究とプロジェクトを紹介します。">
@@ -16,9 +19,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://takuto-yamamoto.github.io/homepage/assets/og.jpg">
+<link rel="preload" href="assets/fonts/serif-jp-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-jp-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/serif-jp-300.woff2) format("woff2")}@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/serif-jp-400.woff2) format("woff2")}@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/sans-jp-300.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-300.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/cormorant-400.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 400;font-display:swap;src:url(assets/fonts/cormorant-300i.woff2) format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/dmmono-300.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-500i.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:600 700;font-display:swap;src:url(assets/fonts/barlow-600i.woff2) format("woff2")}</style>
 <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=DM+Mono:wght@300&family=Barlow+Condensed:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js" crossorigin>
@@ -55,7 +59,8 @@ a{color:var(--mist)}
 body.nogl #gl{display:none}
 body.nogl{background:radial-gradient(ellipse 70% 55% at 55% 40%,rgba(46,91,255,.28),transparent 70%),var(--ink)}
 #loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;transition:opacity .8s .2s}
-#loader svg{width:min(260px,55vw);height:auto;fill:var(--mist);animation:rev 1.8s cubic-bezier(.65,0,.25,1) both}
+#loader .ld{display:flex;flex-direction:column;align-items:center;gap:22px}#loader svg{width:min(260px,55vw);height:auto;fill:var(--mist);animation:rev 1.8s cubic-bezier(.65,0,.25,1) both}
+#lp{font:300 11px "DM Mono",monospace;letter-spacing:.24em;color:rgba(232,236,245,.55);min-width:12ch;text-align:center}
 #loader.done{opacity:0;pointer-events:none}
 @keyframes rev{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .ui{position:fixed;z-index:10;transition:opacity .5s,transform .6s cubic-bezier(.65,0,.25,1)}
@@ -68,7 +73,13 @@ body.nogl{background:radial-gradient(ellipse 70% 55% at 55% 40%,rgba(46,91,255,.
 .title p{margin:6px 0 0;font-size:13px;color:var(--dim)}
 body.open .title{opacity:0;pointer-events:none;transform:translateY(-8px)}
 </style>
-<div id="loader" aria-hidden="true"><svg viewBox="0 0 1168 560"><use href="#emblem"/></svg></div>
+<div id="loader" aria-hidden="true"><div class="ld"><svg viewBox="0 0 1168 560"><use href="#emblem"/></svg><span id="lp">LOADING</span></div></div>
+<script>
+/* rough loading progress from the resources the page needs (3D modules, animation library, fonts) */
+(function(){ var need = 21, got = 0, el = document.getElementById('lp'); if(!('PerformanceObserver' in window) || !el) return;
+  try{ new PerformanceObserver(function(list){ list.getEntries().forEach(function(e){ if(/three|gsap|woff2|fonts\.g/.test(e.name)) got++; });
+    el.textContent = 'LOADING ' + Math.min(96, Math.round(got/need*100)) + '%'; }).observe({ type:'resource', buffered:true }); }catch(e){} })();
+</script>
 <canvas id="gl" aria-label="山本卓立の机。モニター、MacBook、iPad、スピーカー、ペンが置かれている。メニューからも同じ内容を開けます。"></canvas>
 
 <header class="ui title">
@@ -108,6 +119,10 @@ body.open .menu{opacity:0;pointer-events:none;transform:translateX(-12px)}
 body.open .cal{opacity:0;pointer-events:none}
 .hint{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:rgba(232,236,245,.4)}
 body.open .hint{opacity:0}
+.touchhint{left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);display:flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(10,13,22,.82);border:1px solid var(--line);font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+.touchhint i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgba(92,214,255,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(92,214,255,0)}100%{box-shadow:0 0 0 0 rgba(92,214,255,0)}}
+body.thint .touchhint{opacity:1;transform:translateX(-50%)}body.open .touchhint,body.menu-open .touchhint{opacity:0}
 .tip{position:fixed;left:0;top:0;z-index:12;pointer-events:none;will-change:transform;font:600 italic 18px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#06102E;padding:2px 16px 2px 12px;background:linear-gradient(90deg,var(--cy),#A8E9FF);clip-path:polygon(3% 0,100% 0,96% 100%,0 100%);transform:translate3d(-999px,-999px,0);opacity:0;transition:opacity .2s}
 .tip.on{opacity:1}
 </style>
@@ -128,6 +143,7 @@ body.open .hint{opacity:0}
 <span class="bgm" id="bgmT">BGM — Velvet Crossing</span>
 
 </div>
+<div class="ui touchhint" id="thint" aria-hidden="true"><i></i><span class="ja">机の上のものに触れてみてください</span><span class="en">Tap things on the desk</span></div>
 <div class="ui hint"><span class="ja">机の上のものにも触れられます</span><span class="en">The desk is interactive</span></div>
 <div class="tip" id="tip"></div>
 <div class="ui cal" aria-label="今日の日付と月齢">
@@ -148,8 +164,10 @@ body.open .hint{opacity:0}
 body.open .chrome{opacity:1;pointer-events:auto}
 .mini{left:56px;top:44px;display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;padding:6px 0}
 .mini svg{width:44px;height:21px;fill:var(--mist)}.mini span{font:300 14px "Cormorant Garamond",serif;letter-spacing:.36em}
-.esc{right:48px;top:46px;min-height:40px;padding:0 16px;background:var(--glass);border:1px solid var(--line);font:300 11px "DM Mono",monospace;letter-spacing:.16em;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .3s}
-.esc:hover{border-color:var(--co2)}
+.esc{right:48px;top:42px;min-height:48px;padding:0 18px 0 14px;display:flex;align-items:center;gap:12px;background:rgba(10,13,22,.82);border:1px solid rgba(232,236,245,.5);font:400 12px "DM Mono",monospace;letter-spacing:.2em;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:background .25s,border-color .25s,color .25s}
+.esc .x{position:relative;width:18px;height:18px;flex:none}.esc .x::before,.esc .x::after{content:"";position:absolute;left:-1px;right:-1px;top:50%;height:1.5px;background:var(--cy);transform:rotate(45deg);transition:background .25s,transform .35s cubic-bezier(.65,0,.25,1)}.esc .x::after{transform:rotate(-45deg)}
+.esc .k{padding:2px 6px;border:1px solid rgba(232,236,245,.3);font-size:10px;letter-spacing:.1em;color:rgba(232,236,245,.7)}
+.esc:hover{background:var(--cy);border-color:var(--cy);color:#06102E}.esc:hover .x::before{background:#06102E;transform:rotate(135deg)}.esc:hover .x::after{background:#06102E;transform:rotate(45deg)}.esc:focus-visible{outline:1px solid var(--cy);outline-offset:4px}.esc:hover .k{color:#06102E;border-color:rgba(6,16,46,.4)}
 .panel{position:fixed;z-index:15;opacity:0;visibility:hidden;will-change:opacity,transform;transition:opacity .25s,transform .35s cubic-bezier(.65,0,.25,1),visibility 0s .35s}
 .panel.on{opacity:1;visibility:visible;transition:opacity .45s .32s,transform .6s .28s cubic-bezier(.22,1,.36,1),visibility 0s}
 .glass{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
@@ -170,7 +188,7 @@ body.open .chrome{opacity:1;pointer-events:auto}
 </style>
 <div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
 <button class="chrome mini" id="mini" aria-label="机に戻る"><svg viewBox="0 0 1168 560" aria-hidden="true"><use href="#emblem"/></svg><span>YAMAMOTO TAKUTO</span></button>
-<button class="chrome esc" id="esc" aria-label="閉じて机に戻る">CLOSE<span class="k"> — ESC</span></button>
+<button class="chrome esc" id="esc" aria-label="閉じて机に戻る"><span class="x" aria-hidden="true"></span><span>CLOSE</span><span class="k">ESC</span></button>
 
 <style>
 #p-profile{left:50%;top:50%;width:min(640px,92vw);transform:translate(-50%,-47%)}
@@ -206,18 +224,29 @@ body.open .chrome{opacity:1;pointer-events:auto}
 #p-research{left:50%;top:50%;width:min(1120px,92vw);transform:translate(-50%,-48%)}
 #p-research.on{transform:translate(-50%,-50%)}
 #p-research>.glass{padding:40px 44px 44px}
+body.scrmode #p-research{left:0;top:0;width:1200px;transform-origin:0 0;transition:opacity .5s .55s,visibility 0s .9s}
+body.scrmode #p-research.on{transition:opacity .5s .55s,visibility 0s}
+body.scrmode #p-research>.glass{height:684px;max-height:none;padding:40px 52px;background:linear-gradient(160deg,rgba(6,14,52,.78),rgba(4,8,30,.86));border:0;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:auto}
+body.scrmode #p-research h2{font-size:84px}
+body.scrmode #p-research .sub{font-size:24px}
+body.scrmode #p-research .rc h3{font-size:32px}
+body.scrmode #p-research .rc .rd{font-size:24px;line-height:1.9}
+body.scrmode #p-research .meta{font-size:17px}
+body.scrmode #p-research .figs b{font-size:56px}
+body.scrmode #p-research .lnk{font-size:21px}
+body.scrmode #p-research .tags span{font-size:16px}
 .rgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-top:1px solid var(--line)}
 .rgrid .col{border-left:1px solid var(--line);display:flex;flex-direction:column}
 .rc{padding:26px 28px 26px 0;display:flex;flex-direction:column;gap:12px}
 .rgrid .col .rc{padding-left:28px;padding-right:0}
 .rgrid .col .rc+.rc{border-top:1px solid var(--line)}
 .rc h3{margin:0;font:400 19px/1.55 "Noto Serif JP",serif;letter-spacing:.04em}
-.rc .rd{margin:0;font-size:13.5px;color:var(--dim);line-height:1.85}
 .rc .top{display:flex;gap:16px}
+.rc .rd{margin:0;font-size:13.5px;color:var(--dim);line-height:1.85}
 .org{position:relative;height:150px;margin:6px 0}
 .org svg{position:absolute;inset:0;width:100%;height:100%}
 .org span{position:absolute;transform:translateX(-50%);font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-.figs{display:flex;gap:36px;align-items:baseline}.figs b{display:block;font:300 40px/1 "Cormorant Garamond",serif;color:#fff}
+.figs{display:flex;gap:36px;align-items:baseline}.figs b{display:block;font:300 36px/1.1 "Noto Serif JP",serif;letter-spacing:.02em;color:#fff;font-variant-numeric:lining-nums}
 .tags{display:flex;gap:18px;flex-wrap:wrap}
 </style>
 <section class="panel" id="p-research" role="dialog" aria-modal="true" aria-labelledby="h-research">
@@ -264,10 +293,10 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .pl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1)}
 #p-projects.on .pl li{opacity:1;transform:none;transition-delay:calc(.45s + var(--i)*.06s)}
 .pl .f{grid-column:1/-1}
+.pl .d{grid-column:1/-1;font-size:12.5px;color:var(--dim);line-height:1.7}
 .pl .t{font:400 17px "Noto Serif JP",serif;letter-spacing:.04em}
 .pl .r{display:flex;gap:16px;align-items:baseline}
 .pl .lnk{min-height:0;border:0}
-.pl .d{grid-column:1/-1;font-size:12.5px;color:var(--dim);line-height:1.7}
 </style>
 <section class="panel" id="p-projects" role="dialog" aria-modal="true" aria-labelledby="h-projects">
 <div data-scroll class="glass">
@@ -355,7 +384,6 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 </style>
 <section class="panel" id="p-vision" role="dialog" aria-modal="true" aria-labelledby="h-vision">
 <div class="veil" aria-hidden="true"></div>
-<div class="moon" aria-hidden="true"></div>
 <div class="ln" aria-hidden="true"></div>
 <div class="st">
 <div class="hd"><span class="n">06</span><span style="font:300 20px 'Cormorant Garamond',serif;letter-spacing:.3em">VISION</span></div>
@@ -363,7 +391,7 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 <p><span class="ja">複雑化する社会の意思決定を支える専門家を目指しています。</span><span class="en">I aim to become a professional who supports decisions in an increasingly complex world.</span></p>
 <p style="margin-top:14px"><span class="ja">数字の背後にある構造を読み解き、意思決定の精度を高める仕事に携わりたい。</span><span class="en">I want to read the structure behind the numbers and sharpen the quality of decisions.</span></p>
 </div>
-<div class="pl3"><div><b>01</b><span class="ja">テクノロジー × 会計</span><span class="en">Technology × accounting</span></div><div><b>02</b><span class="ja">データ × 意思決定</span><span class="en">Data × decisions</span></div><div><b>03</b><span class="ja">USCPAで専門性を証明（公認会計士は卒業後）</span><span class="en">Proven through the USCPA (JCPA after graduation)</span></div></div>
+<div class="pl3"><div><b>01</b><span class="ja">テクノロジー × 会計</span><span class="en">Technology × accounting</span></div><div><b>02</b><span class="ja">統計 × 会計</span><span class="en">Statistics × accounting</span></div><div><b>03</b><span class="ja">USCPAで専門性を証明（公認会計士は卒業後）</span><span class="en">Proven through the USCPA (JCPA after graduation)</span></div></div>
 </section>
 
 <style>
@@ -492,6 +520,7 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
     document.querySelectorAll('.menu button').forEach(function(b){ add(b, 'click', function(){ open(b.dataset.sec); }); });
     add(q('#esc'), 'click', close); add(q('#mini'), 'click', close); add(document, 'keydown', function(e){ if(e.key === 'Escape') close(); });
     add(q('#menuBtn'), 'click', function(){ document.body.classList.toggle('menu-open'); });
+    var au = null; add(q('#snd'), 'click', function(){ if(!au){ au = new Audio('assets/bgm.mp3'); au.loop = true; } if(au.paused){ au.play().catch(function(){}); this.textContent = 'SOUND ON'; } else { au.pause(); this.textContent = 'SOUND OFF'; } });
     add(q('#ja'), 'click', function(){ document.body.classList.remove('lang-en'); }); add(q('#en'), 'click', function(){ document.body.classList.add('lang-en'); });
   }, 8000); })();
 </script>
@@ -518,12 +547,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMBLEM_D = document.querySelector('#emblem path').getAttribute('d');
 
 /* ---------- content rendered from data ---------- */
-const PROJECTS = [
-  { f:'causal-inference-tool', ja:'因果推論ツール', en:'Causal inference tool', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/causal-inference-tool' },
-  { f:'dcf-sensitivity-analysis', ja:'DCF感度分析', en:'DCF sensitivity analysis', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/dcf-sensitivity-analysis' },
-  { f:'carendy', ja:'Carendy — 在宅介護支援アプリ', en:'Carendy — home-care support app', s:'IN DEVELOPMENT' },
-  { f:'cocoris', ja:'ココリス — 東京都AIハッカソン', en:'Cocoris — Tokyo Metropolitan AI Hackathon', s:'AUG 2026' },
-  { f:'patent', ja:'日用品の新しいアイデア — 特許', en:'A new everyday-product idea — patent', s:'IN PREPARATION' } ];
+
 
 
 const pan = Array.from({length:10},(_,t)=>[Math.round(60+52*Math.cos(t*Math.PI/5)),Math.round(60+52*Math.sin(t*Math.PI/5))]).concat([[150,48],[250,30]]);
@@ -560,21 +584,26 @@ let actx = null, soundOn = false;
 function tick(f=880, d=.12){ if(!soundOn) return; try{ actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(.0001, actx.currentTime); g.gain.exponentialRampToValueAtTime(.035, actx.currentTime+.01); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+d); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+d); }catch(e){} }
 /* BGM: fetched while idle, decoded once, looped with a 2-second crossfade so the seam never clicks */
 let bgmOk = true, bgmData = null, bgmLoad = null, abuf = null, master = null, loopT = null, segs = [];
-function loadBgm(){ if(bgmLoad) return bgmLoad; bgmLoad = fetch('assets/bgm.mp3').then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { bgmData = b; }).catch(() => { bgmOk = false; }); return bgmLoad; }
-(window.requestIdleCallback || ((f) => setTimeout(f, 2500)))(() => loadBgm(), { timeout:4000 });
+const OPUS = (() => { try{ return new Audio().canPlayType('audio/webm; codecs="opus"') !== ''; }catch(e){ return false; } })();
+let bgmSrc = OPUS ? 'assets/bgm.webm' : 'assets/bgm.mp3';
+function loadBgm(){ if(bgmLoad) return bgmLoad; bgmLoad = fetch(bgmSrc).then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { bgmData = b; }).catch(() => { bgmOk = false; }); return bgmLoad; }
+const conn = navigator.connection, thrifty = !!(conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '')));
+if(!thrifty) (window.requestIdleCallback || ((f) => setTimeout(f, 2500)))(() => loadBgm(), { timeout:4000 });
 function seg(t){ const X = 2, trim = .06, dur = abuf.duration - trim*2; const src = actx.createBufferSource(), g = actx.createGain(); src.buffer = abuf; src.connect(g).connect(master);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + X); g.gain.setValueAtTime(1, t + dur - X); g.gain.linearRampToValueAtTime(0, t + dur);
   src.start(t, trim); src.stop(t + dur + .05); segs.push(src); src.onended = () => { segs = segs.filter(x => x !== src); };
   const next = t + dur - X; loopT = setTimeout(() => seg(next), Math.max(0, (next - actx.currentTime - 1.2)*1000)); }
 async function bgmOn(){ try{ actx = actx || new AudioContext(); if(actx.state === 'suspended') await actx.resume(); await loadBgm(); if(!bgmOk || !soundOn) return;
-    if(!abuf) abuf = await actx.decodeAudioData(bgmData.slice(0)); if(!soundOn) return;
+    if(!abuf){ try{ abuf = await actx.decodeAudioData(bgmData.slice(0)); }catch(err){ if(bgmSrc === 'assets/bgm.mp3') throw err; bgmSrc = 'assets/bgm.mp3'; bgmLoad = null; await loadBgm(); if(!bgmOk) return; abuf = await actx.decodeAudioData(bgmData.slice(0)); } }
+    if(!soundOn) return;
     if(!master){ master = actx.createGain(); master.gain.value = 0; master.connect(actx.destination); }
     if(!segs.length) seg(actx.currentTime + .05);
     master.gain.cancelScheduledValues(actx.currentTime); master.gain.setValueAtTime(master.gain.value, actx.currentTime); master.gain.linearRampToValueAtTime(.45, actx.currentTime + (RM ? .05 : 1.6));
     document.body.classList.add('snd-on'); }catch(e){ bgmOk = false; } }
 function bgmOff(){ document.body.classList.remove('snd-on'); if(!master) return; const t = actx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + (RM ? .05 : .8));
   setTimeout(() => { if(soundOn) return; clearTimeout(loopT); segs.forEach(x => { try{ x.stop(); }catch(e){} }); segs = []; }, 900); }
-function setSound(on){ soundOn = on; const b = $('#snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'SOUND ON' : 'SOUND OFF'; tick(1046); if(on) bgmOn(); else bgmOff(); }
+function setSound(on){ soundOn = on; const b = $('#snd'); b.setAttribute('aria-pressed', on); tick(1046);
+  if(on){ b.textContent = abuf || !bgmOk ? 'SOUND ON' : 'LOADING…'; bgmOn().then(() => { if(soundOn) b.textContent = 'SOUND ON'; }); } else { b.textContent = 'SOUND OFF'; bgmOff(); } }
 document.addEventListener('visibilitychange', () => { if(!actx || !soundOn) return; if(document.hidden) actx.suspend(); else actx.resume(); });
 $('#snd').addEventListener('click', () => setSound(!soundOn));
 function setLang(l){ document.body.classList.toggle('lang-en', l==='en'); if(typeof moon==='function') setTimeout(moon,0); document.documentElement.lang = l; $('#ja').setAttribute('aria-pressed', l==='ja'); $('#en').setAttribute('aria-pressed', l==='en'); tick(784); try{localStorage.setItem('lang',l)}catch(e){} }
@@ -802,20 +831,26 @@ canvas.addEventListener('pointermove', (e) => {
 function pick(){ if(!pDirty) return; pDirty = false; if(current || !renderer || pType !== 'mouse') return setHover(null);
   ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickables, false)[0]; setHover(hit ? keyOf(hit.object) : null, hit ? hit.object : null); }
 const tipV = new THREE.Vector3();
-function placeTip(){ if(!hoverProxy) return; const g = hoverProxy.geometry; if(!g.boundingBox) g.computeBoundingBox();
-  tipV.set(0, g.boundingBox.max.y, 0).add(hoverProxy.position).project(camera);
-  tipEl.style.transform = `translate3d(${(tipV.x+1)/2*innerWidth - 20}px,${(1-tipV.y)/2*innerHeight - 46}px,0) rotate(-7deg)`; }
+const TIP_SIDE = { monitor:['l','t'], macbook:['r','t'], ipad:['r','t'], keyboard:['l','m'], pen:['r','m'] };
+function placeTip(){ if(!hoverProxy) return; const g = hoverProxy.geometry; if(!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for(let i=0;i<8;i++){ tipV.set(i&1 ? b.max.x : b.min.x, i&2 ? b.max.y : b.min.y, i&4 ? b.max.z : b.min.z).add(hoverProxy.position).project(camera);
+    const X = (tipV.x+1)/2*innerWidth, Y = (1-tipV.y)/2*innerHeight; x0 = Math.min(x0,X); x1 = Math.max(x1,X); y0 = Math.min(y0,Y); y1 = Math.max(y1,Y); }
+  const key = hoverProxy.userData.key; const side = TIP_SIDE[key] || [hoverProxy.position.x < -.1 ? 'l' : 'r', 't'];
+  const x = side[0] === 'l' ? x0 - 10 : x1 + 10, y = side[1] === 't' ? y0 + 4 : (y0+y1)/2;
+  tipEl.style.transform = `translate3d(${x}px,${y}px,0) translate(${side[0] === 'l' ? '-100%' : '0'},${side[1] === 't' ? '-100%' : '-50%'}) rotate(-7deg)`; }
 canvas.addEventListener('pointerleave', () => setHover(null));
 canvas.addEventListener('click', (e) => {
   if(current || !renderer) return;
   mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight*2-1)); ray.setFromCamera(mouse, camera);
   const hit = ray.intersectObjects(pickables, false)[0], g = hit ? keyOf(hit.object) : null; if(!g) return;
+  touched = true; document.body.classList.remove('thint');
   const s = g.userData.sec; if(s === 'sound') return setSound(!soundOn); open(s);
 });
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 const SHOTS = {
-  profile:{ p:V(.36,1.5,.42), t:V(.36,.75,.1) }, research:{ p:V(-.12,1.07,.5), t:V(-.12,1.055,-.16) },
+  profile:{ p:V(.36,1.5,.42), t:V(.36,.75,.1) }, research:{ p:V(-.12,1.10,.70), t:V(-.12,1.05,-.16) },
   projects:{ p:V(-.5,1.0,.55), t:V(-.06,.86,0) }, apps:{ p:V(.24,1.02,.46), t:V(.42,.95,-.05) },
   'this-site':{ p:V(1.3,1.6,1.6), t:V(0,.8,0) }, vision:{ p:V(.18,1.4,1.95), t:V(-.02,.92,-.06) },
   hobbies:{ p:V(0,1.7,1.0), t:V(0,1.75,-.3) }, contact:{ p:V(-.12,1.12,.85), t:V(-.12,1.0,-.16) } };
@@ -852,6 +887,7 @@ function open(sec, fromHash){
   if(!SECS.includes(sec) || sec === current) return;
   if(current) closePanel(true);
   current = sec; lastFocus = getComputedStyle($('#menuBtn')).display !== 'none' ? $('#menuBtn') : (document.activeElement && document.activeElement !== document.body ? document.activeElement : $('.menu button[data-sec="'+sec+'"]')); setHover(null); tick(988); sweep();
+  document.body.classList.toggle('scrmode', sec==='research' && scrMode()); if(sec!=='research') $('#p-research').style.transform = '';
   document.body.classList.add('open', 'sec-'+sec);
   let shot = SHOTS[sec]; const asp = innerWidth/innerHeight;
   if(asp < 1 && ['this-site','vision','hobbies','contact'].includes(sec)){ const f = asp < .62 ? 1.8 : 1.35; shot = { p:shot.t.clone().add(shot.p.clone().sub(shot.t).multiplyScalar(f)), t:shot.t }; }
@@ -859,6 +895,7 @@ function open(sec, fromHash){
   if(sec==='this-site'){ wire(true); lights(.32,4,1,1,.4); setTimeout(() => { if(current==='this-site'){ orbit(true); $('#orbitHint').classList.add('on'); } }, RM?0:1250); }
   else if(sec==='vision') lights(.04,.3,.12,.4,1.5);
   else if(sec==='hobbies') lights(.03,0,0,.5,1);
+  else if(sec==='research' && document.body.classList.contains('scrmode')) lights(.26,3,.28,.8,1.1);
   else lights(.26,3,1,.8,1.1);
   $('#toast').setAttribute('aria-hidden', sec!=='contact');
   const p = $('#p-'+sec); p.classList.add('on');
@@ -874,7 +911,7 @@ function closePanel(swap){
   if(sec==='this-site'){ orbit(false); wire(false); $('#orbitHint').classList.remove('on'); }
   current = null;
   if(swap) return;
-  document.body.classList.remove('open'); $('#toast').setAttribute('aria-hidden','true');
+  document.body.classList.remove('open','scrmode'); $('#p-research').style.transform = ''; $('#toast').setAttribute('aria-hidden','true');
   lights(.32,4,1,1,1); fly(HOME, .95); tick(659); sweep();
   history.replaceState(null, '', location.pathname + location.search);
   if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
@@ -928,18 +965,30 @@ function penRun(){
 }
 
 const anchors = [ V(-.12,1.25,-.17), V(.2,.87,-.07), V(0,1.0,.88), V(-.12,1.0,.15) ];
+const SCR = { c:new THREE.Vector3(-.12,1.062,-.1545), w:.605, h:.345 }, scrV = new THREE.Vector3();
+function scrMode(){ return innerWidth > 1000 && innerWidth/innerHeight >= 1.05; }
+function placeScreen(){
+  const p = $('#p-research');
+  if(current !== 'research' || !document.body.classList.contains('scrmode')) return;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ scrV.set(SCR.c.x + sx*SCR.w/2, SCR.c.y + sy*SCR.h/2, SCR.c.z).project(camera);
+    const X = (scrV.x+1)/2*innerWidth, Y = (1-scrV.y)/2*innerHeight; x0 = Math.min(x0,X); x1 = Math.max(x1,X); y0 = Math.min(y0,Y); y1 = Math.max(y1,Y); }
+  p.style.transform = `translate3d(${x0}px,${y0}px,0) scale(${(x1-x0)/1200})`;
+}
 function placeDbg(){
   if(!document.body.classList.contains('sec-this-site')) return;
   anchors.forEach((a,i) => { const v = a.clone().project(camera); const el = $('#d'+i); el.style.left = ((v.x+1)/2*innerWidth + 16)+'px'; el.style.top = ((1-v.y)/2*innerHeight - 12)+'px'; el.style.visibility = v.z < 1 ? 'visible' : 'hidden'; });
 }
 
 function resize(){
+  if(typeof current !== 'undefined' && current === 'research'){ const m = scrMode(); document.body.classList.toggle('scrmode', m); if(!m) $('#p-research').style.transform = ''; }
   camera.aspect = innerWidth/innerHeight; camera.fov = innerWidth < 900 ? 46 : 34; camera.updateProjectionMatrix();
   if(renderer){ renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); }
   buildSky(); setHome();
 }
 addEventListener('resize', resize); if(window.visualViewport) visualViewport.addEventListener('resize', resize); resize();
 
+let touched = false;
 let first = true, cx = 0, cy = 0, last = 0, fAcc = 0, fN = 0, good = 0;
 function setDPR(){ renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); composer.setSize(innerWidth, innerHeight); }
 function loop(ts){
@@ -957,14 +1006,14 @@ function loop(ts){
     camera.lookAt(target.x + cx*.015, target.y + cy*.01, target.z);
   }
   if(!RM && dust.visible){ const a = dustG.attributes.position; for(let i=0;i<N;i++){ let y = a.getY(i) + .015*dt + Math.sin(ts*.0004+i)*.00008; if(y > 1.5) y = .8; a.setY(i, y); } a.needsUpdate = true; }
-  placeDbg(); placeTip();
+  placeDbg(); placeTip(); placeScreen();
   composer.render();
   /* adaptive resolution: if frames are slow, render fewer pixels */
   fAcc += dt; fN++;
   if(fAcc >= 3){ const avg = fAcc/fN; fAcc = 0; fN = 0;
     if(avg > .024 && DPR > 1){ DPR = Math.max(1, DPR - .25); good = 0; setDPR(); }
     else if(avg < .0135 && DPR < DPR_MAX){ if(++good >= 3){ DPR = Math.min(DPR_MAX, DPR + .25); good = 0; setDPR(); } } else good = 0; }
-  if(first){ first = false; setTimeout(() => $('#loader').classList.add('done'), RM ? 0 : 500); }
+  if(first){ first = false; setTimeout(() => $('#loader').classList.add('done'), RM ? 0 : 500); if(COARSE) setTimeout(() => { if(!touched) document.body.classList.add('thint'); }, 1600); }
 }
 if(renderer){ requestAnimationFrame(loop); setTimeout(() => $('#loader').classList.add('done'), 4500);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.body.classList.add('nogl'); $('#loader').classList.add('done'); });
