@@ -1,1357 +1,827 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>山本卓立 | Yamamoto Takuto — 会計×ICT×データサイエンス</title>
-<meta name="description" content="山本卓立の個人サイト。早稲田大学大学院会計研究科。管理会計ゼミでLLMエージェントによる組織シミュレーションと管理会計の研究に取り組みながら、会計×ICT×データサイエンスで次世代の会計プロフェッショナルを目指す。">
-<meta property="og:title" content="山本卓立 | Accounting × ICT × Data Science">
-<meta property="og:description" content="早稲田大学大学院 会計研究科。管理会計ゼミでLLMエージェントによる組織シミュレーションと管理会計の研究に取り組みながら、USCPA試験合格による専門性の証明を目指す。統計・機械学習で会計の専門性を拡張する。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山本卓立 — Yamamoto Takuto</title>
+<meta name="description" content="山本卓立のポートフォリオ。早稲田大学大学院 会計研究科。会計 × AI × 統計。">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0a1628">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1628'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%230067C0' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<meta property="og:title" content="山本卓立 — Yamamoto Takuto">
+<meta property="og:description" content="会計 × AI × 統計。早稲田大学大学院 会計研究科。夜の机から、研究とプロジェクトを紹介します。">
+<meta property="og:image" content="https://takuto-yamamoto.github.io/homepage/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@300;400&family=Barlow+Condensed:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
-/* ══════════════════════════════════
-   TOKENS
-══════════════════════════════════ */
-:root {
-  --navy:      #0a1628;
-  --blue:      #0067C0;
-  --blue-mid:  #1a7fd4;
-  --blue-lt:   #d0e6f8;
-  --blue-pale: #eaf3fc;
-  --white:     #fafafa;
-  --offwhite:  #f5f5f1;
-  --g4: #444; --g6: #666; --g9: #999; --gd: #ddd; --ge: #e8e8e4;
-  --text: #1c1c1c;
-}
-
-/* ══════════════════════════════════
-   RESET
-══════════════════════════════════ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html {
-  /* Duration is controlled in JS (see SMOOTH ANCHOR SCROLL) so the
-     travel reads as movement rather than a jump-cut. */
-  scroll-padding-top: 72px;   /* fallback for no-JS anchor landing */
-  -webkit-text-size-adjust: 100%;
-}
-body {
-  font-family: 'Noto Serif JP', serif;
-  background: var(--white);
-  color: var(--text);
-  line-height: 1.85;
-  overflow-x: hidden;
-  overflow-x: clip;        /* keeps sticky header working */
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ══════════════════════════════════
-   LANGUAGE
-══════════════════════════════════ */
-.lang-en { display: none !important; }
-.lang-ja { display: inline; }
-body.en .lang-ja { display: none !important; }
-body.en .lang-en { display: inline !important; }
-body.en div.lang-en, body.en p.lang-en, body.en li.lang-en { display: block !important; }
-
-/* EN font overrides */
-body.en .theme-text   { font-family: 'Cormorant Garamond', serif; font-size: clamp(19px, 2.4vw, 28px); }
-body.en .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 38px); }
-body.en .section-sub   { font-family: 'Georgia', serif; font-size: 16px; }
-body.en .pillar-title  { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
-body.en .pillar-body   { font-family: 'Georgia', serif; }
-body.en .pillar-detail { font-family: 'Georgia', serif; }
-body.en .res-title     { font-family: 'Cormorant Garamond', serif; font-size: 22px; }
-body.en .project-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
-body.en .project-body  { font-family: 'Georgia', serif; }
-body.en .project-link  { font-family: 'DM Mono', monospace; font-size: 11px; }
-body.en .res-summary-short { font-family: 'Georgia', serif; }
-body.en .res-detail-body { font-family: 'Georgia', serif; font-size: 15px; }
-body.en .res-quote     { font-family: 'Cormorant Garamond', serif; font-size: 17px; }
-body.en .tl-school     { font-family: 'Georgia', serif; }
-body.en .tl-note       { font-family: 'Georgia', serif; }
-body.en .interests h3  { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
-body.en .interest-note { font-family: 'Georgia', serif; }
-body.en .skills h3     { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
-body.en .skill-note    { font-family: 'Georgia', serif; }
-body.en .tag           { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.04em; }
-body.en .hdr-desc      { font-family: 'Georgia', serif; font-size: 15px; }
-body.en .contact-note  { font-family: 'Georgia', serif; }
-body.en .prof-vision-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 3.2vw, 40px); font-style: italic; }
-body.en .audience-btn  { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; }
-
-/* ══════════════════════════════════
-   LANG TOGGLE
-══════════════════════════════════ */
-.lang-toggle {
-  position: fixed;
-  top: 68px; right: 28px;
-  z-index: 600;
-  display: flex;
-  border: 1.5px solid var(--blue);
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 2px 14px rgba(0,103,192,0.18);
-}
-.lang-btn {
-  padding: 7px 14px;
-  min-height: 36px;
-  background: var(--white);
-  border: none;
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--blue);
-  transition: background 0.2s, color 0.2s;
-}
-.lang-btn.active { background: var(--blue); color: var(--white); }
-.lang-btn:hover:not(.active) { background: var(--blue-pale); }
-
-/* ══════════════════════════════════
-   STICKY NAV
-══════════════════════════════════ */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 500;
-  height: 56px;
-  padding: 0 36px;
-  display: flex;
-  align-items: center;
-  background: rgba(10,22,40,0.97);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-  transform: translateY(-100%);
-  transition: transform 0.3s ease;
-}
-nav.visible { transform: translateY(0); }
-.nav-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 15px; color: rgba(255,255,255,0.6);
-  letter-spacing: 0.2em; flex: 1;
-  white-space: nowrap; overflow: hidden;
-}
-.nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
-.nav-links a {
-  font-family: 'DM Mono', monospace; font-size: 11px;
-  letter-spacing: 0.1em; color: rgba(255,255,255,0.75);
-  text-decoration: none; text-transform: uppercase;
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--white); }
-
-/* ══════════════════════════════════
-   HERO HEADER — sticky base for desktop fade
-══════════════════════════════════ */
-header {
-  min-height: 100vh;
-  min-height: 100svh;      /* iOS: excludes browser chrome */
-  display: grid;
-  grid-template-columns: 42fr 58fr;
-  /* sticky only on desktop — JS applies fade */
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-.hdr-left {
-  background: var(--navy);
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 72px 52px 64px;
-  position: relative; overflow: hidden;
-}
-.hdr-left::after {
-  content: ''; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.022) 39px, rgba(255,255,255,0.022) 40px);
-  pointer-events: none;
-}
-.hdr-left::before {
-  content: ''; position: absolute; top: 0; right: 0;
-  width: 3px; height: 100%;
-  background: linear-gradient(to bottom, transparent 0%, var(--blue) 30%, var(--blue) 72%, transparent 100%);
-  z-index: 2;
-}
-.hdr-right {
-  background: var(--offwhite);
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 72px 60px 64px;
-}
-
-.name-ja {
-  font-family: 'Noto Serif JP', serif;
-  font-size: clamp(26px, 4vw, 48px); font-weight: 300;
-  color: var(--white); letter-spacing: 0.22em; margin-bottom: 8px;
-  position: relative; z-index: 1;
-  animation: fadeUp 0.8s ease forwards;
-}
-.name-en {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(13px, 1.6vw, 19px); font-weight: 300;
-  color: rgba(255,255,255,0.42); letter-spacing: 0.36em;
-  text-transform: uppercase; position: relative; z-index: 1;
-  animation: fadeUp 0.8s 0.1s ease both;
-}
-.hdr-line {
-  width: 36px; height: 1px; background: var(--blue);
-  margin: 28px 0; position: relative; z-index: 1;
-  animation: widen 0.9s 0.25s ease both;
-}
-@keyframes widen { from { width: 0; } to { width: 36px; } }
-.hdr-tagline {
-  font-family: 'Noto Serif JP', serif;
-  font-size: clamp(12px, 1.4vw, 15px); font-weight: 300;
-  color: rgba(255,255,255,0.62); line-height: 2;
-  position: relative; z-index: 1;
-  animation: fadeUp 0.8s 0.4s ease both;
-}
-.value-hook {
-  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 400;
-  color: var(--blue); letter-spacing: 0.14em; text-transform: uppercase;
-  margin-bottom: 14px; animation: fadeUp 0.8s 0.1s ease both;
-}
-.theme-text {
-  font-family: 'Noto Serif JP', serif;
-  font-size: clamp(18px, 2.2vw, 26px); font-weight: 400;
-  color: var(--navy); line-height: 1.75; margin-bottom: 20px;
-  animation: fadeUp 0.8s 0.2s ease both;
-}
-.hdr-desc {
-  font-family: 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300;
-  color: var(--g6); line-height: 1.9; margin-bottom: 28px;
-  animation: fadeUp 0.8s 0.3s ease both;
-}
-.keywords {
-  display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px;
-  animation: fadeUp 0.8s 0.4s ease both;
-}
-.keyword {
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.07em;
-  color: var(--blue); border: 1.5px solid var(--blue);
-  padding: 4px 12px; border-radius: 2px;
-}
-.audience-nav {
-  display: flex; gap: 8px; flex-wrap: wrap;
-  animation: fadeUp 0.8s 0.5s ease both;
-}
-.audience-btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 400;
-  color: var(--navy); text-decoration: none;
-  padding: 9px 16px; background: var(--white); border: 1px solid var(--gd);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-.audience-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-pale); }
-.btn-icon  { width: 17px; height: 17px; flex-shrink: 0; color: var(--blue); opacity: 0.8; }
-.btn-arrow { width: 10px; height: 10px; flex-shrink: 0; color: var(--blue); margin-left: auto; opacity: 0.6; transition: transform 0.2s; }
-.audience-btn:hover .btn-arrow { transform: translateY(2px); opacity: 1; }
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ══════════════════════════════════
-   PAGE BODY — slides over sticky header
-══════════════════════════════════ */
-#page-body {
-  position: relative;
-  z-index: 2;
-  background: var(--white);
-  box-shadow: 0 -12px 48px rgba(0,0,0,0.22);
-}
-
-/* headings carry class-based sizing only */
-h1, h2, h3 { font-size: inherit; font-weight: inherit; }
-
-/* ══════════════════════════════════
-   SECTION DIVIDERS
-══════════════════════════════════ */
-.section { padding: 80px 0; }
-.section-inner { max-width: 980px; margin: 0 auto; padding: 0 52px; }
-
-/* Accent top-border on each section for clear visual separation */
-.section-divider {
-  height: 4px;
-  background: linear-gradient(to right, var(--blue) 0%, transparent 60%);
-  opacity: 0.25;
-}
-
-.section-label {
-  font-family: 'DM Mono', monospace; font-size: 11px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue);
-  margin-bottom: 12px; display: flex; align-items: center; gap: 14px;
-}
-.section-label::after { content: ''; flex: 1; height: 1px; background: var(--ge); max-width: 200px; }
-.section-title {
-  font-family: 'Noto Serif JP', serif;
-  font-size: clamp(22px, 2.8vw, 32px); font-weight: 400;
-  color: var(--navy); margin-bottom: 10px;
-  letter-spacing: 0.04em; line-height: 1.4;
-}
-.section-sub {
-  font-family: 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300;
-  color: var(--g6); margin-bottom: 40px; line-height: 1.8;
-}
-
-/* ══════════════════════════════════
-   VISION SECTION
-══════════════════════════════════ */
-.vision-section { background: var(--navy); padding: 80px 0; }
-.vision-section .section-title { color: var(--white); }
-.vision-section .section-label { color: rgba(255,255,255,0.35); }
-.vision-section .section-label::after { background: rgba(255,255,255,0.1); }
-.vision-section .section-sub { color: rgba(255,255,255,0.6); }
-
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-.pillar {
-  background: rgba(255,255,255,0.04);
-  padding: 36px 28px 32px;
-  border-top: 3px solid transparent;
-  transition: border-color 0.25s, background 0.25s;
-  cursor: default;
-}
-.pillar:hover { border-color: var(--blue); background: rgba(0,103,192,0.1); }
-
-/* ── 01/02/03 → bright white, clearly visible ── */
-.pillar-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 52px; font-weight: 300; line-height: 1;
-  margin-bottom: 18px;
-  color: rgba(255, 255, 255, 0.9);   /* near-white, clearly readable */
-}
-.pillar-title {
-  font-family: 'Noto Serif JP', serif; font-size: 16px;
-  color: var(--white); margin-bottom: 14px; font-weight: 400;
-  letter-spacing: 0.03em; line-height: 1.65;
-}
-.pillar-body {
-  font-family: 'Noto Sans JP', sans-serif; font-size: 14px;
-  color: rgba(255,255,255,0.76); line-height: 1.9; font-weight: 300;
-}
-.pillar-detail {
-  margin-top: 14px; display: block;
-  font-family: 'Noto Sans JP', sans-serif; font-size: 13px;
-  color: rgba(255,255,255,0.6); line-height: 1.9; font-weight: 300;
-  border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px;
-}
-/* Reveal-on-hover only where a real pointer exists — touch devices
-   (incl. iPad at desktop widths) always see the detail text. */
-@media (hover: hover) and (pointer: fine) {
-  .pillar-detail { display: none; }
-  .pillar:hover .pillar-detail { display: block; }
-}
-
-/* ══════════════════════════════════
-   RESEARCH SECTION
-══════════════════════════════════ */
-.research-card {
-  border: 1px solid var(--ge); padding: 36px 40px;
-  position: relative; overflow: hidden;
-}
-.research-card::before {
-  content: ''; position: absolute; top: 0; left: 0;
-  width: 4px; height: 100%; background: var(--blue);
-}
-.research-meta { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--g6); letter-spacing: 0.1em; margin-bottom: 14px; }
-.res-title { font-family: 'Noto Serif JP', serif; font-size: 18px; color: var(--navy); margin-bottom: 18px; line-height: 1.75; font-weight: 500; }
-.res-summary-short { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; color: var(--g4); line-height: 1.9; font-weight: 300; margin-bottom: 16px; }
-.res-detail { display: none; }
-.res-detail.open { display: block; }
-.res-detail-body { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: var(--g6); line-height: 1.95; font-weight: 300; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--ge); }
-.toggle-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
-  color: var(--blue); background: none; border: none; cursor: pointer;
-  padding: 0; text-transform: uppercase; transition: opacity 0.2s; margin-bottom: 16px;
-}
-.toggle-btn:hover { opacity: 0.7; }
-.toggle-icon { font-size: 14px; transition: transform 0.2s; display: inline-block; }
-.toggle-btn.open .toggle-icon { transform: rotate(45deg); }
-.res-quote {
-  margin-top: 18px; padding: 16px 20px;
-  background: var(--blue-pale); border-left: 3px solid var(--blue);
-  font-family: 'Noto Serif JP', serif; font-size: 14px;
-  color: var(--navy); font-style: italic; line-height: 1.9;
-}
-
-/* ══════════════════════════════════
-   PROJECTS SECTION
-══════════════════════════════════ */
-.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.project-card {
-  border: 1px solid var(--ge); background: var(--white);
-  padding: 28px 24px 26px; position: relative;
-  display: flex; flex-direction: column;
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-}
-.project-link {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
-  color: var(--blue); text-decoration: none;
-  border-bottom: 1px solid rgba(0,103,192,0.3); padding-bottom: 2px;
-  align-self: flex-start; transition: border-color 0.2s, opacity 0.2s;
-}
-.project-link:hover { opacity: 0.75; border-bottom-color: var(--blue); }
-.project-link svg { width: 11px; height: 11px; flex-shrink: 0; }
-.project-card::before {
-  content: ''; position: absolute; top: -1px; left: -1px; right: -1px;
-  height: 3px; background: var(--blue); opacity: 0; transition: opacity 0.25s;
-}
-.project-card:hover { border-color: var(--blue-lt); transform: translateY(-3px); box-shadow: 0 6px 24px rgba(10,22,40,0.07); }
-.project-card:hover::before { opacity: 1; }
-.project-type {
-  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--blue); margin-bottom: 14px;
-}
-.project-title {
-  font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500;
-  color: var(--navy); line-height: 1.7; margin-bottom: 12px;
-}
-.project-body {
-  font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 300;
-  color: var(--g6); line-height: 1.9;
-}
-.project-status {
-  display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
-  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
-  color: var(--g6); text-transform: uppercase; align-self: flex-start;
-}
-.project-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
-
-/* ══════════════════════════════════
-   PROFILE SECTION
-══════════════════════════════════ */
-.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-.col-label {
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.22em;
-  color: var(--blue); text-transform: uppercase; margin-bottom: 30px;
-  padding-bottom: 12px; border-bottom: 1px solid var(--gd);
-  position: relative;
-}
-.col-label::after {
-  content: ''; position: absolute; left: 0; bottom: -1px;
-  width: 34px; height: 1px; background: var(--blue);
-}
-.tl-item { display: grid; grid-template-columns: 68px 1fr; gap: 18px; margin-bottom: 20px; }
-.tl-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--blue); letter-spacing: 0.04em; padding-top: 3px; text-align: right; line-height: 1.5; }
-.tl-content { border-left: 1px solid var(--ge); padding-left: 18px; padding-bottom: 18px; position: relative; }
-.tl-content::before { content: ''; position: absolute; left: -4.5px; top: 8px; width: 8px; height: 8px; background: var(--blue); border-radius: 50%; }
-.tl-school { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; color: var(--navy); font-weight: 400; line-height: 1.7; }
-.tl-note { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--g6); font-weight: 300; margin-top: 3px; }
-.interests h3 { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--navy); margin-bottom: 13px; margin-top: 34px; font-weight: 500; letter-spacing: 0.05em; }
-.interests h3:first-of-type { margin-top: 0; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-.skills { margin-top: 58px; }
-.skills h3 { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--navy); margin-bottom: 13px; margin-top: 34px; font-weight: 500; letter-spacing: 0.05em; }
-.skills h3:first-of-type { margin-top: 0; }
-.skill-note { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--g6); font-weight: 300; line-height: 1.85; margin-top: 9px; margin-bottom: 0; }
-.hobby-list { margin-top: 2px; }
-.hobby-item {
-  display: grid; grid-template-columns: 72px 1fr; gap: 16px;
-  padding: 0 0 15px;
-}
-.hobby-item:last-child { padding-bottom: 0; }
-.hobby-label { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--navy); font-weight: 400; }
-.hobby-text  { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--g6); font-weight: 300; line-height: 1.85; }
-body.en .hobby-item  { grid-template-columns: 92px 1fr; }
-body.en .hobby-label { font-family: 'Cormorant Garamond', serif; font-size: 17px; }
-body.en .hobby-text  { font-family: 'Georgia', serif; }
-.interest-note { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--g6); font-weight: 300; line-height: 1.9; margin-top: 0; }
-.tag { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; padding: 5px 12px; border: 1px solid var(--ge); color: var(--g4); font-weight: 300; border-radius: 2px; transition: border-color 0.2s, color 0.2s; cursor: default; }
-.tag:hover { border-color: var(--blue); color: var(--blue); }
-
-/* ══════════════════════════════════
-   PROFESSIONAL VISION (full-width)
-══════════════════════════════════ */
-.prof-vision-section {
-  background: var(--navy);
-  padding: 96px 0 104px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.prof-vision-section::before {
-  content: ''; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.018) 39px, rgba(255,255,255,0.018) 40px);
-  pointer-events: none;
-}
-.prof-vision-section::after {
-  content: ''; position: absolute;
-  left: 50%; transform: translateX(-50%); top: 0;
-  width: 60px; height: 3px; background: var(--blue);
-}
-.prof-vision-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 0 40px; }
-.prof-vision-label {
-  font-family: 'DM Mono', monospace; font-size: 10px;
-  letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--blue); margin-bottom: 36px; opacity: 0.9;
-}
-.prof-vision-quote {
-  font-family: 'Cormorant Garamond', serif; font-size: 100px;
-  color: var(--blue); opacity: 0.18; line-height: 0.6;
-  margin-bottom: 24px; font-style: italic; user-select: none;
-}
-.prof-vision-text {
-  font-family: 'Noto Serif JP', serif;
-  font-size: clamp(20px, 3vw, 34px); font-weight: 300;
-  color: var(--white); line-height: 1.85; letter-spacing: 0.04em;
-}
-.prof-vision-name {
-  font-family: 'Cormorant Garamond', serif; font-size: 16px;
-  color: rgba(255,255,255,0.35); letter-spacing: 0.22em;
-  margin-top: 40px;
-}
-.prof-vision-dash { color: var(--blue); margin-right: 8px; }
-
-/* ══════════════════════════════════
-   CONTACT SECTION
-══════════════════════════════════ */
-.contact-section { background: var(--navy); padding: 72px 0; text-align: center; }
-.contact-section .section-label { justify-content: center; color: rgba(255,255,255,0.55); margin-bottom: 24px; }
-.contact-section .section-label::after { display: none; }
-.contact-email {
-  font-family: 'DM Mono', monospace; font-size: clamp(15px, 2vw, 20px);
-  color: var(--white); text-decoration: none; letter-spacing: 0.06em;
-  display: inline-block; margin-bottom: 14px;
-  border-bottom: 1.5px solid rgba(0,103,192,0.55); padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.contact-email:hover { color: var(--blue-lt); border-bottom-color: var(--blue-lt); }
-.contact-note { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 300; }
-.contact-social { margin-top: 26px; }
-.social-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.5); text-decoration: none;
-  padding: 7px 14px; border: 1px solid rgba(255,255,255,0.14);
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.social-link:hover { color: var(--white); border-color: rgba(0,103,192,0.7); background: rgba(0,103,192,0.14); }
-.social-link svg { width: 15px; height: 15px; flex-shrink: 0; }
-
-/* ══════════════════════════════════
-   PRIVACY
-══════════════════════════════════ */
-.privacy-section { padding: 40px 0; border-top: 1px solid var(--ge); background: var(--offwhite); }
-.privacy-inner { max-width: 720px; margin: 0 auto; padding: 0 52px; }
-details { border: 1px solid var(--ge); background: var(--white); }
-summary {
-  padding: 14px 20px; cursor: pointer;
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
-  color: var(--g9); text-transform: uppercase; list-style: none;
-  display: flex; align-items: center; gap: 8px; user-select: none;
-}
-summary::-webkit-details-marker { display: none; }
-summary::before { content: '+'; font-size: 14px; color: var(--blue); transition: transform 0.2s; display: inline-block; line-height: 1; }
-details[open] summary::before { transform: rotate(45deg); }
-.privacy-body { padding: 20px 24px; font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--g6); line-height: 2; font-weight: 300; border-top: 1px solid var(--ge); }
-
-/* ══════════════════════════════════
-   FOOTER
-══════════════════════════════════ */
-footer { padding: 24px 52px; background: var(--navy); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); }
-.footer-name { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: rgba(255,255,255,0.3); letter-spacing: 0.22em; }
-.footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
-
-/* ══════════════════════════════════
-   FOCUS VISIBILITY (keyboard users)
-══════════════════════════════════ */
-a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-nav a:focus-visible,
-.vision-section a:focus-visible,
-.contact-section a:focus-visible,
-.prof-vision-section a:focus-visible,
-footer a:focus-visible { outline-color: var(--blue-lt); }
-
-/* ══════════════════════════════════
-   SCROLL REVEAL
-══════════════════════════════════ */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* ══════════════════════════════════
-   REDUCED MOTION
-══════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .reveal { opacity: 1 !important; transform: none !important; }
-}
-
-/* ══════════════════════════════════
-   RESPONSIVE — TABLET 800px
-══════════════════════════════════ */
-@media (max-width: 800px) {
-  /* On mobile: header is NOT sticky, no JS fade */
-  header {
-    position: relative;  /* override sticky */
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-  .hdr-left  { padding: 80px 28px 40px; min-height: 50vh; min-height: 50svh; }
-  .hdr-right { padding: 36px 28px 52px; }
-
-  /* Pillar numbers slightly smaller but still white */
-  .pillar-num { font-size: 40px; }
-
-  .pillars { grid-template-columns: 1fr; gap: 3px; }
-  .pillar { padding: 28px 22px; }
-  .pillar-detail { display: block; } /* always show on mobile, no hover */
-
-  .profile-grid { grid-template-columns: 1fr; gap: 36px; }
-  .project-grid { grid-template-columns: 1fr; gap: 14px; }
-  .project-card { padding: 24px 20px; }
-
-  .section-inner { padding: 0 24px; }
-  .privacy-inner { padding: 0 24px; }
-  .section { padding: 56px 0; }
-
-  .lang-toggle { top: 60px; right: 14px; }
-  .lang-btn { padding: 5px 11px; min-height: 30px; font-size: 11px; letter-spacing: 0.08em; }
-  nav { padding: 0 16px; }
-  /* The name wrapped onto two lines and pushed the links out of shape —
-     on phones the links alone are enough. */
-  .nav-name { display: none; }
-  .nav-links { gap: 0; width: 100%; justify-content: space-between; flex-wrap: nowrap; }
-  .nav-links a { font-size: 11px; letter-spacing: 0.02em; }
-
-  .research-card { padding: 24px 20px; }
-  .res-detail { display: block; }
-  .toggle-btn { display: none; }
-
-  .audience-nav { flex-direction: column; gap: 6px; }
-
-  .prof-vision-section  { padding: 64px 0 72px; }
-  .prof-vision-inner    { padding: 0 28px; }
-  .prof-vision-quote    { font-size: 72px; }
-  .prof-vision-text     { font-size: clamp(18px, 5vw, 26px); }
-
-  footer { flex-direction: column; gap: 8px; padding: 20px 24px; text-align: center; }
-}
-
-/* ══════════════════════════════════
-   RESPONSIVE — PHONE 480px
-══════════════════════════════════ */
-@media (max-width: 480px) {
-  .hdr-left  { padding: 72px 20px 36px; }
-  .hdr-right { padding: 28px 20px 44px; }
-  .section-inner { padding: 0 18px; }
-  .privacy-inner { padding: 0 18px; }
-  footer { padding: 20px 18px; }
-  .theme-text { font-size: 20px; }
-  .prof-vision-text { font-size: 18px; }
-  .pillar-num { font-size: 36px; }
-}
+/* VOICE: calm, exact, late-night; confident without shouting.
+   IDEA: you take Takuto's seat at his real desk at night; the menu is the entrance, the desk is the stage.
+   PICTURE: a softly lit 3D desk, the monitor's cobalt light falling across matte black surfaces.
+   COLOUR and TYPE: night ink #07090F, cobalt #2E5BFF as light only, mist white. Noto Serif JP + Cormorant Garamond display, Noto Sans JP body, DM Mono for small data.
+   LAYOUT: identity top-left, menu bottom-left, desk fills the frame; opened sections share one quiet chrome of hairlines and glass. */
+:root{--ink:#07090F;--co:#2E5BFF;--co2:#7C97FF;--cy:#5CD6FF;--deep:#0A1A5C;--mist:#E8ECF5;--dim:rgba(232,236,245,.62);--line:rgba(232,236,245,.14);--glass:rgba(10,13,22,.72);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--mist);font:300 15px/1.75 "Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--mist)}
+:focus-visible{outline:1px solid var(--co2);outline-offset:4px}
+.en{display:none}body.lang-en .ja{display:none}body.lang-en .en{display:revert}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<noscript><style>
-  .reveal { opacity: 1 !important; transform: none !important; }
-  .pillar-detail { display: block !important; }
-</style></noscript>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="emblem" viewBox="78 398 1168 560"><path fill-rule="evenodd" d="M761.9,936.9C764.9,936.4 770.5,936.0 774.4,936.0C778.3,935.9 783.3,935.5 785.5,935.0C787.7,934.5 791.7,933.6 794.5,933.0C797.2,932.5 799.9,931.5 800.4,931.0C801.0,930.4 802.6,930.0 804.1,930.0C805.6,930.0 807.3,929.3 808.0,928.5C808.7,927.7 809.9,927.0 810.7,927.0C811.4,927.0 812.3,926.3 812.6,925.5C813.0,924.6 814.5,924.0 816.1,924.0C818.0,924.0 820.3,922.8 822.9,920.5C825.2,918.4 827.8,917.0 829.3,917.0C830.7,917.0 833.2,915.9 834.8,914.5C836.5,913.1 838.1,912.0 838.4,912.0C840.0,912.0 845.3,907.3 846.1,905.2C846.6,904.0 847.7,903.0 848.6,903.0C850.7,903.0 861.8,892.9 866.5,886.8C868.5,884.1 870.7,882.0 871.4,882.0C873.0,882.0 876.0,877.8 876.0,875.7C876.0,874.9 877.2,873.5 878.6,872.5C880.0,871.6 882.1,868.7 883.2,866.2C884.4,863.6 885.9,861.1 886.6,860.7C887.4,860.3 888.0,859.1 888.0,858.1C888.0,857.2 889.4,855.4 891.0,854.2C892.6,852.9 894.0,851.2 894.0,850.4C894.0,849.5 895.3,847.1 896.8,845.1C898.4,843.1 900.2,839.5 901.0,837.0C901.8,834.5 903.2,831.1 904.2,829.5C905.2,827.9 906.0,825.6 906.0,824.4C906.0,823.3 907.4,821.1 909.0,819.5C910.6,817.9 912.0,816.1 912.0,815.4C912.0,814.8 912.7,813.7 913.5,813.0C914.4,812.3 915.0,810.0 915.0,807.6C915.0,805.4 915.7,802.6 916.5,801.6C917.3,800.5 918.0,797.9 918.0,795.7C918.0,792.9 918.8,790.7 921.0,788.0C923.3,785.1 924.0,783.2 924.0,780.0C924.0,776.8 924.7,774.9 927.0,772.0C928.6,769.9 930.0,767.6 930.0,766.8C930.0,766.0 930.7,764.5 931.5,763.4C932.3,762.4 933.0,759.9 933.0,757.9C933.0,755.9 933.7,752.3 934.5,750.0C935.3,747.7 936.0,744.3 936.0,742.6C936.0,740.8 937.1,737.0 938.5,734.2C939.9,731.3 941.0,728.4 941.0,727.6C941.0,726.9 941.9,725.1 943.0,723.7C944.1,722.3 945.0,719.9 945.0,718.2C945.0,716.6 945.9,712.7 947.0,709.5C948.1,706.3 949.0,702.0 949.0,700.0C949.0,695.9 952.1,685.6 955.1,680.1C956.1,678.2 957.0,675.1 957.0,673.3C957.0,671.4 957.4,669.2 957.9,668.2C960.8,662.9 962.3,659.1 963.1,655.5C963.5,653.3 964.8,648.4 966.0,644.5C967.2,640.6 968.5,635.0 968.9,632.0C969.3,628.7 970.7,624.8 972.3,622.3C974.1,619.4 975.0,616.7 975.0,613.9C975.0,610.9 975.8,608.8 977.9,606.1C979.5,604.0 981.0,600.8 981.2,598.5C982.2,591.0 984.3,582.5 985.6,580.9C986.4,580.1 987.0,578.2 987.0,576.8C987.0,574.0 990.5,565.4 992.0,564.5C992.6,564.2 993.0,562.6 993.0,561.0C993.0,559.5 993.7,558.0 994.5,557.6C995.3,557.3 996.0,556.0 996.0,554.6C996.0,553.2 996.4,551.9 996.9,551.6C997.4,551.2 998.1,549.1 998.5,546.9C998.9,544.6 1000.5,540.9 1002.1,538.5C1003.7,536.1 1005.0,533.4 1005.0,532.3C1005.0,531.3 1007.0,528.4 1009.5,526.0C1012.9,522.6 1014.0,520.8 1014.0,518.5C1014.0,516.1 1015.4,513.7 1020.0,508.4C1023.3,504.6 1026.0,501.1 1026.0,500.5C1026.0,498.8 1033.3,492.0 1035.2,492.0C1036.1,492.0 1037.3,491.2 1037.9,490.3C1038.7,488.7 1039.3,488.7 1044.7,489.9C1047.9,490.7 1057.7,491.7 1066.5,492.1C1075.3,492.5 1085.4,493.3 1089.0,493.9C1097.3,495.3 1133.1,495.2 1139.0,493.9C1141.5,493.3 1147.3,492.6 1152.0,492.3C1160.6,491.9 1167.1,489.9 1175.7,485.3C1178.0,484.0 1180.9,483.0 1182.1,483.0C1183.3,483.0 1185.1,482.4 1185.9,481.7C1186.8,481.0 1189.3,479.8 1191.5,479.1C1193.7,478.3 1197.3,476.2 1199.6,474.4C1201.9,472.5 1204.1,471.0 1204.7,471.0C1205.2,471.0 1207.8,468.4 1210.5,465.2C1213.2,462.1 1216.0,459.1 1216.7,458.7C1217.4,458.3 1218.0,456.8 1218.0,455.5C1218.0,454.1 1218.4,453.0 1218.9,453.0C1220.2,453.0 1223.5,445.6 1224.9,439.5C1226.9,431.2 1227.5,421.3 1226.0,419.5C1224.2,417.3 1221.4,417.7 1219.2,420.5C1218.1,421.9 1216.4,423.0 1215.4,423.0C1214.4,423.0 1212.5,424.3 1211.1,425.9C1209.2,428.0 1206.7,429.2 1201.6,430.4C1197.8,431.3 1193.9,432.7 1193.0,433.5C1192.1,434.3 1190.2,435.0 1188.7,435.0C1187.3,435.0 1182.8,436.4 1178.7,438.0C1173.8,439.9 1169.4,441.0 1166.1,441.0C1163.4,441.0 1159.9,441.5 1158.3,442.1C1145.7,447.2 1048.0,447.4 996.5,442.4C977.5,440.6 873.8,440.3 869.3,442.1C866.1,443.4 858.5,444.5 841.5,446.0C831.5,446.9 828.5,447.6 823.7,450.0C820.2,451.8 816.3,453.0 814.0,453.0C811.3,453.0 808.7,454.0 805.7,456.0C803.1,457.7 799.9,459.0 798.2,459.0C796.5,459.0 794.9,459.4 794.6,459.9C793.6,461.5 786.0,465.0 783.5,465.0C782.2,465.0 779.8,466.3 778.2,468.0C776.5,469.6 774.5,471.0 773.6,471.0C772.8,471.0 771.7,471.6 771.3,472.3C769.8,474.7 763.3,479.0 761.2,479.0C758.6,479.0 753.0,483.7 753.0,485.9C753.0,487.7 749.5,491.2 746.9,492.0C745.1,492.6 736.6,502.6 733.1,508.3C731.8,510.4 729.7,512.6 728.4,513.0C726.4,513.8 726.0,514.7 726.0,517.9C726.0,520.4 725.5,522.0 724.6,522.3C723.8,522.6 722.8,524.6 722.4,526.7C721.2,533.8 719.2,540.5 716.8,545.5C714.7,550.1 714.5,552.1 714.2,569.2C713.9,587.4 713.9,588.1 716.3,593.2C717.7,596.1 719.8,601.9 721.0,606.0C722.2,610.1 723.9,614.4 724.6,615.5C725.4,616.6 726.0,618.1 726.0,619.0C726.0,619.9 729.0,623.5 732.6,627.0C736.2,630.6 739.6,634.5 740.0,635.7C740.5,637.0 743.3,639.0 746.6,640.6C749.7,642.0 753.8,645.0 755.9,647.1C758.5,650.0 760.3,651.0 762.5,651.0C764.2,651.0 767.2,652.1 769.2,653.5C774.3,656.9 780.8,658.1 792.5,657.8L802.4,657.5L804.7,654.1C806.1,652.1 807.0,649.2 807.0,646.9C807.0,641.3 802.8,639.0 792.3,639.0C785.6,639.0 783.6,638.6 779.9,636.5C777.5,635.2 774.5,633.6 773.2,633.0C772.0,632.5 770.7,631.3 770.4,630.5C770.0,629.7 766.9,627.6 763.4,626.0C757.9,623.3 756.8,622.3 755.0,618.3C753.9,615.8 753.0,613.1 753.0,612.4C753.0,611.7 751.0,609.0 748.5,606.4C744.5,602.4 744.0,601.3 744.0,597.4C744.0,594.9 743.4,591.7 742.6,590.1C740.2,585.6 739.6,566.8 741.5,559.0C742.4,555.4 743.4,550.5 743.7,548.1C744.2,544.0 749.5,534.0 752.0,532.5C752.5,532.2 753.0,530.7 753.0,529.2C753.0,527.7 753.7,525.6 754.5,524.6C755.3,523.5 756.0,521.8 756.0,520.9C756.0,518.8 765.0,510.7 768.2,510.0C769.6,509.6 770.6,508.5 770.8,507.2C771.3,503.9 777.3,498.5 782.8,496.5C785.4,495.5 787.9,494.1 788.3,493.3C788.7,492.6 790.1,492.0 791.2,492.0C792.4,492.0 794.0,491.3 794.9,490.5C800.0,485.6 804.5,483.0 807.9,483.0C810.0,483.0 812.1,482.5 812.6,482.0C814.2,480.4 823.8,478.3 832.7,477.6C837.3,477.2 842.2,476.5 843.6,476.0C845.1,475.4 852.1,474.0 859.3,472.9C869.8,471.2 875.4,470.9 887.9,471.3C907.2,471.8 926.9,473.7 933.5,475.6C936.3,476.3 946.7,477.4 956.5,478.0C966.4,478.5 978.8,479.7 984.0,480.6C989.2,481.5 995.8,482.4 998.5,482.7C1004.6,483.3 1006.2,484.5 1002.8,486.1C1001.4,486.7 999.7,488.3 999.1,489.6C998.5,490.9 997.2,492.0 996.1,492.0C995.1,492.0 993.7,492.6 993.1,493.3C992.5,494.1 990.3,495.5 988.3,496.5C986.2,497.5 982.2,500.8 979.5,504.0C976.8,507.2 973.4,510.4 972.2,511.1C970.9,511.8 968.7,514.5 967.4,517.0C964.5,522.6 962.2,525.4 959.2,526.9C957.9,527.6 957.0,529.0 957.0,530.3C957.0,531.6 955.7,533.9 954.0,535.5C952.4,537.0 950.8,539.6 950.5,541.1C950.1,542.7 948.8,546.1 947.4,548.6C946.1,551.1 945.0,553.7 945.0,554.5C945.0,555.3 943.0,558.0 940.5,560.6C937.2,563.9 936.0,566.0 936.0,568.1C936.0,569.7 935.3,572.7 934.5,574.7C933.7,576.6 933.0,578.9 933.0,579.8C933.0,582.2 928.4,591.4 926.1,593.4C924.7,594.7 924.0,596.5 924.0,599.0C924.0,601.5 923.0,604.0 921.0,606.8C918.9,609.8 918.0,612.1 918.0,614.9C918.0,617.0 917.3,620.4 916.5,622.3C915.7,624.3 915.0,627.2 915.0,628.8C915.0,632.2 912.7,637.1 908.8,642.1C906.6,645.0 906.0,646.8 906.0,650.7C906.0,653.4 905.3,656.5 904.5,657.6C903.7,658.8 902.6,662.7 902.0,666.3C900.8,674.2 900.6,674.8 897.0,682.5C895.5,685.8 894.0,690.4 893.7,692.6C893.4,694.9 892.0,699.1 890.6,702.0C889.2,704.8 888.0,708.5 888.0,710.1C888.0,711.7 887.6,713.8 887.0,714.8C884.3,719.5 882.0,727.6 882.0,732.5C882.0,735.5 881.6,738.1 881.1,738.4C879.4,739.5 876.0,747.6 876.0,750.8C876.0,752.5 875.5,754.2 875.0,754.5C873.3,755.5 870.2,762.7 869.5,767.3C868.5,773.4 866.8,779.2 865.3,781.5C864.6,782.6 864.0,784.4 864.0,785.6C864.0,788.0 857.6,801.5 856.0,802.5C855.5,802.8 855.0,804.8 855.0,806.8C854.9,808.8 854.3,811.6 853.5,813.0C852.7,814.4 852.1,816.8 852.0,818.4C852.0,820.0 850.7,822.8 849.0,825.0C847.4,827.1 846.0,829.9 846.0,831.3C846.0,833.0 845.0,834.6 843.0,836.0C841.4,837.2 840.0,838.7 840.0,839.4C840.0,840.2 839.3,841.3 838.5,842.0C837.7,842.7 837.0,844.2 837.0,845.4C837.0,849.1 831.0,859.9 828.1,861.3C826.7,861.9 825.4,863.4 825.2,864.4C824.4,868.3 813.9,880.6 808.9,883.4C807.0,884.5 802.3,888.7 798.4,892.7C794.4,896.7 790.6,900.0 789.8,900.0C789.0,900.0 787.5,900.7 786.4,901.5C785.4,902.3 783.0,903.0 781.2,903.0C779.2,903.0 776.4,904.2 773.8,906.0C771.6,907.6 769.1,909.0 768.5,909.0C767.8,909.0 766.7,909.7 766.0,910.5C765.2,911.5 763.0,912.0 759.8,912.0C757.1,912.0 753.5,912.8 751.7,913.7C749.0,915.1 745.5,915.4 729.0,915.3C716.4,915.2 708.4,914.8 706.5,914.0C704.9,913.3 699.9,912.4 695.5,912.0C686.5,911.1 676.7,908.0 673.5,905.0C671.9,903.5 669.9,903.0 665.9,903.0C662.9,902.9 659.4,902.3 658.0,901.5C656.6,900.7 653.5,900.1 651.1,900.0C647.9,900.0 645.9,899.3 643.1,897.1C638.4,893.4 633.6,891.0 630.9,891.0C629.8,891.0 627.1,889.6 625.0,888.0C622.7,886.2 620.0,885.0 618.2,885.0C616.6,885.0 613.9,884.3 612.4,883.5C610.8,882.7 608.4,882.0 607.1,882.0C605.8,882.0 604.0,881.3 603.1,880.5C599.7,877.3 593.7,873.0 592.4,873.0C591.7,873.0 589.6,872.1 587.8,871.1C586.0,870.1 582.8,868.9 580.8,868.6C578.8,868.2 575.2,866.4 573.0,864.5C570.5,862.4 567.7,861.0 566.1,861.0C564.4,861.0 562.3,859.9 560.5,858.0C558.9,856.4 556.6,855.0 555.4,855.0C552.5,855.0 546.7,852.5 545.0,850.6C544.3,849.7 542.9,849.0 541.8,849.0C539.7,849.0 534.9,846.2 533.7,844.3C533.3,843.6 532.1,843.0 531.0,843.0C528.1,843.0 522.9,839.7 523.2,838.0C523.5,836.8 526.9,836.3 540.8,835.3C552.4,834.5 559.0,833.6 561.1,832.6C562.9,831.7 566.7,831.0 569.6,831.0C572.5,831.0 575.2,830.5 575.6,829.9C576.5,828.4 584.7,825.0 587.5,825.0C588.8,825.0 590.2,824.5 590.5,824.0C591.5,822.3 598.7,819.0 601.3,819.0C602.7,819.0 604.8,817.7 606.3,816.0C607.8,814.4 609.7,813.0 610.4,813.0C611.2,813.0 612.9,811.7 614.2,810.1C615.5,808.5 619.0,805.7 622.0,804.0C628.3,800.3 633.0,796.2 633.0,794.3C633.0,793.6 634.1,792.5 635.4,792.1C637.7,791.2 641.0,787.4 646.4,779.3C648.0,777.0 650.0,774.8 650.9,774.5C653.8,773.6 656.7,768.7 658.1,762.6C658.9,759.1 660.7,755.1 662.7,752.5C665.3,749.0 666.0,747.2 666.0,743.5C666.0,740.4 666.5,738.8 667.5,738.4C668.3,738.0 669.0,736.9 669.0,735.7C669.0,734.6 669.7,732.8 670.6,731.9C672.1,730.3 672.3,726.1 672.3,696.5C672.3,668.4 672.0,662.4 670.7,659.7C668.9,655.7 667.0,648.0 667.0,644.0C667.0,642.0 667.8,640.5 669.5,639.4C670.9,638.5 672.0,637.0 672.0,636.1C672.0,635.1 673.2,633.5 674.8,632.4C677.7,630.3 687.3,625.5 690.3,624.6C691.2,624.3 692.3,623.3 692.6,622.5C693.4,620.6 688.2,612.9 685.8,612.2C684.9,612.0 683.9,611.2 683.6,610.5C683.4,609.8 681.2,608.9 678.8,608.5C670.9,607.2 666.0,603.4 666.0,598.5C666.0,596.4 665.0,594.4 663.0,592.4C661.4,590.7 659.7,587.5 659.2,585.2C658.7,583.0 657.3,579.9 656.1,578.4C655.0,576.9 654.0,575.3 654.0,574.9C654.0,573.4 638.2,558.0 636.7,558.0C636.0,558.0 634.1,556.6 632.5,555.0C630.9,553.4 629.2,552.0 628.7,552.0C628.2,552.0 626.1,550.6 624.0,549.0C621.9,547.4 619.1,546.0 617.8,546.0C614.9,546.0 604.0,542.4 602.6,541.0C602.0,540.4 594.6,540.0 585.3,540.0C569.8,540.0 568.6,540.1 560.3,543.0C555.6,544.6 550.8,546.0 549.8,546.0C548.7,546.0 546.2,547.3 544.2,548.9C542.2,550.5 539.3,552.0 537.9,552.4C536.5,552.7 534.8,554.1 534.2,555.5C533.6,556.9 532.2,558.0 531.2,558.0C529.5,558.0 516.0,571.3 516.0,572.9C516.0,573.3 514.6,574.9 513.0,576.5C511.4,578.1 510.0,579.8 510.0,580.3C510.0,580.7 508.6,583.1 507.0,585.5C505.4,587.9 504.0,590.4 504.0,591.0C504.0,591.6 502.7,593.4 501.2,595.0C499.4,596.8 497.9,599.8 497.0,603.5C496.2,606.6 494.8,610.2 493.8,611.5C492.8,612.8 492.0,615.1 492.0,616.7C492.0,618.9 491.1,620.3 488.0,622.6C485.9,624.2 483.6,626.6 483.0,628.0C479.6,635.9 472.4,643.5 466.4,645.4C465.3,645.7 463.7,647.2 463.0,648.5C462.3,649.9 460.8,651.0 459.7,651.0C458.6,651.0 456.1,652.4 454.1,654.1C452.1,655.7 448.6,658.5 446.3,660.3C440.5,664.7 424.8,678.0 423.4,679.7C422.8,680.4 421.8,681.0 421.2,681.0C420.7,681.0 418.0,683.7 415.4,686.9C412.7,690.2 409.6,693.1 408.5,693.4C407.3,693.7 405.7,695.4 404.9,697.2C404.1,699.0 402.4,701.0 401.1,701.6C399.8,702.3 396.3,705.3 393.3,708.4C390.3,711.5 387.2,714.0 386.4,714.0C385.6,714.0 384.6,714.8 384.3,715.8C383.0,719.3 379.6,723.0 377.6,723.0C375.3,723.0 372.0,725.7 372.0,727.6C372.0,728.3 370.7,729.9 369.1,731.1C367.5,732.3 365.9,734.1 365.7,735.1C365.4,736.1 364.1,737.4 362.8,737.9C361.6,738.4 357.9,741.7 354.8,745.2C346.9,753.9 346.2,754.5 340.0,759.6C337.0,762.1 333.4,765.7 332.0,767.6C330.6,769.6 328.1,771.9 326.5,772.7C323.5,774.3 322.8,774.7 317.9,777.4C316.0,778.5 309.6,779.2 295.4,779.8C277.7,780.7 274.9,781.0 270.0,783.2C265.2,785.3 259.1,786.5 242.0,788.7C239.5,789.0 236.9,789.7 236.2,790.3C235.5,790.9 232.4,791.7 229.4,792.1C224.9,792.7 223.1,793.6 219.5,796.9C215.7,800.4 214.4,801.0 210.7,801.0C208.3,801.0 205.5,801.7 204.4,802.5C203.4,803.3 201.7,804.0 200.7,804.0C198.1,804.0 193.7,806.5 189.9,810.0C188.0,811.6 185.8,813.0 185.0,813.0C184.1,813.0 182.1,814.4 180.5,816.0C178.7,817.9 176.6,819.0 174.8,819.0C173.2,819.0 170.7,820.2 168.7,822.0C166.8,823.6 164.7,825.0 164.1,825.0C162.8,825.0 158.1,827.8 156.5,829.4C154.3,831.7 149.4,834.7 146.6,835.4C144.9,835.8 142.2,837.6 140.5,839.4C138.8,841.3 136.5,843.0 135.3,843.4C134.2,843.7 132.8,845.2 132.2,846.5C131.4,848.2 130.2,849.0 128.5,849.0C127.0,849.0 125.0,850.2 123.3,852.0C121.9,853.6 120.2,855.0 119.7,855.0C119.2,855.0 117.1,856.3 115.1,857.9C113.1,859.4 111.0,860.9 110.3,861.1C109.7,861.3 108.1,863.1 106.8,865.0C105.5,866.9 103.4,868.6 102.2,868.8C98.9,869.3 97.5,872.5 98.9,876.9C99.7,879.9 100.8,880.9 105.2,882.9C108.1,884.3 111.2,885.9 112.0,886.5C114.3,888.2 120.5,890.5 131.0,893.6C145.0,897.7 158.5,898.0 171.1,894.5C176.3,893.0 182.6,891.5 185.2,891.1C187.7,890.7 190.5,889.8 191.3,889.2C193.4,887.4 211.0,882.0 214.6,882.0C216.9,882.0 218.2,881.3 219.5,879.4C222.3,875.1 224.9,873.0 227.4,873.0C228.7,873.0 230.3,872.3 231.0,871.6C231.6,870.8 234.3,869.3 236.8,868.3C239.4,867.4 242.9,865.2 244.6,863.5C246.4,861.9 249.1,859.3 250.7,857.8C252.2,856.2 254.4,855.0 255.4,855.0C256.4,855.0 258.9,853.7 260.9,852.2C262.9,850.6 265.3,849.0 266.3,848.7C267.2,848.3 268.4,847.2 268.8,846.1C269.5,844.1 278.1,837.0 279.9,837.0C280.4,837.0 282.1,835.6 283.7,834.0C285.2,832.4 287.3,831.0 288.2,831.0C289.1,831.0 290.5,829.8 291.2,828.2C292.1,826.4 293.4,825.4 295.2,825.2C296.8,825.0 298.8,823.7 300.0,822.0C301.1,820.5 304.9,816.9 308.4,814.1C312.0,811.4 315.1,808.2 315.5,807.1C315.8,806.0 317.8,804.1 319.8,802.9C323.3,800.8 324.4,800.7 343.3,800.9C354.2,801.0 364.2,801.5 365.6,802.0C367.0,802.6 372.7,803.4 378.3,803.9C387.2,804.7 389.6,805.3 397.1,808.9C401.9,811.2 407.1,813.0 408.7,813.0C410.4,813.0 413.3,814.3 415.6,816.0C418.5,818.2 420.6,819.0 424.0,819.0C427.0,819.0 430.5,820.1 434.4,822.0C437.6,823.7 441.5,825.0 443.1,825.0C444.6,825.0 446.3,825.6 446.7,826.4C447.9,828.4 453.5,831.0 456.9,831.0C458.6,831.0 461.6,832.1 463.6,833.5C465.7,835.0 468.1,835.8 469.1,835.5C471.5,834.7 477.0,837.2 479.9,840.4C481.4,842.0 483.4,843.0 485.1,843.0C486.8,843.0 489.3,844.2 491.3,846.0C493.2,847.6 495.4,849.0 496.3,849.0C497.1,849.0 498.3,849.7 499.0,850.5C499.7,851.3 501.0,852.0 501.9,852.0C502.8,852.0 504.4,852.7 505.4,853.5C506.5,854.3 508.8,855.0 510.4,855.0C512.3,855.1 514.8,856.2 517.0,858.0C518.9,859.7 521.4,861.0 522.7,861.0C524.0,861.0 525.8,862.2 527.1,864.0C528.8,866.2 530.4,867.1 533.9,867.6C536.4,867.9 540.4,869.3 542.7,870.6C545.0,871.9 547.5,873.0 548.3,873.0C549.1,873.0 550.4,873.7 551.1,874.6C554.7,879.0 567.1,884.8 573.2,884.9C575.0,885.0 576.6,886.0 578.0,888.0C579.5,890.1 581.0,891.0 582.8,891.0C585.9,891.0 589.4,893.2 592.8,897.2C594.7,899.4 596.0,900.0 599.3,900.0C601.6,900.0 604.4,900.7 605.4,901.5C606.5,902.3 608.4,903.0 609.7,903.0C610.9,903.0 614.6,905.0 617.9,907.5C621.1,910.0 624.4,912.0 625.1,912.0C625.9,912.0 628.7,912.8 631.5,913.9C634.2,914.9 639.6,916.5 643.5,917.4C647.4,918.3 652.1,920.2 654.1,921.5C656.2,923.0 659.0,924.0 661.1,924.0C664.6,924.0 672.3,927.1 673.5,929.0C673.8,929.5 676.2,930.0 678.8,930.0C681.4,930.1 684.6,930.7 686.0,931.5C687.4,932.3 689.8,932.9 691.3,933.0C692.9,933.0 695.0,933.5 696.1,934.0C697.1,934.6 704.4,935.5 712.3,936.1C720.1,936.7 729.4,937.4 733.0,937.8C740.5,938.7 754.1,938.3 761.9,936.9Z M136.3,875.5C133.5,874.2 130.9,872.7 130.6,872.2C129.9,871.0 132.2,869.0 135.0,868.5C136.3,868.3 137.4,867.9 137.5,867.8C140.8,862.8 142.4,861.0 143.4,861.0C144.0,861.0 146.1,859.7 148.0,858.0C149.9,856.4 152.3,855.1 153.3,855.0C154.3,855.0 155.3,854.3 155.6,853.5C156.0,852.7 156.8,852.0 157.5,852.0C158.2,852.0 159.3,851.4 160.0,850.6C160.6,849.8 162.3,849.0 163.8,848.8C165.6,848.6 166.9,847.6 167.8,845.8C168.5,844.2 169.9,843.0 171.0,843.0C172.0,843.0 173.2,842.5 173.5,841.9C174.9,839.7 182.4,835.0 184.5,835.0C185.7,835.0 187.5,834.1 188.5,833.0C189.5,831.9 191.2,831.0 192.2,831.0C194.6,831.0 197.1,829.7 202.7,825.4C205.2,823.5 208.1,822.0 209.3,822.0C210.5,822.0 212.4,821.3 213.4,820.5C214.5,819.7 216.8,819.0 218.6,819.0C220.3,819.0 222.3,818.4 222.9,817.6C223.6,816.8 225.5,815.8 227.1,815.5C228.7,815.1 230.2,814.4 230.5,813.9C230.9,813.4 231.8,813.0 232.6,813.0C233.4,813.0 236.8,811.6 240.2,810.0C243.5,808.4 246.8,807.0 247.5,807.0C248.2,807.0 249.3,806.3 250.0,805.5C250.9,804.4 253.2,804.0 258.0,804.0C261.7,804.0 266.7,803.3 269.0,802.5C273.8,800.8 290.5,800.4 291.5,802.0C291.8,802.5 290.6,803.6 288.7,804.4C286.3,805.4 285.1,806.6 284.7,808.6C284.0,811.4 275.6,819.0 273.1,819.0C272.5,819.0 270.8,820.4 269.3,822.0C267.9,823.6 266.1,825.0 265.4,825.0C264.7,825.0 263.2,826.4 262.0,828.0C260.8,829.6 259.0,831.0 258.0,831.0C256.9,831.0 255.6,831.8 255.1,832.9C254.5,833.9 253.0,835.0 251.8,835.4C250.5,835.7 247.8,837.5 245.7,839.5C243.6,841.4 241.0,843.0 239.9,843.0C238.8,843.0 237.5,844.0 236.9,845.2C235.8,847.7 229.7,851.8 224.0,854.0C222.1,854.8 219.3,856.7 217.8,858.2C216.1,860.0 214.2,861.0 212.2,861.0C210.2,861.0 208.0,862.1 205.4,864.5C201.5,868.1 200.7,868.4 193.6,869.4C191.5,869.7 189.0,870.6 188.0,871.5C187.1,872.3 184.7,873.0 182.7,873.0C180.7,873.0 177.3,873.6 175.3,874.4C166.3,877.6 163.8,878.0 152.9,877.9C143.2,877.8 140.8,877.5 136.3,875.5Z M486.4,817.5C484.2,816.8 480.9,815.5 479.2,814.6C477.5,813.7 474.3,813.0 472.1,813.0C469.1,813.0 467.2,812.3 464.8,810.1C460.7,806.5 454.8,804.0 450.5,804.0C448.7,804.0 446.7,803.3 446.0,802.5C445.3,801.7 443.2,801.0 441.3,801.0C438.6,801.0 436.7,800.0 432.7,796.5C429.8,794.0 427.0,792.0 426.4,792.0C425.8,792.0 424.5,791.1 423.6,790.1C422.6,789.1 420.4,787.9 418.7,787.6C414.9,786.8 411.0,783.8 411.0,781.6C411.0,779.6 412.3,779.6 423.0,781.5C433.3,783.3 458.6,783.5 462.7,781.8C464.2,781.2 468.9,780.3 473.0,780.0C477.1,779.6 483.0,778.3 486.0,777.0C489.0,775.8 493.9,774.4 496.9,774.0C499.8,773.5 502.7,772.7 503.3,772.1C503.9,771.5 505.8,771.0 507.5,771.0C509.5,771.0 511.7,770.0 514.0,767.9C515.8,766.2 519.1,763.9 521.2,762.8C523.3,761.7 525.9,759.7 526.9,758.4C527.9,757.1 529.7,756.0 530.9,756.0C532.1,756.0 533.3,755.4 533.6,754.7C533.8,754.0 535.8,752.4 537.9,751.0C540.1,749.7 543.1,746.6 544.6,744.2C546.2,741.8 548.5,739.1 549.7,738.3C551.0,737.4 552.0,736.0 552.0,735.0C552.0,734.0 553.1,732.5 554.4,731.7C555.9,730.6 557.4,727.8 559.0,722.8C560.2,718.8 561.8,714.1 562.6,712.3C563.6,710.1 564.0,704.7 564.0,693.5C564.0,679.5 563.8,677.6 562.1,675.3C561.0,674.0 559.8,670.8 559.4,668.3C558.9,664.5 557.8,662.9 553.3,658.6C550.3,655.8 546.9,652.0 545.8,650.1C543.2,645.9 533.8,639.8 528.5,638.9C526.3,638.5 522.0,637.3 519.0,636.1C516.0,634.9 511.7,633.8 509.5,633.6C507.3,633.4 505.2,633.2 504.8,633.1C502.9,632.9 504.3,629.1 507.0,626.7C508.6,625.2 510.0,623.3 510.0,622.4C510.0,619.9 513.2,610.6 514.6,608.9C515.4,608.1 516.0,606.6 516.0,605.6C516.0,604.7 516.6,603.7 517.4,603.4C518.2,603.1 519.7,600.8 520.8,598.2C521.9,595.6 524.0,592.4 525.4,591.1C527.0,589.6 528.0,587.6 528.0,585.8C528.0,583.7 528.6,582.7 530.4,582.0C531.8,581.5 533.4,580.2 534.0,579.0C534.6,577.9 535.9,577.0 536.9,577.0C538.0,577.0 540.0,575.6 541.5,573.8C545.4,569.2 552.6,564.0 555.0,564.0C556.2,564.0 558.3,563.1 559.7,562.1C563.7,558.9 572.0,557.7 587.4,558.2C601.1,558.7 607.7,560.1 609.5,563.0C609.8,563.5 611.0,564.0 612.1,564.0C615.4,564.0 625.8,571.2 626.9,574.2C627.6,576.0 628.6,577.0 630.0,577.0C631.2,577.0 632.4,577.9 632.9,579.4C633.4,580.7 634.8,582.0 635.9,582.3C637.2,582.6 638.8,584.8 640.4,588.3C641.7,591.3 643.3,594.1 643.9,594.4C644.5,594.8 645.0,596.6 645.0,598.3C645.0,600.7 646.1,602.7 649.5,606.2C653.9,610.9 654.0,611.1 654.0,617.8C654.0,621.7 653.5,625.4 652.7,626.5C649.7,631.0 648.6,639.6 649.9,649.1C650.5,654.0 651.7,659.7 652.4,661.8C653.7,665.0 655.1,682.9 655.3,698.0C655.6,715.0 651.9,733.6 646.9,739.8C645.9,741.2 645.0,743.5 645.0,745.0C645.0,746.5 644.4,748.3 643.6,748.9C642.9,749.5 641.7,752.1 641.0,754.6C640.3,757.1 638.2,760.8 636.3,762.7C634.5,764.7 633.0,767.3 633.0,768.6C633.0,770.0 632.4,771.0 631.6,771.0C630.8,771.0 628.8,772.7 627.0,774.8C619.9,783.2 616.5,786.3 612.5,788.0C610.2,789.0 606.8,791.6 604.9,793.7C603.0,795.9 600.1,798.3 598.5,799.2C596.9,800.0 594.0,801.4 592.2,802.3C590.3,803.2 587.6,804.0 586.0,804.0C584.3,804.0 580.9,805.7 577.1,808.5C571.9,812.4 570.3,813.0 566.2,813.0C563.6,813.0 561.0,813.4 560.4,813.9C559.9,814.4 556.8,815.8 553.5,816.9C548.0,818.8 545.5,819.0 519.0,818.9C498.8,818.8 489.3,818.4 486.4,817.5Z M374.5,786.0C371.8,785.6 368.4,784.8 367.0,784.2C362.4,782.4 357.5,781.1 352.8,780.5C349.0,779.9 348.0,779.4 348.0,777.9C348.0,776.8 349.1,775.5 350.5,774.8C351.9,774.2 353.0,773.3 353.0,772.8C353.0,772.3 354.3,771.4 355.9,770.9C357.4,770.3 359.2,768.8 359.8,767.5C361.3,764.3 362.1,764.4 364.1,767.8C364.9,769.3 367.6,771.5 370.1,772.8C374.9,775.2 380.0,779.5 382.4,783.2C384.9,787.1 384.0,787.4 374.5,786.0Z M430.0,763.8C428.6,763.2 423.0,762.4 417.5,762.0C410.3,761.4 405.7,760.5 401.3,758.6C397.8,757.1 393.1,756.0 390.6,756.0C388.2,756.0 384.1,755.0 381.4,753.9C376.6,751.7 376.6,751.7 378.8,750.2C380.0,749.4 381.0,748.0 381.0,747.1C381.0,744.7 387.4,738.0 389.7,738.0C391.5,738.0 398.0,730.4 398.0,728.3C398.0,726.8 402.2,723.4 406.7,721.4C409.7,720.1 411.9,717.9 414.5,714.0C417.1,710.1 419.4,707.8 422.8,706.2C425.9,704.6 428.5,702.3 430.4,699.4C431.9,696.9 434.4,694.1 435.9,693.2C440.9,690.0 447.0,684.6 447.0,683.3C447.0,682.5 448.1,681.5 449.5,681.0C450.9,680.5 452.5,678.9 453.0,677.5C453.7,675.6 454.7,675.0 456.9,675.0C458.9,675.0 460.5,674.2 461.9,672.4C464.7,668.9 472.5,663.0 474.5,663.0C475.3,663.0 476.3,662.4 476.6,661.6C477.2,659.9 480.9,658.4 486.5,657.5C488.7,657.2 492.5,655.9 495.0,654.7C501.8,651.4 511.7,651.6 519.5,655.3C522.8,656.9 526.6,658.7 528.0,659.3C531.0,660.7 538.5,668.2 542.5,674.0C545.4,678.2 545.5,678.6 545.8,692.6C546.1,706.6 546.1,706.9 543.0,714.4C540.7,719.9 539.1,722.3 537.2,723.2C535.4,724.1 534.3,725.6 534.0,727.5C533.7,729.5 532.6,730.9 530.7,731.8C529.1,732.6 528.0,733.9 528.0,735.1C528.0,736.2 527.2,737.3 526.2,737.7C525.3,738.0 522.9,739.6 520.9,741.2C518.9,742.7 516.8,744.0 516.3,744.0C515.8,744.0 514.0,745.4 512.2,747.0C510.4,748.6 508.0,750.0 506.9,750.0C505.8,750.0 504.7,750.7 504.4,751.5C504.0,752.3 503.0,753.0 502.1,753.0C501.1,753.0 499.5,753.7 498.4,754.5C497.4,755.3 494.6,756.0 492.3,756.0C488.2,756.0 482.1,758.1 479.0,760.6C478.2,761.3 474.4,762.0 470.5,762.3C466.6,762.6 461.5,763.2 459.0,763.8C453.2,765.2 433.3,765.2 430.0,763.8Z M617.2,622.3C621.1,619.7 621.1,619.6 620.8,613.6C620.5,608.4 620.2,607.4 618.2,606.4C616.9,605.8 615.3,604.7 614.7,604.1C614.1,603.5 611.7,603.0 609.4,603.0C605.8,603.0 604.7,603.5 601.5,607.1C599.3,609.5 598.1,611.8 598.4,612.7C598.7,613.5 599.3,615.4 599.7,616.8C601.5,624.5 610.2,627.2 617.2,622.3Z"/></symbol></svg>
 
-<!-- LANG TOGGLE -->
-<div class="lang-toggle">
-  <button class="lang-btn active" onclick="setLang('ja')" lang="ja" aria-label="日本語で表示">JA</button>
-  <button class="lang-btn" onclick="setLang('en')" lang="en" aria-label="View in English">EN</button>
-</div>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+body.nogl #gl{display:none}
+body.nogl{background:radial-gradient(ellipse 70% 55% at 55% 40%,rgba(46,91,255,.28),transparent 70%),var(--ink)}
+#loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;transition:opacity .8s .2s}
+#loader svg{width:min(260px,55vw);height:auto;fill:var(--mist);animation:rev 1.8s cubic-bezier(.65,0,.25,1) both}
+#loader.done{opacity:0;pointer-events:none}
+@keyframes rev{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ui{position:fixed;z-index:10;transition:opacity .5s,transform .6s cubic-bezier(.65,0,.25,1)}
+.title{left:56px;top:52px;display:flex;flex-direction:column;align-items:flex-start}
+.title svg{width:64px;height:31px;fill:var(--mist);opacity:.9;margin-bottom:26px}
+.title h1{margin:0;font:300 44px/1.15 "Noto Serif JP",serif;letter-spacing:.24em}
+.title .ro{margin-top:10px;font:300 15px "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--dim)}
+.title .rule{width:36px;height:1px;background:var(--co);margin:24px 0 18px}
+.title .tag{font:300 12px "DM Mono",monospace;letter-spacing:.12em;color:var(--mist)}
+.title p{margin:6px 0 0;font-size:13px;color:var(--dim)}
+body.open .title{opacity:0;pointer-events:none;transform:translateY(-8px)}
+</style>
+<div id="loader" aria-hidden="true"><svg viewBox="0 0 1168 560"><use href="#emblem"/></svg></div>
+<canvas id="gl" aria-label="山本卓立の机。モニター、MacBook、iPad、スピーカー、ペンが置かれている。メニューからも同じ内容を開けます。"></canvas>
 
-<!-- NAV -->
-<nav id="nav">
-  <span class="nav-name">Yamamoto Takuto</span>
-  <ul class="nav-links">
-    <li><a href="#vision"><span class="lang-ja">ビジョン</span><span class="lang-en">Vision</span></a></li>
-    <li><a href="#research"><span class="lang-ja">研究</span><span class="lang-en">Research</span></a></li>
-    <li><a href="#projects"><span class="lang-ja">プロジェクト</span><span class="lang-en">Projects</span></a></li>
-    <li><a href="#profile"><span class="lang-ja">プロフィール</span><span class="lang-en">Profile</span></a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- ══ HERO ══ -->
-<header id="top">
-  <div class="hdr-left" id="hdrLeft">
-    <h1 class="name-ja">山本 卓立</h1>
-    <div class="name-en">YAMAMOTO TAKUTO</div>
-    <div class="hdr-line"></div>
-    <div class="hdr-tagline">
-      <span class="lang-ja">早稲田大学大学院 会計研究科<br>会計修士（専門職） 1年</span>
-      <span class="lang-en">Master of Professional Accountancy, Year 1<br>Waseda University Graduate School of Accountancy</span>
-    </div>
-  </div>
-  <div class="hdr-right" id="hdrRight">
-    <div class="value-hook">Accounting × ICT × Data Science</div>
-    <div class="theme-text">
-      <span class="lang-ja">次世代型会計プロフェッショナルへ。<br>統計と機械学習で意思決定を支える。</span>
-      <span class="lang-en">Toward the Next-Generation<br>Accounting Professional —<br>Statistics &amp; Machine Learning for Better Decisions.</span>
-    </div>
-    <div class="hdr-desc">
-      <span class="lang-ja">管理会計ゼミにて、LLMエージェントによる組織シミュレーションと管理会計の研究に取り組みながら、専門性の証明としてUSCPA試験の合格を目指す。</span>
-      <span class="lang-en">Conducting research in a management accounting seminar on LLM-agent organizational simulation and management accounting, while pursuing the USCPA exam as proof of professional expertise.</span>
-    </div>
-    <div class="keywords">
-      <span class="keyword">Accounting</span>
-      <span class="keyword">Data Science</span>
-      <span class="keyword">USCPA Candidate</span>
-      <span class="keyword">Causal Inference</span>
-      <span class="keyword">Machine Learning</span>
-    </div>
-    <div class="audience-nav">
-      <a href="#vision" class="audience-btn">
-        <svg class="btn-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="4.5" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg>
-        <span class="lang-ja">ビジョン・研究方針</span><span class="lang-en">Vision &amp; Research</span>
-        <svg class="btn-arrow" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2.5 7l3.5 3 3.5-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#profile" class="audience-btn">
-        <svg class="btn-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.2"/><path d="M3 17.5c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        <span class="lang-ja">経歴・スキル</span><span class="lang-en">Background &amp; Skills</span>
-        <svg class="btn-arrow" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2.5 7l3.5 3 3.5-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#contact" class="audience-btn">
-        <svg class="btn-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="4.5" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M2 6.5l8 5.5 8-5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="lang-ja">連絡</span><span class="lang-en">Contact</span>
-        <svg class="btn-arrow" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2.5 7l3.5 3 3.5-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-  </div>
+<header class="ui title">
+<svg viewBox="0 0 1168 560" role="img" aria-label="Takuto emblem"><use href="#emblem"/></svg>
+<h1>山本 卓立</h1>
+<div class="ro">YAMAMOTO TAKUTO</div>
+<div class="rule" aria-hidden="true"></div>
+<div class="tag"><span class="ja">会計 × AI × 統計</span><span class="en">Accounting × AI × Statistics</span></div>
+<p><span class="ja">早稲田大学大学院 会計研究科</span><span class="en">Waseda University, Graduate School of Accountancy</span></p>
 </header>
 
-<!-- ══ PAGE BODY (stacks over hero on desktop) ══ -->
-<div id="page-body">
+<style>
+.menu{left:44px;bottom:78px;display:flex;flex-direction:column;align-items:flex-start;transform:rotate(-7deg);transform-origin:0 100%}
+.menu button{position:relative;display:flex;align-items:baseline;gap:14px;background:none;border:0;cursor:pointer;padding:0 26px 0 12px;min-height:44px;text-align:left;margin-left:calc(var(--o)*10px);isolation:isolate}
+.menu button::before{content:"";position:absolute;inset:4px -6px 2px 0;background:linear-gradient(90deg,var(--cy),#9FE6FF);clip-path:polygon(0 18%,100% 0,97% 100%,2% 86%);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s cubic-bezier(.65,0,.25,1);z-index:-1}
+.menu button::after{content:"";position:absolute;left:-2px;right:-14px;bottom:2px;height:1px;background:rgba(92,214,255,.35);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s .05s cubic-bezier(.65,0,.25,1)}
+.menu .n{font:300 11px "DM Mono",monospace;color:rgba(232,236,245,.4);transition:color .25s}
+.menu .w{display:inline-block;font:600 italic 34px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:rgba(232,236,245,.72);transform-origin:0 70%;transition:color .25s,transform .3s cubic-bezier(.65,0,.25,1)}
+.menu button:hover::before,.menu button:focus-visible::before{transform:scaleX(1)}
+.menu button:hover::after,.menu button:focus-visible::after{transform:scaleX(1)}
+.menu button:hover .w,.menu button:focus-visible .w{color:#06102E;transform:scale(1.22)}
+.menu button:hover .n,.menu button:focus-visible .n{color:#06102E}
+.menu button:focus-visible{outline:0}
+body.open .menu{opacity:0;pointer-events:none;transform:translateX(-12px)}
+.hud{z-index:21;left:56px;bottom:30px;display:flex;gap:22px;align-items:center;font:300 11px "DM Mono",monospace;letter-spacing:.14em}
+.hud button{background:none;border:0;cursor:pointer;min-height:32px;padding:0;color:rgba(232,236,245,.45);letter-spacing:.14em;transition:color .3s}
+.hud button[aria-pressed=true]{color:var(--mist);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--co2)}
+.hud .bgm{opacity:0;transition:opacity .6s;color:rgba(232,236,245,.4)}body.snd-on .hud .bgm{opacity:1}
+.hud .sep{color:rgba(232,236,245,.25)}
+.cal{right:48px;top:44px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;transform:rotate(-7deg);transform-origin:100% 0}
+.cal .d{display:flex;align-items:baseline;gap:12px;font:600 italic 52px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.cal .d span+span{font-size:24px;color:var(--cy);letter-spacing:.06em}
+.cal .m{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 10px;background:linear-gradient(90deg,transparent,rgba(10,26,92,.85));clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.cal .m svg{width:22px;height:22px}
+.cal .m b{display:block;font:500 italic 15px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.cal .m small{display:block;font:300 10.5px "DM Mono",monospace;letter-spacing:.12em;color:var(--dim)}
+body.open .cal{opacity:0;pointer-events:none}
+.hint{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:rgba(232,236,245,.4)}
+body.open .hint{opacity:0}
+.tip{position:fixed;z-index:12;pointer-events:none;font:600 italic 18px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#06102E;padding:2px 16px 2px 12px;background:linear-gradient(90deg,var(--cy),#A8E9FF);clip-path:polygon(3% 0,100% 0,96% 100%,0 100%);transform:translate(16px,-150%) rotate(-7deg);opacity:0;transition:opacity .2s}
+.tip.on{opacity:1}
+</style>
+<nav class="ui menu" aria-label="メニュー">
+<button data-sec="profile" style="--o:0"><span class="n">01</span><span class="w">Profile</span></button>
+<button data-sec="research" style="--o:1"><span class="n">02</span><span class="w">Research</span></button>
+<button data-sec="projects" style="--o:2"><span class="n">03</span><span class="w">Projects</span></button>
+<button data-sec="apps" style="--o:3"><span class="n">04</span><span class="w">Apps</span></button>
+<button data-sec="this-site" style="--o:4"><span class="n">05</span><span class="w">This site</span></button>
+<button data-sec="vision" style="--o:5"><span class="n">06</span><span class="w">Vision</span></button>
+<button data-sec="hobbies" style="--o:6"><span class="n">07</span><span class="w">Hobbies</span></button>
+<button data-sec="contact" style="--o:7"><span class="n">08</span><span class="w">Contact</span></button>
+</nav>
+<div class="ui hud">
+<span><button id="ja" aria-pressed="true" lang="ja">JA</button> <span class="sep">/</span> <button id="en" aria-pressed="false" lang="en">EN</button></span>
+<button id="snd" aria-pressed="false">SOUND OFF</button>
+<span class="bgm" id="bgmT">BGM — Velvet Crossing</span>
+<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+</div>
+<div class="ui hint"><span class="ja">机の上のものにも触れられます</span><span class="en">The desk is interactive</span></div>
+<div class="tip" id="tip"></div>
+<div class="ui cal" aria-label="今日の日付と月齢">
+<div class="d"><span id="cMD">12/06</span><span id="cDow">SUN</span></div>
+<div class="m"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.5" fill="rgba(232,236,245,.12)"/><path id="cMoon" fill="#E8ECF5"/></svg><span><b id="cPh">—</b><small id="cTime">--:--</small></span></div>
+</div>
 
-<!-- divider -->
-<div class="section-divider"></div>
+<style>
+ #wipe{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#wipe i{position:absolute;top:-20%;bottom:-20%;left:0;width:34vw;transform:translateX(-140%) skewX(-24deg);opacity:.0}
+#wipe i:nth-child(1){background:linear-gradient(90deg,rgba(10,26,92,.0),rgba(10,26,92,.85));width:46vw}
+#wipe i:nth-child(2){background:linear-gradient(90deg,rgba(46,91,255,.0),rgba(46,91,255,.55));width:22vw}
+#wipe i:nth-child(3){background:var(--cy);width:3px}
+#wipe.go i{animation:sweep .9s cubic-bezier(.65,0,.25,1) both}
+#wipe.go i:nth-child(2){animation-delay:.06s}#wipe.go i:nth-child(3){animation-delay:.12s}
+@keyframes sweep{0%{transform:translateX(-60vw) skewX(-24deg);opacity:1}100%{transform:translateX(160vw) skewX(-24deg);opacity:1}}
+.chrome{position:fixed;z-index:20;opacity:0;pointer-events:none;transition:opacity .5s}
+body.open .chrome{opacity:1;pointer-events:auto}
+.mini{left:56px;top:44px;display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;padding:6px 0}
+.mini svg{width:44px;height:21px;fill:var(--mist)}.mini span{font:300 14px "Cormorant Garamond",serif;letter-spacing:.36em}
+.esc{right:48px;top:46px;min-height:40px;padding:0 16px;background:var(--glass);border:1px solid var(--line);font:300 11px "DM Mono",monospace;letter-spacing:.16em;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .3s}
+.esc:hover{border-color:var(--co2)}
+.panel{position:fixed;z-index:15;opacity:0;visibility:hidden;transition:opacity .5s,transform .7s cubic-bezier(.65,0,.25,1),visibility 0s .7s}
+.panel.on{opacity:1;visibility:visible;transition:opacity .7s .45s,transform .9s .35s cubic-bezier(.22,1,.36,1),visibility 0s}
+.glass{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+.hd{display:flex;align-items:baseline;gap:16px;margin:0 0 6px}
+.hd .n{font:300 11px "DM Mono",monospace;color:var(--co2);letter-spacing:.1em}
+.hd h2{position:relative;margin:0;font:600 italic 50px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;padding-bottom:6px}
+.hd h2::after{content:"";position:absolute;left:0;right:-30px;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),transparent);transform:skewX(-30deg)}
+.sub{margin:0 0 28px;color:var(--dim);font-size:13.5px}
+.meta{font:300 11px "DM Mono",monospace;letter-spacing:.1em;color:rgba(232,236,245,.5)}
+.st{font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
+.st.w{color:rgba(232,236,245,.55)}
+.lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:300 12px "DM Mono",monospace;letter-spacing:.12em;color:var(--mist);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .3s,color .3s}
+.lnk:hover{border-color:var(--co2);color:#fff}
+.lnk .ar{display:inline-block;transition:transform .35s cubic-bezier(.65,0,.25,1)}.lnk:hover .ar{transform:translate(3px,-3px)}
+.lnk:focus-visible{outline-offset:2px}
+</style>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<button class="chrome mini" id="mini" aria-label="机に戻る"><svg viewBox="0 0 1168 560" aria-hidden="true"><use href="#emblem"/></svg><span>YAMAMOTO TAKUTO</span></button>
+<button class="chrome esc" id="esc" aria-label="閉じて机に戻る">CLOSE — ESC</button>
 
-<!-- ══ VISION ══ -->
-<section class="vision-section" id="vision">
-  <div class="section-inner">
-    <div class="section-label">Vision</div>
-    <h2 class="section-title reveal">
-      <span class="lang-ja">大学院で成し遂げたいこと</span>
-      <span class="lang-en">What I Aim to Achieve in Graduate School</span>
-    </h2>
-    <div class="section-sub reveal">
-      <span class="lang-ja">会計を軸に、ICTとデータで意思決定を支える専門性を構築する。3つの柱に集約した行動指針。</span>
-      <span class="lang-en">Building expertise that supports decision-making through accounting, ICT, and data — three core pillars.</span>
-    </div>
-    <div class="pillars">
-      <div class="pillar reveal">
-        <div class="pillar-num">01</div>
-        <h3 class="pillar-title">
-          <span class="lang-ja">テクノロジーによる会計の革新</span>
-          <span class="lang-en">Innovating Accounting Through Technology</span>
-        </h3>
-        <div class="pillar-body">
-          <span class="lang-ja">ICTの進化が会計実務・経営管理に与える影響を研究し、実務直結のイノベーションを探求する。</span>
-          <span class="lang-en">Researching how ICT reshapes accounting practice and management, exploring innovations directly applicable to the field.</span>
-        </div>
-        <div class="pillar-detail">
-          <span class="lang-ja">AI・機械学習を活用した業務自動化や意思決定支援の仕組みを構想し、実際にアプリケーションとして形にする。会計的知見と技術的知識を融合させた高付加価値なソリューションを目指す。</span>
-          <span class="lang-en">Designing AI- and machine learning-driven workflow automation and decision-support systems — and building them into working applications. Merging accounting judgment with technical knowledge for high-value solutions.</span>
-        </div>
-      </div>
-      <div class="pillar reveal">
-        <div class="pillar-num">02</div>
-        <h3 class="pillar-title">
-          <span class="lang-ja">データ駆動型アプローチ × 統計・機械学習</span>
-          <span class="lang-en">Data-Driven Approach × Statistics &amp; Machine Learning</span>
-        </h3>
-        <div class="pillar-body">
-          <span class="lang-ja">学部の統計分析経験を活かし、統計・機械学習を用いたビジネスアナリティクスを深化させる。</span>
-          <span class="lang-en">Deepening business analytics using statistics and machine learning, building on undergraduate statistical research.</span>
-        </div>
-        <div class="pillar-detail">
-          <span class="lang-ja">会計専門コースに身を置きつつ、因果推論・統計モデル・機械学習の手法を積極的に習得。現在は管理会計ゼミにて、LLMエージェントを用いた組織シミュレーションを中心に、実験と実証の両面から管理会計データの構造解明と意思決定支援ツールの開発を目指している。</span>
-          <span class="lang-en">While grounded in the accounting curriculum, actively developing expertise in causal inference, statistical modeling, and machine learning. Current work in the management accounting seminar centers on LLM-agent organizational simulation, combining experiments and empirical analysis to uncover structural patterns in management accounting data and build decision-support tools.</span>
-        </div>
-      </div>
-      <div class="pillar reveal">
-        <div class="pillar-num">03</div>
-        <h3 class="pillar-title">
-          <span class="lang-ja">USCPA試験合格 × 実践力の養成</span>
-          <span class="lang-en">USCPA Exam Success × Applied Competence</span>
-        </h3>
-        <div class="pillar-body">
-          <span class="lang-ja">在学中はUSCPA試験の全科目合格を目標とし、公認会計士試験は卒業後の取得を見据える。理論と実践の有機的な統合を図る。</span>
-          <span class="lang-en">Aiming to pass all USCPA sections during graduate study, with the Japanese CPA exam planned after graduation — organically linking theory and practice.</span>
-        </div>
-        <div class="pillar-detail">
-          <span class="lang-ja">単なる試験対策に留まらず、大学院での理論研究と実践的学びを結びつけることで、実務に即応できる高度な応用力を養う。資格取得はゴールではなく、専門性を証明するための手段と位置づけている。</span>
-          <span class="lang-en">Going beyond exam prep — connecting graduate research with practical learning to develop advanced professional judgment. The qualifications themselves are not the goal, but a means of proving professional expertise.</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<style>
+#p-profile{left:50%;top:50%;width:min(640px,92vw);transform:translate(-50%,-47%)}
+#p-profile.on{transform:translate(-50%,-50%)}
+.paper{position:relative;background:#F3F1EC radial-gradient(circle,rgba(20,24,40,.10) .8px,transparent 1.1px) 0 0/22px 22px;color:#15171F;padding:44px 52px 48px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.5) inset}
+.paper .l{clip-path:inset(0 100% 0 0);width:fit-content}
+#p-profile.on .l{animation:rev 1.1s cubic-bezier(.65,0,.25,1) forwards;animation-delay:calc(.9s + var(--i)*.55s)}
+.paper .lb{position:absolute;right:52px;top:46px;font:300 10.5px "DM Mono",monospace;letter-spacing:.18em;color:#6A7086}
+.paper h2{margin:0;font:300 38px/1.3 "Noto Serif JP",serif;letter-spacing:.18em}
+.paper .ro{margin:2px 0 26px;font:italic 300 18px "Cormorant Garamond",serif;letter-spacing:.08em;color:#4A5068}
+.paper .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(21,23,31,.12);font:400 16px/1.6 "Noto Serif JP",serif}
+.paper .row .y{font:300 12px "DM Mono",monospace;color:#6A7086}
+.paper .now{margin-left:12px;font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co)}
+.paper .sk{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px "Noto Serif JP",serif;color:#30354A}
+.paper .sig{position:absolute;right:48px;bottom:40px;width:86px;height:41px;fill:#15171F;opacity:.75}
+.pen{position:absolute;width:260px;height:14px;left:var(--px,70%);top:var(--py,80%);transform-origin:0 50%;transform:rotate(34deg);transition:left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1);pointer-events:none;filter:drop-shadow(6px 10px 6px rgba(0,0,0,.35))}
+</style>
+<section class="panel" id="p-profile" role="dialog" aria-modal="true" aria-labelledby="h-profile">
+<div class="paper">
+<span class="lb">01 — PROFILE</span>
+<div class="l" style="--i:0"><h2 id="h-profile">山本 卓立</h2></div>
+<div class="l ro" style="--i:0">Yamamoto Takuto</div>
+<div class="l row" style="--i:1;width:100%"><span class="y">2019</span><span><span class="ja">横浜市立横浜サイエンスフロンティア高等学校</span><span class="en">Yokohama Science Frontier High School</span></span></div>
+<div class="l row" style="--i:2;width:100%"><span class="y">2022</span><span><span class="ja">早稲田大学 人間科学部</span><span class="en">Waseda University, School of Human Sciences</span></span></div>
+<div class="l row" style="--i:3;width:100%"><span class="y">2026</span><span><span class="ja">早稲田大学大学院 会計研究科</span><span class="en">Waseda University, Graduate School of Accountancy</span><span class="now">NOW</span></span></div>
+<div class="l sk" style="--i:4"><span><span class="ja">統計検定2級</span><span class="en">Statistics Certificate, Grade 2</span></span><span>Python · R · JavaScript</span><span><span class="ja">USCPA・G検定 学習中（公認会計士は卒業後）</span><span class="en">Studying for the USCPA and JDLA G-Test (JCPA after graduation)</span></span></div>
+<svg class="sig" viewBox="0 0 1168 560" aria-hidden="true"><use href="#emblem"/></svg>
+<svg class="pen" id="pen" viewBox="0 0 260 14" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F0"/><stop offset="1" stop-color="#D9D2C2"/></linearGradient><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6B98A"/><stop offset="1" stop-color="#A9875A"/></linearGradient><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F8"/><stop offset="1" stop-color="#9AA1AE"/></linearGradient></defs><polygon points="0,7 18,3 18,11" fill="url(#mg)"/><rect x="18" y="2" width="44" height="10" rx="2" fill="url(#og)"/><rect x="62" y="2" width="196" height="10" rx="5" fill="url(#pg)"/><rect x="170" y="0" width="70" height="3" rx="1.5" fill="url(#mg)"/></svg>
+</div>
 </section>
 
-<!-- divider -->
-<div class="section-divider"></div>
-
-<!-- ══ RESEARCH ══ -->
-<section class="section" id="research">
-  <div class="section-inner">
-    <div class="section-label reveal">Research</div>
-    <h2 class="section-title reveal">
-      <span class="lang-ja">研究活動</span>
-      <span class="lang-en">Research</span>
-    </h2>
-    <div class="section-sub reveal">
-      <span class="lang-ja">学部で培った統計的アプローチを、大学院では管理会計の実証研究へと発展させている。</span>
-      <span class="lang-en">Building on the quantitative approach developed as an undergraduate, now extended into empirical research in management accounting at graduate school.</span>
-    </div>
-    <div class="research-card reveal" style="margin-bottom:28px;">
-      <div class="research-meta">2026– &ensp;／&ensp; <span class="lang-ja">教授との共同研究</span><span class="lang-en">Joint Research with a Professor</span></div>
-      <span class="keyword" style="margin-bottom:16px; display:inline-block;">
-        <span class="lang-ja">研究中</span><span class="lang-en">In Progress</span>
-      </span>
-      <h3 class="res-title">
-        <span class="lang-ja">LLM × 管理会計<br>― 大規模言語モデルが管理会計にもたらす可能性 ―</span>
-        <span class="lang-en">LLMs × Management Accounting<br>― Exploring What Large Language Models Bring to Management Accounting ―</span>
-      </h3>
-      <div class="res-summary-short">
-        <span class="lang-ja">教授と共同で、LLMエージェントによる組織シミュレーションと管理会計をテーマとした研究を進めている。仮想企業に3階層（トップ／ミドル／ロワー）のLLMエージェントを配置し、その相互作用から、管理会計の仕組みが意思決定に与える影響を観察する。前段階の実験として、LLM店長の価格設定学習と、予算スラック（予算の水増し）の検証を公開済み。</span>
-        <span class="lang-en">Joint research with a professor on LLM-agent organizational simulation and management accounting. A virtual firm staffed by three tiers of LLM agents — top, middle, and lower management — is used to observe how management accounting mechanisms shape decision-making. Two preliminary experiments are already public: one on LLM managers learning pricing, and one on budgetary slack.</span>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px;">
-        <a href="https://github.com/takuto-yamamoto/cafe-llm-pricing" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">実験1：カフェ価格設定実験</span><span class="lang-en">Experiment 1: Café Pricing</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="https://github.com/takuto-yamamoto/budget-slack-llm" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">実験2：予算スラック実験</span><span class="lang-en">Experiment 2: Budgetary Slack</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="research-card reveal" style="margin-bottom:28px;">
-      <div class="research-meta">2026– &ensp;／&ensp; Waseda University Graduate School of Accountancy（管理会計ゼミ）</div>
-      <span class="keyword" style="margin-bottom:16px; display:inline-block;">
-        <span class="lang-ja">研究中</span><span class="lang-en">In Progress</span>
-      </span>
-      <h3 class="res-title">
-        <span class="lang-ja">管理会計における実証分析<br>― 因果推論・機械学習を用いたアプローチ ―</span>
-        <span class="lang-en">Empirical Analysis in Management Accounting<br>― A Causal Inference and Machine Learning Approach ―</span>
-      </h3>
-      <div class="res-summary-short">
-        <span class="lang-ja">管理会計ゼミにて、差分の差分法（DID）やパネルデータ分析、機械学習といった手法基盤を構築している。組織シミュレーションの分析手法としても用い、応用テーマとしてCEO報酬格差や女性管理職比率といった人的資本に関わる論点も候補としている。</span>
-        <span class="lang-en">Building a methodological foundation in the management accounting seminar — difference-in-differences (DID), panel data analysis, and machine learning. These methods also support the analysis of the organizational simulation, with human-capital topics such as CEO pay disparity and the proportion of women in management as candidate applications.</span>
-      </div>
-    </div>
-
-    <div class="research-card reveal">
-      <div class="research-meta">2022–2026 &ensp;／&ensp; Waseda University, Faculty of Human Sciences</div>
-      <h3 class="res-title">
-        <span class="lang-ja">学校外教育費支出の規定要因<br>― 中学生の塾代に対する保護者要因の統計的検証 ―</span>
-        <span class="lang-en">Determinants of Out-of-School Education Expenditure<br>― A Statistical Examination of Parental Factors ―</span>
-      </h3>
-      <div class="res-summary-short">
-        <span class="lang-ja">SSM調査2015年データ（688世帯）を用いた重回帰分析により、塾代格差の構造的要因を解明。世帯年収・親の学歴に加え、保護者の「教育熱意」や「通塾経験」が独立した影響を持つことを統計的に検証した。</span>
-        <span class="lang-en">Using SSM Survey 2015 data (688 households) and multiple regression analysis, this study revealed structural drivers of private tutoring expenditure — identifying household income, parental education, and parental attitudes as independent predictors.</span>
-      </div>
-      <button class="toggle-btn" id="resToggle" onclick="toggleRes()">
-        <span class="toggle-icon">+</span>
-        <span class="lang-ja">詳細を見る</span><span class="lang-en">Read more</span>
-      </button>
-      <div class="res-detail" id="resDetail">
-        <div class="res-detail-body">
-          <span class="lang-ja">保護者の「教育への熱意」や「自身の通塾経験」は所得・学歴とは独立した押し上げ要因として機能し、教育格差の是正には経済支援に加え、保護者間の情報格差解消と地域特性を踏まえた多角的施策が必要であることを提言した。</span>
-          <span class="lang-en">Parental enthusiasm and personal tutoring experience had significant independent effects beyond income and credentials. The study recommends multi-pronged policy — addressing not only economic barriers but also information gaps among parents and regional disparities.</span>
-        </div>
-      </div>
-      <div class="res-quote">
-        <span class="lang-ja">「親の『学歴』と『塾経験』が、無意識に子の選択肢を縛る。― 教育格差の再生産メカニズムを計量化する。」</span>
-        <span class="lang-en">"Parental education and tutoring experience silently constrain children's opportunities. — Quantifying the reproduction mechanisms of educational inequality."</span>
-      </div>
-    </div>
-  </div>
+<style>
+#p-research{left:50%;top:50%;width:min(1120px,92vw);transform:translate(-50%,-48%)}
+#p-research.on{transform:translate(-50%,-50%)}
+#p-research>.glass{padding:40px 44px 44px}
+.rgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-top:1px solid var(--line)}
+.rgrid .col{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.rc{padding:26px 28px 26px 0;display:flex;flex-direction:column;gap:12px}
+.rgrid .col .rc{padding-left:28px;padding-right:0}
+.rgrid .col .rc+.rc{border-top:1px solid var(--line)}
+.rc h3{margin:0;font:400 19px/1.55 "Noto Serif JP",serif;letter-spacing:.04em}
+.rc .rd{margin:0;font-size:13.5px;color:var(--dim);line-height:1.85}
+.rc .top{display:flex;gap:16px}
+.org{position:relative;height:150px;margin:6px 0}
+.org svg{position:absolute;inset:0;width:100%;height:100%}
+.org span{position:absolute;transform:translateX(-50%);font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+.figs{display:flex;gap:36px;align-items:baseline}.figs b{display:block;font:300 40px/1 "Cormorant Garamond",serif;color:#fff}
+.tags{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+<section class="panel" id="p-research" role="dialog" aria-modal="true" aria-labelledby="h-research">
+<div class="glass">
+<div class="hd"><span class="n">02</span><h2 id="h-research">Research</h2></div>
+<p class="sub"><span class="ja">統計の手法を、管理会計の研究へ。</span><span class="en">Statistical methods, applied to management accounting.</span></p>
+<div class="rgrid">
+<div class="rc">
+<div class="top"><span class="st">IN PROGRESS</span><span class="st w">JOINT RESEARCH WITH A PROFESSOR</span></div>
+<h3><span class="ja">LLMエージェントによる組織シミュレーションと管理会計</span><span class="en">Organisational simulation with LLM agents, and management accounting</span></h3>
+<p class="rd"><span class="ja">仮想企業に3階層（トップ／ミドル／ロワー）のLLMエージェントを配置し、相互作用から管理会計の仕組みが意思決定に与える影響を観察する。前段階として、価格設定学習と予算スラックの実験を公開済み。</span><span class="en">A virtual firm staffed by three tiers of LLM agents — top, middle, lower — to observe how management-accounting mechanisms shape decisions. Two preliminary experiments, on pricing and budgetary slack, are already public.</span></p>
+<div class="org" role="img" aria-label="トップ、ミドル、ロワーの3階層のエージェント">
+<svg viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(124,151,255,.55)" stroke-width="1" fill="none"><line x1="250" y1="22" x2="140" y2="72"/><line x1="250" y1="22" x2="360" y2="72"/><line x1="140" y1="72" x2="75" y2="122"/><line x1="140" y1="72" x2="205" y2="122"/><line x1="360" y1="72" x2="295" y2="122"/><line x1="360" y1="72" x2="425" y2="122"/></g><g fill="#0A0D16" stroke="#7C97FF" stroke-width="1.2"><circle cx="250" cy="22" r="6" fill="#7C97FF"/><circle cx="140" cy="72" r="5"/><circle cx="360" cy="72" r="5"/><circle cx="75" cy="122" r="4"/><circle cx="205" cy="122" r="4"/><circle cx="295" cy="122" r="4"/><circle cx="425" cy="122" r="4"/></g></svg>
+<span style="left:50%;top:-2px">TOP</span><span style="left:28%;top:36px">MIDDLE</span><span style="left:72%;top:36px">MIDDLE</span><span style="left:50%;top:128px">LOWER</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<a class="lnk" href="https://github.com/takuto-yamamoto/cafe-llm-pricing" style="justify-content:space-between"><span><span class="ja">実験1 — カフェの価格設定</span><span class="en">Experiment 1 — café pricing</span></span><span>GITHUB <span class="ar">↗</span></span></a>
+<a class="lnk" href="https://github.com/takuto-yamamoto/budget-slack-llm" style="justify-content:space-between"><span><span class="ja">実験2 — 予算スラック</span><span class="en">Experiment 2 — budgetary slack</span></span><span>GITHUB <span class="ar">↗</span></span></a>
+</div>
+</div>
+<div class="col">
+<div class="rc">
+<div class="top"><span class="st">IN PROGRESS</span></div>
+<h3><span class="ja">因果推論・機械学習による管理会計の実証分析</span><span class="en">Empirical management accounting with causal inference and machine learning</span></h3>
+<p class="rd"><span class="ja">差分の差分法やパネルデータ分析、機械学習の手法基盤を構築し、組織シミュレーションの分析にも用いる。応用テーマとして、CEO報酬格差や女性管理職比率といった人的資本の論点も候補としている。</span><span class="en">Building a toolkit of difference-in-differences, panel-data and machine-learning methods, also used to analyse the organisational simulation. Candidate applications include CEO pay gaps and the share of women in management.</span></p>
+<div class="tags meta"><span>DID</span><span>PANEL DATA</span><span>MACHINE LEARNING</span></div>
+</div>
+<div class="rc">
+<div class="top"><span class="st w">UNDERGRADUATE THESIS</span></div>
+<h3><span class="ja">学校外教育費支出の規定要因</span><span class="en">What drives spending on out-of-school education</span></h3>
+<div class="figs"><div><b>688</b><span class="meta">HOUSEHOLDS</span></div><div><b>SSM 2015</b><span class="meta">MULTIPLE REGRESSION</span></div></div>
+<p class="rd"><span class="ja">SSM調査2015（688世帯）の重回帰分析で、世帯年収・親の学歴に加え、保護者の教育熱意と通塾経験が塾代に独立した影響を持つことを検証した。</span><span class="en">Multiple regression on SSM 2015 data (688 households) showed that parents' educational enthusiasm and their own cram-school experience affect tutoring spending independently of income and education.</span></p>
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- divider -->
-<div class="section-divider"></div>
-
-<!-- ══ PROJECTS ══ -->
-<section class="section" id="projects">
-  <div class="section-inner">
-    <div class="section-label reveal">Projects</div>
-    <h2 class="section-title reveal">
-      <span class="lang-ja">プロジェクト・制作物</span>
-      <span class="lang-en">Projects &amp; Work</span>
-    </h2>
-    <div class="section-sub reveal">
-      <span class="lang-ja">研究と資格取得と並行して、アイデアを形にし、公開し、使われるところまで届ける取り組みにも挑戦している。</span>
-      <span class="lang-en">Alongside research and professional qualifications, turning ideas into tools that ship and get used.</span>
-    </div>
-    <div class="project-grid">
-      <div class="project-card reveal">
-        <div class="project-type">Released</div>
-        <h3 class="project-title">
-          <span class="lang-ja">学習管理アプリ「復習マネージャー」</span>
-          <span class="lang-en">&ldquo;Review Manager&rdquo; — Study Habit App</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">勉強習慣を作るためのノウハウを詰め込んだ学習管理アプリ。「復習・計画・ToDo」の3種類のタスクを組み合わせ、忘却に抗う復習間隔の設計と勉強時間の記録を一体で管理できる。公開後も継続的に改良を重ねている。</span>
-          <span class="lang-en">A study management app built around the practices that actually sustain a learning habit. It combines three task types — review, plan, and to-do — linking spaced review intervals with study-time tracking. Continuously improved since release.</span>
-        </div>
-        <a href="https://takuto-yamamoto.github.io/review.log/" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">アプリを見る</span><span class="lang-en">View the app</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <div class="project-status">
-          <span class="lang-ja">公開中 / 更新継続中</span><span class="lang-en">Live / Actively Maintained</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Released</div>
-        <h3 class="project-title">
-          <span class="lang-ja">睡眠アプリ「ねむり帳」</span>
-          <span class="lang-en">&ldquo;Nemuri-cho&rdquo; — Sleep Log App</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">軽量で、使いやすさに特化した睡眠アプリ。機能を詰め込むのではなく、毎日迷わず使えるシンプルさを重視して設計した。</span>
-          <span class="lang-en">A lightweight sleep app built around ease of use. Rather than piling on features, it is designed for a simplicity that makes it effortless to use every day.</span>
-        </div>
-        <a href="https://takuto-yamamoto.github.io/sleep/" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">アプリを見る</span><span class="lang-en">View the app</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <div class="project-status">
-          <span class="lang-ja">公開中</span><span class="lang-en">Live</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Released</div>
-        <h3 class="project-title">
-          <span class="lang-ja">単語カードアプリ「単語カード」</span>
-          <span class="lang-en">&ldquo;Tango Card&rdquo; — Flashcard App</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">古文単語などを覚えるための単語カードアプリ。教科やテーマごとにフォルダを作ってカードを整理でき、オフラインでも使えるPWAとして公開している。日常の学習に使いながら継続的に改良中。</span>
-          <span class="lang-en">A flashcard app for memorizing vocabulary such as classical Japanese words. Cards are organized into folders by subject or theme, and the app works offline as a PWA. Used in daily study and continuously improved.</span>
-        </div>
-        <a href="https://takuto-yamamoto.github.io/flashcard/" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">アプリを見る</span><span class="lang-en">View the app</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <div class="project-status">
-          <span class="lang-ja">公開中 / 更新継続中</span><span class="lang-en">Live / Actively Maintained</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Research Tool</div>
-        <h3 class="project-title">
-          <span class="lang-ja">因果推論ツール</span>
-          <span class="lang-en">Causal Inference Tool</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">因果推論の分析を支援するPythonツール。研究で用いる推定・検証の手順を再利用可能な形にまとめ、コードとともに公開している。</span>
-          <span class="lang-en">A Python tool supporting causal inference analysis, packaging estimation and validation workflows used in research into a reusable, publicly available form.</span>
-        </div>
-        <a href="https://github.com/takuto-yamamoto/causal-inference-tool" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">GitHubで見る</span><span class="lang-en">View on GitHub</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <div class="project-status">
-          <span class="lang-ja">公開中</span><span class="lang-en">Public</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Research Tool</div>
-        <h3 class="project-title">
-          <span class="lang-ja">DCF感度分析ツール</span>
-          <span class="lang-en">DCF Sensitivity Analysis</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">DCF法による企業価値評価の感度分析ツール。割引率や成長率などの前提条件の変化が評価額に与える影響を可視化する。</span>
-          <span class="lang-en">A sensitivity analysis tool for DCF valuation, visualizing how changes in assumptions such as discount and growth rates affect estimated firm value.</span>
-        </div>
-        <a href="https://github.com/takuto-yamamoto/dcf-sensitivity-analysis" class="project-link" target="_blank" rel="noopener">
-          <span class="lang-ja">GitHubで見る</span><span class="lang-en">View on GitHub</span>
-          <svg viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <div class="project-status">
-          <span class="lang-ja">公開中</span><span class="lang-en">Public</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Development</div>
-        <h3 class="project-title">
-          <span class="lang-ja">在宅介護支援アプリ「Carendy」</span>
-          <span class="lang-en">&ldquo;Carendy&rdquo; — Home Care Support App</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">在宅介護に必要な機能を一つにまとめ、「これさえあれば回る」状態を目指すアプリケーション「Carendy」を開発中。複数のツールに分散しがちな記録・管理を集約し、介護を担う人々の日常的な負担に応える仕組みづくりを目指す。</span>
-          <span class="lang-en">Developing &ldquo;Carendy,&rdquo; an application that consolidates everything home caregiving requires into a single place. By bringing together records and routines that are usually scattered across separate tools, it aims to ease the everyday load carried by caregivers.</span>
-        </div>
-        <div class="project-status">
-          <span class="lang-ja">開発中</span><span class="lang-en">In Development</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Hackathon</div>
-        <h3 class="project-title">
-          <span class="lang-ja">防災アプリ「ココリス」<br>― 東京都AIハッカソン ―</span>
-          <span class="lang-en">&ldquo;Cocoris&rdquo; — Disaster Preparedness App<br>― Tokyo Metropolitan AI Hackathon ―</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">東京都主催のAIハッカソンに参加し、Googleタイムプラスを活用した防災アプリ「ココリス」を提案した。AIを用いて災害時の備えと行動を支える仕組みづくりに取り組んだ。</span>
-          <span class="lang-en">Participated in the AI hackathon hosted by the Tokyo Metropolitan Government with &ldquo;Cocoris,&rdquo; a disaster preparedness app built on Google Time Plus — proposing AI-supported readiness and decision-making for emergencies.</span>
-        </div>
-        <div class="project-status">
-          <span class="lang-ja">2026年8月〜 / 参加</span><span class="lang-en">Aug 2026– / Participated</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-type">Patent</div>
-        <h3 class="project-title">
-          <span class="lang-ja">ガムに関する新アイデアの特許取得</span>
-          <span class="lang-en">Patent Application for a New Chewing Gum Concept</span>
-        </h3>
-        <div class="project-body">
-          <span class="lang-ja">日常的な製品に着目した新しいアイデアについて、特許取得に向けた準備を進めている。詳細は出願の都合により非公開。</span>
-          <span class="lang-en">Preparing a patent application for a new concept built around an everyday product. Details withheld pending filing.</span>
-        </div>
-        <div class="project-status">
-          <span class="lang-ja">出願準備中</span><span class="lang-en">In Preparation</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<style>
+#p-projects{right:6vw;top:50%;width:min(560px,88vw);transform:translate(24px,-50%)}
+#p-projects.on{transform:translate(0,-50%)}
+#p-projects>.glass{padding:38px 40px 30px}
+.pl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1)}
+#p-projects.on .pl li{opacity:1;transform:none;transition-delay:calc(.75s + var(--i)*.09s)}
+.pl .f{grid-column:1/-1}
+.pl .t{font:400 17px "Noto Serif JP",serif;letter-spacing:.04em}
+.pl .r{display:flex;gap:16px;align-items:baseline}
+.pl .lnk{min-height:0;border:0}
+.pl .d{grid-column:1/-1;font-size:12.5px;color:var(--dim);line-height:1.7}
+</style>
+<section class="panel" id="p-projects" role="dialog" aria-modal="true" aria-labelledby="h-projects">
+<div class="glass">
+<div class="hd"><span class="n">03</span><h2 id="h-projects">Projects</h2></div>
+<p class="sub"><span class="ja">研究と並行して、形にして公開してきたもの。</span><span class="en">Things built and shipped alongside research.</span></p>
+<ul class="pl" id="plist"></ul>
+</div>
 </section>
 
-<!-- divider -->
-<div class="section-divider"></div>
-
-<!-- ══ PROFILE ══ -->
-<section class="section" id="profile" style="background:var(--offwhite)">
-  <div class="section-inner">
-    <div class="section-label reveal">Profile</div>
-    <h2 class="section-title reveal">
-      <span class="lang-ja">これまでと、いま</span>
-      <span class="lang-en">Background &amp; Now</span>
-    </h2>
-    <div class="profile-grid">
-      <div class="reveal">
-        <div class="col-label"><span class="lang-ja">学歴</span><span class="lang-en">Education</span></div>
-        <div class="tl-item">
-          <div class="tl-year">2026–</div>
-          <div class="tl-content">
-            <div class="tl-school">
-              <span class="lang-ja">早稲田大学大学院 会計研究科<br>会計専攻（在学中）</span>
-              <span class="lang-en">Waseda University Graduate School of Accountancy<br>Master of Professional Accountancy (current)</span>
-            </div>
-            <div class="tl-note">
-              <span class="lang-ja">管理会計ゼミ配属 / 教授とLLM×管理会計の共同研究 / USCPA試験勉強中</span>
-              <span class="lang-en">Management Accounting Seminar / Joint research with a professor on LLMs × management accounting / Preparing for the USCPA exam</span>
-            </div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">2022–26</div>
-          <div class="tl-content">
-            <div class="tl-school">
-              <span class="lang-ja">早稲田大学 人間科学部</span>
-              <span class="lang-en">Waseda University, Faculty of Human Sciences</span>
-            </div>
-            <div class="tl-note">
-              <span class="lang-ja">社会科学・統計学専攻 / SSM調査データ分析</span>
-              <span class="lang-en">Social Science &amp; Statistics / SSM Survey data analysis</span>
-            </div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">2019–22</div>
-          <div class="tl-content">
-            <div class="tl-school">
-              <span class="lang-ja">横浜市立横浜サイエンスフロンティア高等学校</span>
-              <span class="lang-en">Yokohama Science Frontier High School</span>
-            </div>
-            <div class="tl-note">
-              <span class="lang-ja">在学中に日本の中小企業について研究</span>
-              <span class="lang-en">Research on Japanese small and medium-sized enterprises</span>
-            </div>
-          </div>
-        </div>
-        <div class="skills">
-          <div class="col-label"><span class="lang-ja">専門性</span><span class="lang-en">Expertise</span></div>
-          <h3><span class="lang-ja">資格</span><span class="lang-en">Certifications</span></h3>
-          <div class="tags">
-            <span class="tag lang-ja">統計検定2級 合格</span><span class="tag lang-en">Japan Statistical Society Certificate, Grade 2</span>
-          </div>
-          <h3><span class="lang-ja">統計解析</span><span class="lang-en">Statistical Analysis</span></h3>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">R</span>
-          </div>
-          <p class="skill-note">
-            <span class="lang-ja">Python（pandas・NumPy・SciPy）を中心に、重回帰分析・因果推論・機械学習を自ら記述して実行。</span>
-            <span class="lang-en">Writing and running multiple regression, causal inference, and machine learning models directly, primarily in Python (pandas, NumPy, SciPy).</span>
-          </p>
-          <h3><span class="lang-ja">開発</span><span class="lang-en">Development</span></h3>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Ollama（ローカルLLM）</span>
-          </div>
-          <p class="skill-note">
-            <span class="lang-ja">AIを活用した開発により、設計から実装・公開までを一人で完結。</span>
-            <span class="lang-en">Building with AI-assisted development — handling design, implementation, and release end to end.</span>
-          </p>
-          <h3><span class="lang-ja">学問的関心</span><span class="lang-en">Academic Interests</span></h3>
-          <div class="tags" style="margin-bottom:0;">
-            <span class="tag lang-ja">会計学</span><span class="tag lang-en">Accounting</span>
-            <span class="tag lang-ja">管理会計</span><span class="tag lang-en">Management Accounting</span>
-            <span class="tag lang-ja">統計学</span><span class="tag lang-en">Statistics</span>
-            <span class="tag lang-ja">コンピュータサイエンス</span><span class="tag lang-en">Computer Science</span>
-            <span class="tag lang-ja">社会学</span><span class="tag lang-en">Sociology</span>
-            <span class="tag lang-ja">ビジネスアナリティクス</span><span class="tag lang-en">Business Analytics</span>
-            <span class="tag lang-ja">AI・アプリケーション開発</span><span class="tag lang-en">AI &amp; App Development</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="interests reveal">
-        <div class="col-label"><span class="lang-ja">現在地</span><span class="lang-en">Where I Am Now</span></div>
-        <h3><span class="lang-ja">取り組んでいること</span><span class="lang-en">Currently</span></h3>
-        <div class="tags">
-          <span class="tag lang-ja">USCPA試験</span><span class="tag lang-en">USCPA Exam</span>
-          <span class="tag lang-ja">G検定</span><span class="tag lang-en">G-Exam (AI Certification)</span>
-          <span class="tag lang-ja">LLM×管理会計（共同研究）</span><span class="tag lang-en">LLMs × Management Accounting (Joint Research)</span>
-          <span class="tag lang-ja">因果推論</span><span class="tag lang-en">Causal Inference</span>
-          <span class="tag lang-ja">機械学習</span><span class="tag lang-en">Machine Learning</span>
-        </div>
-        <h3><span class="lang-ja">これから</span><span class="lang-en">Looking Ahead</span></h3>
-        <p class="interest-note">
-          <span class="lang-ja">企業価値評価や経営管理など、会計の専門性とデータ分析の双方が求められる領域に関心がある。数字の背後にある構造を読み解き、意思決定の精度を高める仕事に携わりたい。</span>
-          <span class="lang-en">Drawn to areas where accounting expertise and data analysis are both essential — such as corporate valuation and management control. Interested in work that reads the structure behind the numbers and sharpens the quality of decisions.</span>
-        </p>
-        <h3><span class="lang-ja">趣味</span><span class="lang-en">Off Hours</span></h3>
-        <div class="hobby-list">
-          <div class="hobby-item">
-            <div class="hobby-label"><span class="lang-ja">サウナ</span><span class="lang-en">Sauna</span></div>
-            <div class="hobby-text">
-              <span class="lang-ja">月に1度ほど、整いに行く。</span>
-              <span class="lang-en">About once a month.</span>
-            </div>
-          </div>
-          <div class="hobby-item">
-            <div class="hobby-label"><span class="lang-ja">研究</span><span class="lang-en">Research</span></div>
-            <div class="hobby-text">
-              <span class="lang-ja">逆U字のグラフや漸近線のあるグラフが出てくると、それだけでワクワクする。</span>
-              <span class="lang-en">An inverted-U curve or a clean asymptote is enough to make the day better.</span>
-            </div>
-          </div>
-          <div class="hobby-item">
-            <div class="hobby-label"><span class="lang-ja">料理</span><span class="lang-en">Cooking</span></div>
-            <div class="hobby-text">
-              <span class="lang-ja">毎日作っている。いまはイタリアンを勉強中。</span>
-              <span class="lang-en">Cooking every day — currently working through Italian.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<style>
+#p-apps{left:50%;top:50%;width:min(860px,92vw);transform:translate(-50%,-48%)}
+#p-apps.on{transform:translate(-50%,-50%)}
+.ipad{background:#0B0D12;border:1px solid rgba(255,255,255,.16);border-radius:34px;padding:18px;box-shadow:0 50px 100px rgba(0,0,0,.6)}
+.home{border-radius:20px;overflow:hidden;background:radial-gradient(ellipse 90% 80% at 30% 10%,#1B2E8C,#0B1236 60%,#070A1C);padding:16px 30px 54px}
+.home .sb{display:flex;justify-content:space-between;font:300 11px "DM Mono",monospace;letter-spacing:.1em;color:var(--dim)}
+.home .hd{margin-top:26px}
+.icons{display:flex;justify-content:center;gap:clamp(28px,7vw,80px);margin-top:42px;flex-wrap:wrap}
+.icons a{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--mist)}
+.icons .ic{width:clamp(84px,10vw,112px);aspect-ratio:1;border-radius:26%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.icons a:hover .ic{transform:translateY(-4px)}
+.icons .ic svg{width:42%;height:42%;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.icons b{font:400 14px "Noto Sans JP",sans-serif}
+.icons .ad{font-size:11px;color:var(--dim);line-height:1.6;max-width:190px;text-align:center}
+</style>
+<section class="panel" id="p-apps" role="dialog" aria-modal="true" aria-labelledby="h-apps">
+<div class="ipad"><div class="home">
+<div class="sb"><span id="clock">9:41</span><span>iPad</span></div>
+<div class="hd"><span class="n">04</span><h2 id="h-apps">Apps</h2></div>
+<p class="sub" style="margin:0"><span class="ja">毎日の習慣を支える、小さなアプリ。</span><span class="en">Small apps for everyday habits.</span></p>
+<div class="icons">
+<a href="https://takuto-yamamoto.github.io/review.log/"><span class="ic" style="background:linear-gradient(160deg,#3A63FF,#1B2F9E)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg></span><b><span class="ja">復習マネージャー</span><span class="en">Review Manager</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">復習・計画・ToDoを組み合わせ、忘却に抗う復習間隔を設計できる学習管理アプリ。</span><span class="en">Study management combining review, planning and to-dos around spaced repetition.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/sleep/"><span class="ic" style="background:linear-gradient(160deg,#27306A,#0E1233)"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><b><span class="ja">ねむり帳</span><span class="en">Nemuri-cho</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">毎日迷わず使えるシンプルさに特化した睡眠記録アプリ。</span><span class="en">A sleep log designed for effortless daily use.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/flashcard/"><span class="ic" style="background:linear-gradient(160deg,#E9ECF4,#AEB6C9)"><svg viewBox="0 0 24 24" style="stroke:#1B2140"><rect x="6" y="7" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></span><b><span class="ja">単語カード</span><span class="en">Tango Card</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">フォルダで整理でき、オフラインでも使えるPWAの単語カードアプリ。</span><span class="en">Flashcards organised in folders, usable offline as a PWA.</span></span></a>
+</div>
+</div></div>
 </section>
 
-<!-- ══ PROFESSIONAL VISION ══ -->
-<section class="prof-vision-section">
-  <div class="prof-vision-inner">
-    <div class="prof-vision-label">
-      <span class="lang-ja">目指すプロフェッショナル像</span>
-      <span class="lang-en">Professional Vision</span>
-    </div>
-    <div class="prof-vision-quote">&ldquo;</div>
-    <p class="prof-vision-text">
-      <span class="lang-ja">会計の専門性にテクノロジーの翼を授け、<br>複雑化する現代社会の意思決定を支える<br>価値ある専門家へ。</span>
-      <span class="lang-en">Empowering accounting with the wings of technology —<br>to become a trusted professional who supports<br>critical decisions in an increasingly complex world.</span>
-    </p>
-    <div class="prof-vision-name">
-      <span class="prof-vision-dash">—</span>Yamamoto Takuto
-    </div>
-  </div>
+<style>
+#p-this-site{left:56px;top:50%;width:min(380px,90vw);transform:translate(-16px,-50%)}
+#p-this-site.on{transform:translate(0,-50%)}
+#p-this-site>.glass{padding:36px 34px 30px}
+.cfg .r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.cfg .r span:first-child{font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
+.cfg .r span:last-child{font-size:14px}
+.dbg{position:fixed;z-index:14;pointer-events:none;font:300 10.5px "DM Mono",monospace;letter-spacing:.1em;color:var(--mist);padding:3px 8px;background:var(--glass);border:1px solid var(--line);white-space:nowrap;opacity:0;transition:opacity .5s}
+body.sec-this-site .dbg{opacity:1;transition-delay:1.2s}
+.dbg::before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:1px;background:var(--co2)}
+.orbit{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
+</style>
+<section class="panel" id="p-this-site" role="dialog" aria-modal="true" aria-labelledby="h-this-site">
+<div class="glass cfg">
+<div class="hd"><span class="n">05</span><h2 id="h-this-site">This site</h2></div>
+<p class="sub"><span class="ja">机のすべてを、コードで組み立てています。</span><span class="en">Every object on the desk is built in code.</span></p>
+<div class="r"><span>3D</span><span>three.js</span></div>
+<div class="r"><span>LIGHT</span><span><span class="ja">モニターの面光源と、柔らかな影</span><span class="en">Monitor area light, soft shadows</span></span></div>
+<div class="r"><span>POST</span><span><span class="ja">ブルーム・ビネット・粒子（自作GLSL）</span><span class="en">Bloom, vignette, grain (custom GLSL)</span></span></div>
+<div class="r"><span>MOTION</span><span>GSAP</span></div>
+<div class="r"><span>MUSIC</span><span><span class="ja">Velvet Crossing（自作）</span><span class="en">Velvet Crossing (original)</span></span></div>
+<div class="r"><span>HOST</span><span>GitHub Pages</span></div>
+<div class="r" style="border-bottom:1px solid var(--line)"><span>PRIVACY</span><span><span class="ja">お問い合わせの個人情報は返信目的のみに使用します。アクセス解析は行わず、言語設定のみ端末に保存します。</span><span class="en">Contact details are used only to reply. No analytics; only your language choice is stored on this device.</span></span></div>
+<a class="lnk" href="https://github.com/takuto-yamamoto/homepage" style="margin-top:14px">VIEW SOURCE <span class="ar">↗</span></a>
+<p class="meta" style="margin:10px 0 0">LAST UPDATED 2026.12.06</p>
+</div>
+</section>
+<div class="dbg" id="d0">BoxGeometry · monitor</div><div class="dbg" id="d1">SphereGeometry · speaker</div><div class="dbg" id="d2">ExtrudeGeometry · chair</div><div class="dbg" id="d3">RectAreaLight · screen</div>
+<div class="panel orbit" id="orbitHint" aria-hidden="true"><span class="ja">ドラッグで回転</span><span class="en">DRAG TO ORBIT</span></div>
+
+<style>
+#p-vision{inset:0;pointer-events:none}
+#p-vision .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,9,15,.88) 0%,rgba(7,9,15,.7) 55%,rgba(7,9,15,.35) 100%)}
+.moon{position:absolute;right:9vw;top:12%;width:min(300px,24vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#F4F7FF 0%,#D7E1FF 45%,#9FB3F0 100%);box-shadow:0 0 60px 10px rgba(124,151,255,.35),0 0 200px 60px rgba(46,91,255,.18);opacity:0;transform:translateY(20px);transition:opacity 1.6s,transform 2s cubic-bezier(.22,1,.36,1)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;filter:blur(6px);background:radial-gradient(ellipse 22% 16% at 60% 58%,rgba(110,130,190,.22),transparent 70%),radial-gradient(ellipse 14% 12% at 38% 66%,rgba(110,130,190,.16),transparent 70%),radial-gradient(ellipse 18% 14% at 68% 30%,rgba(110,130,190,.14),transparent 70%),radial-gradient(ellipse 30% 22% at 34% 34%,rgba(110,130,190,.10),transparent 70%)}
+.panel.on .moon{opacity:.92;transform:none;transition-delay:.5s}
+#p-vision .ln{position:absolute;left:-10%;right:-10%;top:58%;height:1px;background:linear-gradient(90deg,transparent,var(--co2) 30%,var(--co2) 70%,transparent);transform:rotate(-9deg) scaleX(0);transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
+#p-vision.on .ln{transform:rotate(-9deg) scaleX(1);transition-delay:.6s}
+#p-vision .st{position:absolute;left:12vw;top:30%;max-width:min(900px,80vw);opacity:0;transform:translateY(12px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.22,1,.36,1)}
+#p-vision.on .st{opacity:1;transform:none;transition-delay:.9s}
+#p-vision h2{margin:18px 0 22px;font:300 clamp(30px,3.9vw,56px)/1.55 "Noto Serif JP",serif;letter-spacing:.08em;text-wrap:balance}
+#p-vision p{margin:0;color:var(--dim);font-size:15px;letter-spacing:.04em}
+#p-vision .pl3{position:absolute;left:12vw;bottom:110px;display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:0;opacity:0;transition:opacity 1s}
+#p-vision.on .pl3{opacity:1;transition-delay:1.5s}
+#p-vision .pl3 div{padding:4px 24px 4px 0;border-left:1px solid var(--line);padding-left:20px;font-size:13.5px}
+#p-vision .pl3 b{display:block;font:300 10.5px "DM Mono",monospace;color:var(--co2);letter-spacing:.14em;font-weight:300}
+</style>
+<section class="panel" id="p-vision" role="dialog" aria-modal="true" aria-labelledby="h-vision">
+<div class="veil" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div class="ln" aria-hidden="true"></div>
+<div class="st">
+<div class="hd"><span class="n">06</span><span style="font:300 20px 'Cormorant Garamond',serif;letter-spacing:.3em">VISION</span></div>
+<h2 id="h-vision"><span class="ja">会計の専門性と、<br>テクノロジーの高次な融合を。</span><span class="en">Accounting expertise,<br>fused with technology at a higher level.</span></h2>
+<p><span class="ja">複雑化する社会の意思決定を支える専門家を目指しています。</span><span class="en">I aim to become a professional who supports decisions in an increasingly complex world.</span></p>
+<p style="margin-top:14px"><span class="ja">数字の背後にある構造を読み解き、意思決定の精度を高める仕事に携わりたい。</span><span class="en">I want to read the structure behind the numbers and sharpen the quality of decisions.</span></p>
+</div>
+<div class="pl3"><div><b>01</b><span class="ja">テクノロジー × 会計</span><span class="en">Technology × accounting</span></div><div><b>02</b><span class="ja">データ × 意思決定</span><span class="en">Data × decisions</span></div><div><b>03</b><span class="ja">USCPAで専門性を証明（公認会計士は卒業後）</span><span class="en">Proven through the USCPA (JCPA after graduation)</span></div></div>
 </section>
 
-<!-- divider -->
-<div class="section-divider"></div>
-
-<!-- ══ CONTACT ══ -->
-<section class="contact-section" id="contact">
-  <div class="section-label">Contact</div>
-  <a href="mailto:takuto.y@outlook.com" class="contact-email">takuto.y@outlook.com</a>
-  <p class="contact-note">
-    <span class="lang-ja">お気軽にご連絡ください</span>
-    <span class="lang-en">Feel free to reach out</span>
-  </p>
-  <div class="contact-social">
-    <a href="https://github.com/takuto-yamamoto" class="social-link" target="_blank" rel="noopener">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      github.com/takuto-yamamoto
-    </a>
-  </div>
+<style>
+#p-hobbies{inset:0;pointer-events:none}
+#p-hobbies svg.sky{position:absolute;inset:0;width:100%;height:100%}
+#p-hobbies .c line{stroke:rgba(150,172,255,.7);stroke-width:1;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s cubic-bezier(.65,0,.25,1)}
+#p-hobbies.on .c line{stroke-dashoffset:0;transition-delay:1.1s}
+#p-hobbies .c circle{fill:#fff;filter:url(#sg);opacity:0;transition:opacity 1s}
+#p-hobbies.on .c circle{opacity:1;transition-delay:.7s}
+#p-hobbies .lb{position:absolute;display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity 1s}
+#p-hobbies.on .lb{opacity:1;transition-delay:2.2s}
+#p-hobbies .lb b{font:300 26px "Cormorant Garamond",serif;letter-spacing:.12em;font-weight:300}
+#p-hobbies .lb b small{font:300 12px "Noto Sans JP";color:var(--co2);margin-left:12px;letter-spacing:.1em}
+#p-hobbies .lb span{font-size:13.5px;color:var(--dim)}
+#p-hobbies .hd{position:absolute;left:56px;bottom:84px}
+</style>
+<section class="panel" id="p-hobbies" role="dialog" aria-modal="true" aria-labelledby="h-hobbies">
+<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="sky"><defs><filter id="sg" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<div class="moon" aria-hidden="true" style="right:auto;left:6vw;top:58%;width:min(150px,12vw)"></div>
+<div id="hlabels"></div>
+<div class="hd"><span class="n">07</span><h2 id="h-hobbies">Hobbies</h2></div>
 </section>
 
-<!-- ══ PRIVACY ══ -->
-<section class="privacy-section">
-  <div class="privacy-inner">
-    <details>
-      <summary><span class="lang-ja">プライバシーポリシー</span><span class="lang-en">Privacy Policy</span></summary>
-      <div class="privacy-body">
-        <span class="lang-ja">本サイトは山本卓立の個人ホームページです。お問い合わせの際にいただいた個人情報は返信目的のみに使用し、第三者に提供することはありません。本サイトはGoogle Fontsを利用しており、アクセス解析ツールは使用していません。最終更新：2026年12月6日</span>
-        <span class="lang-en">This is the personal website of Yamamoto Takuto. Personal information provided through contact is used solely for correspondence and will not be shared with third parties. This site uses Google Fonts. No analytics tools are used. Last updated: December 6, 2026</span>
-      </div>
-    </details>
-  </div>
+<style>
+#p-contact{left:50%;top:46%;width:min(600px,92vw);transform:translate(-50%,-46%)}
+#p-contact.on{transform:translate(-50%,-50%)}
+#p-contact>.glass{padding:38px 42px 34px}
+.to{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
+.to span:last-child{font:300 clamp(18px,2.2vw,26px) "DM Mono",monospace;letter-spacing:.02em;overflow-wrap:anywhere}
+.acts{display:flex;gap:28px;flex-wrap:wrap}
+.acts button.lnk{background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;padding:0}
+#toast{position:fixed;z-index:16;right:48px;bottom:40px;width:min(340px,86vw);display:flex;align-items:center;gap:14px;padding:14px 18px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1)}
+body.sec-contact #toast{opacity:1;transform:none;transition-delay:.4s}
+#toast .ic{width:34px;height:34px;flex:none;border-radius:50%;background:var(--co);display:grid;place-items:center}
+#toast b{display:block;font-weight:400;font-size:14px}
+</style>
+<section class="panel" id="p-contact" role="dialog" aria-modal="true" aria-labelledby="h-contact">
+<div class="glass">
+<div class="hd"><span class="n">08</span><h2 id="h-contact">Contact</h2></div>
+<p class="sub"><span class="ja">ご連絡は、メールでお気軽にどうぞ。</span><span class="en">Email is the best way to reach me.</span></p>
+<div class="to"><span class="meta">TO</span><span>takuto.y@outlook.com</span></div>
+<div class="acts">
+<button class="lnk" id="copy"><span id="copyT"><span class="ja">アドレスをコピー</span><span class="en">COPY ADDRESS</span></span></button>
+<a class="lnk" href="mailto:takuto.y@outlook.com"><span class="ja">メールを書く</span><span class="en">WRITE AN EMAIL</span> <span class="ar">↗</span></a>
+<a class="lnk" href="https://github.com/takuto-yamamoto">GITHUB <span class="ar">↗</span></a>
+</div>
+</div>
 </section>
+<div id="toast" class="glass" role="status" aria-hidden="true"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><span class="meta"><span class="ja">新着 · いま</span><span class="en">NEW · NOW</span></span><b><span class="ja">お気軽にご連絡ください</span><span class="en">Feel free to get in touch</span></b></span></div>
 
-<!-- ══ FOOTER ══ -->
-<footer>
-  <div class="footer-name">YAMAMOTO TAKUTO</div>
-  <div class="footer-copy">© 2026 Yamamoto Takuto. &ensp;/&ensp; Last updated 2026.12.06</div>
-</footer>
+<style>
+@media (max-width:900px){
+.title{left:24px;top:28px}.title svg{margin-bottom:14px}.title h1{font-size:30px}.title .rule{margin:14px 0 10px}
+.menu{left:24px;right:24px;bottom:62px;flex-direction:row;flex-wrap:wrap;gap:2px 16px}.menu .w{font-size:20px}.menu .n{display:none}
+.hud{left:24px;bottom:16px}.hint{display:none}.mini{left:24px;top:24px}.esc{right:20px;top:24px}
+#p-projects{left:4vw;right:4vw;width:auto}#p-this-site{left:16px}
+.rgrid{grid-template-columns:1fr}.rgrid .col{border-left:0;border-top:1px solid var(--line)}.rgrid .col .rc{padding-left:0}#p-research{max-height:82vh;overflow:auto}
+.paper{padding:32px 26px 40px}#p-vision .pl3{grid-template-columns:1fr;gap:8px;bottom:70px}
+}
+</style>
 
-</div><!-- /page-body -->
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+{
+gsap.defaults({ overwrite:'auto' });
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMBLEM_D = document.querySelector('#emblem path').getAttribute('d');
 
+/* ---------- content rendered from data ---------- */
+const PROJECTS = [
+  { f:'causal-inference-tool', ja:'因果推論ツール', en:'Causal inference tool', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/causal-inference-tool',
+    dja:'因果推論の推定・検証手順を再利用可能な形にまとめたPythonツール。', den:'A Python toolkit packaging causal-inference estimation and validation workflows.' },
+  { f:'dcf-sensitivity-analysis', ja:'DCF感度分析', en:'DCF sensitivity analysis', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/dcf-sensitivity-analysis',
+    dja:'割引率や成長率などの前提変化が評価額に与える影響を可視化する感度分析ツール。', den:'Visualises how discount-rate and growth assumptions move a DCF valuation.' },
+  { f:'carendy', ja:'Carendy — 在宅介護支援アプリ', en:'Carendy — home-care support app', s:'IN DEVELOPMENT',
+    dja:'在宅介護の記録・管理を一つに集約し、介護を担う人の負担に応えるアプリを開発中。', den:'An app consolidating home-care records and management to ease caregivers\u2019 load. In development.' },
+  { f:'cocoris', ja:'ココリス — 東京都AIハッカソン', en:'Cocoris — Tokyo Metropolitan AI Hackathon', s:'AUG 2026',
+    dja:'東京都AIハッカソンで、Googleタイムプラスを活用した防災アプリを提案した。', den:'A disaster-preparedness app using Google Timeplus, proposed at the Tokyo Metropolitan AI Hackathon.' },
+  { f:'patent', ja:'日用品の新しいアイデア — 特許', en:'A new everyday-product idea — patent', s:'IN PREPARATION',
+    dja:'日常的な製品に着目した新しいアイデアの特許取得に向け、準備を進めている。詳細は出願の都合により非公開。', den:'Preparing a patent filing for a new everyday-product idea. Details withheld pending filing.' } ];
+$('#plist').innerHTML = PROJECTS.map((p,i) => `<li style="--i:${i}"><span class="f meta">${p.f}</span><span class="t"><span class="ja">${p.ja}</span><span class="en">${p.en}</span></span><span class="r"><span class="st${p.s==='PUBLIC'?'':' w'}">${p.s}</span>${p.u?`<a class="lnk" href="${p.u}">GITHUB <span class="ar">↗</span></a>`:''}</span><span class="d"><span class="ja">${p.dja}</span><span class="en">${p.den}</span></span></li>`).join('');
 
-<script>
-/* ── LANGUAGE TOGGLE ── */
-function setLang(lang) {
-  try {
-    var isEn = lang === 'en';
-    document.body.classList.toggle('en', isEn);
-    document.documentElement.setAttribute('lang', lang);
-    var btns = document.querySelectorAll('.lang-btn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('active', isEn ? i === 1 : i === 0);
-    }
-  } catch(e) { console.error('setLang', e); }
+const pan = Array.from({length:10},(_,t)=>[Math.round(60+52*Math.cos(t*Math.PI/5)),Math.round(60+52*Math.sin(t*Math.PI/5))]).concat([[150,48],[250,30]]);
+const HOB = [
+  { o:[170,170], ja:'サウナ', en:'Sauna', tja:'月に1度ほど、整いに行きます。', ten:'About once a month, for a proper reset.',
+    p:[[0,90],[20,118],[60,132],[100,118],[120,90],[30,68],[20,40],[34,10],[60,68],[50,40],[64,10],[90,68],[80,40],[94,10]], l:[[0,1],[1,2],[2,3],[3,4],[4,0],[5,6],[6,7],[8,9],[9,10],[11,12],[12,13]] },
+  { o:[540,130], ja:'研究', en:'Research', tja:'逆U字のグラフを見ると、ワクワクします。', ten:'An inverted-U curve makes my day.',
+    p:[[0,0],[0,190],[330,190],[20,180],[60,100],[110,45],[165,25],[220,45],[270,100],[310,180]], l:[[0,1],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]] },
+  { o:[1030,160], ja:'料理', en:'Cooking', tja:'毎日作っています。いまはイタリアンを勉強中です。', ten:'I cook every day — learning Italian right now.', p:pan, l:[...Array.from({length:10},(_,i)=>[i,(i+1)%10]),[0,10],[10,11]] },
+  { o:[1020,520], ja:'筋トレ', en:'Workout', tja:'筋トレを習慣にしています。', ten:'Strength training is part of my routine.',
+    p:[[0,0],[24,0],[24,92],[0,92],[24,16],[42,16],[42,76],[24,76],[42,46],[178,46],[178,16],[196,16],[196,76],[178,76],[196,0],[220,0],[220,92],[196,92]],
+    l:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[8,9],[10,11],[11,12],[12,13],[14,15],[15,16],[16,17],[17,14]] } ];
+let skyHTML = '';
+HOB.forEach((h) => {
+  const P = h.p.map(([x,y]) => [h.o[0]+x, h.o[1]+y]);
+  skyHTML += `<g class="c">${h.l.map(([a,b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.2}"/>`).join('')}</g>`;
+  h.lab = [Math.min(...P.map(p=>p[0])), Math.max(...P.map(p=>p[1]))+26];
+});
+$('#sky').insertAdjacentHTML('beforeend', skyHTML);
+function placeHobbyLabels(){
+  const W = innerWidth, H = innerHeight, s = Math.min(W/1440, H/900), ox = (W-1440*s)/2, oy = (H-900*s)/2;
+  $('#hlabels').innerHTML = HOB.map(h => `<div class="lb" style="left:${ox+h.lab[0]*s}px;top:${oy+h.lab[1]*s}px"><b>${h.en}<small>${h.ja}</small></b><span><span class="ja">${h.tja}</span><span class="en">${h.ten}</span></span></div>`).join('');
+}
+placeHobbyLabels();
+
+/* ---------- sound: soft sine ticks, only after a click ---------- */
+let actx = null, soundOn = false;
+function tick(f=880, d=.12){ if(!soundOn) return; try{ actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(.0001, actx.currentTime); g.gain.exponentialRampToValueAtTime(.035, actx.currentTime+.01); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+d); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+d); }catch(e){} }
+const bgm = $('#bgm'); let bgmOk = true; bgm.volume = 0; bgm.addEventListener('error', () => { bgmOk = false; });
+function setSound(on){ soundOn = on; const b = $('#snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'SOUND ON' : 'SOUND OFF'; document.body.classList.toggle('snd-on', on && bgmOk); tick(1046);
+  if(on && bgmOk){ const p = bgm.play(); if(p && p.catch) p.catch(() => { bgmOk = false; document.body.classList.remove('snd-on'); }); gsap.to(bgm, { volume:.45, duration:RM ? 0 : 1.6 }); }
+  else gsap.to(bgm, { volume:0, duration:RM ? 0 : .8, onComplete:() => { if(!soundOn) bgm.pause(); } }); }
+document.addEventListener('visibilitychange', () => { if(!soundOn || !bgmOk) return; if(document.hidden) bgm.pause(); else bgm.play().catch(() => {}); });
+$('#snd').addEventListener('click', () => setSound(!soundOn));
+function setLang(l){ document.body.classList.toggle('lang-en', l==='en'); if(typeof moon==='function') setTimeout(moon,0); document.documentElement.lang = l; $('#ja').setAttribute('aria-pressed', l==='ja'); $('#en').setAttribute('aria-pressed', l==='en'); tick(784); try{localStorage.setItem('lang',l)}catch(e){} }
+$('#ja').addEventListener('click', () => setLang('ja')); $('#en').addEventListener('click', () => setLang('en'));
+try{ if(localStorage.getItem('lang')==='en') setLang('en'); }catch(e){}
+$('#copy').addEventListener('click', async () => {
+  const t = $('#copyT'); let ok = false;
+  try{ await navigator.clipboard.writeText('takuto.y@outlook.com'); ok = true; }catch(e){}
+  t.innerHTML = ok ? '<span class="ja">コピーしました</span><span class="en">COPIED</span>' : '<span class="ja">上のアドレスを選択してください</span><span class="en">SELECT THE ADDRESS ABOVE</span>';
+  tick(1174); setTimeout(() => { t.innerHTML = '<span class="ja">アドレスをコピー</span><span class="en">COPY ADDRESS</span>'; }, 1800);
+});
+const ck = () => { const d = new Date(); $('#clock').textContent = d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }; ck(); setInterval(ck, 30000);
+
+/* ---------- 3D ---------- */
+const canvas = $('#gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true }); }
+catch(e){ document.body.classList.add('nogl'); }
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x07080D);
+scene.fog = new THREE.Fog(0x07080D, 2.4, 6.5);
+const camera = new THREE.PerspectiveCamera(34, innerWidth/innerHeight, .05, 30);
+const HOME = { p:new THREE.Vector3(0.12,1.56,1.86), t:new THREE.Vector3(-0.02,0.86,-0.06) };
+camera.position.copy(HOME.p); const target = HOME.t.clone(); camera.lookAt(target);
+
+const mats = [];
+const S = (c, o={}) => { const m = new THREE.MeshStandardMaterial({ color:c, roughness:.6, metalness:0, envMapIntensity:.45, ...o }); mats.push(m); return m; };
+const groups = {};
+const wireMat = new THREE.MeshBasicMaterial({ color:0x7C97FF, wireframe:true, transparent:true, opacity:.5 });
+function grp(key, sec, label){ const g = new THREE.Group(); g.userData = { key, sec, label }; groups[key] = g; scene.add(g); return g; }
+function mesh(parent, geo, mat, pos, rotE, opt={}){
+  const m = new THREE.Mesh(geo, mat); if(pos) m.position.set(...pos); if(rotE) m.rotation.set(...rotE);
+  m.userData.mat = mat; m.castShadow = opt.cast !== false; m.receiveShadow = true; parent.add(m); return m;
+}
+const RB = (x,y,z,r=.004) => new RoundedBoxGeometry(x,y,z,3,Math.min(r, x/2.1, y/2.1, z/2.1));
+const TEX_REDRAW = [];
+function canvasTex(w, h, draw, rep){ const c = document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); TEX_REDRAW.push(() => { const g = c.getContext('2d'); g.setLineDash([]); g.clearRect(0,0,w,h); draw(g, w, h); t.needsUpdate = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if(rep){ t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; }
+function emblem(ctx, cx, cy, w, col){ ctx.save(); const k = w/1168; ctx.translate(cx-w/2, cy-560*k/2); ctx.scale(k,k); ctx.translate(-78,-398); ctx.fillStyle = col; ctx.fill(new Path2D(EMBLEM_D), 'evenodd'); ctx.restore(); }
+function star(ctx,x,y,r){ ctx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr=i%2?r*.28:r; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } ctx.closePath(); ctx.fill(); }
+
+const wallTex = canvasTex(512, 512, (g,w,h) => { g.fillStyle='#BCC4D8'; g.fillRect(0,0,w,h); const id = g.getImageData(0,0,w,h); for(let i=0;i<id.data.length;i+=4){ const n=(Math.random()-.5)*14; id.data[i]+=n; id.data[i+1]+=n; id.data[i+2]+=n; } g.putImageData(id,0,0); for(let k=0;k<900;k++){ g.fillStyle=`rgba(255,255,255,${Math.random()*.05})`; g.beginPath(); g.arc(Math.random()*w,Math.random()*h,1+Math.random()*3,0,7); g.fill(); } }, [8,4]);
+const woodTex = canvasTex(1024, 1024, (g,w,h) => { const pw = 128; for(let i=0;i<w/pw;i++){ for(let j=0;j<4;j++){ const off = (i*37 + j*91) % 256; const l = 58 + ((i*13+j*7)%9); g.fillStyle = `hsl(32,42%,${l}%)`; g.fillRect(i*pw, j*256+off-256, pw, 256); g.fillRect(i*pw, j*256+off, pw, 256); } for(let k=0;k<26;k++){ g.strokeStyle='rgba(120,80,40,.10)'; g.lineWidth=1+((k*7)%3); g.beginPath(); const x=i*pw+4+((k*29)%120); g.moveTo(x,0); g.bezierCurveTo(x+6,h*.3,x-6,h*.6,x+3,h); g.stroke(); } g.fillStyle='rgba(60,40,20,.55)'; g.fillRect(i*pw, 0, 2, h); } }, [5,5]);
+const perfTex = canvasTex(64, 256, (g,w,h) => { g.fillStyle='#1A1C22'; g.fillRect(0,0,w,h); g.fillStyle='#050608'; for(let y=6;y<h;y+=12) for(let x=8;x<w;x+=12){ g.beginPath(); g.arc(x,y,2.4,0,7); g.fill(); } });
+const monTex = canvasTex(1600, 900, (g,w,h) => { const gr=g.createRadialGradient(w*.35,h*.2,40,w*.5,h*.6,w*.8); gr.addColorStop(0,'#2E5BFF'); gr.addColorStop(.55,'#12227A'); gr.addColorStop(1,'#060B2A'); g.fillStyle=gr; g.fillRect(0,0,w,h); g.strokeStyle='rgba(255,255,255,.08)'; g.lineWidth=2; g.beginPath(); g.moveTo(0,h*.78); g.lineTo(w,h*.36); g.stroke(); emblem(g, w/2, h*.47, w*.3, 'rgba(255,255,255,.92)'); g.fillStyle='rgba(255,255,255,.55)'; g.font='300 22px "DM Mono", monospace'; g.textAlign='center'; g.fillText('YAMAMOTO  TAKUTO', w/2, h*.7); });
+const macTex = canvasTex(800, 520, (g,w,h) => { g.fillStyle='#0A0E1E'; g.fillRect(0,0,w,h); g.fillStyle='rgba(255,255,255,.05)'; g.fillRect(0,0,140,h); g.font='300 15px "DM Mono", monospace'; const L=['import pandas as pd','import statsmodels.formula.api as smf','','df = pd.read_csv("panel.csv")','m = smf.ols("y ~ treat*post + C(firm)", df)','res = m.fit(cov_type="cluster",','            cov_kwds={"groups": df.firm})','print(res.summary())','','# difference-in-differences','att = res.params["treat:post"]']; L.forEach((t,i) => { g.fillStyle = t.startsWith('#') ? 'rgba(124,151,255,.8)' : (i%3===1 ? 'rgba(232,236,245,.85)' : 'rgba(232,236,245,.6)'); g.fillText(t, 170, 60+i*34); g.fillStyle='rgba(232,236,245,.25)'; g.fillText(String(i+1).padStart(2,' '), 30, 60+i*34); }); });
+const padTex = canvasTex(640, 460, (g,w,h) => { const gr=g.createRadialGradient(w*.3,h*.1,10,w*.5,h*.5,w*.8); gr.addColorStop(0,'#1B2E8C'); gr.addColorStop(1,'#070A1C'); g.fillStyle=gr; g.fillRect(0,0,w,h); [['#3A63FF'],['#27306A'],['#D9DEEA']].forEach(([c],i) => { g.fillStyle=c; g.beginPath(); g.roundRect(120+i*150,170,96,96,26); g.fill(); }); });
+const keyTex = canvasTex(512, 160, (g,w,h) => { g.fillStyle='#0D0F14'; g.fillRect(0,0,w,h); g.fillStyle='#1C1F27'; for(let r=0;r<5;r++) for(let c=0;c<15;c++) g.fillRect(10+c*33.5, 10+r*29, 29, 24); });
+
+/* materials */
+const black = S(0x121318, { roughness:.55 }), blackD = S(0x0B0C10, { roughness:.7 }), plastic = S(0xCFD2D8, { roughness:.4, envMapIntensity:.3 });
+const gray = S(0x5E636D, { metalness:.8, roughness:.42, envMapIntensity:.45 }), silver = S(0xB8BDC6, { metalness:.85, roughness:.3, envMapIntensity:.6 });
+/* desk */
+mesh(scene, RB(1.2,.026,.45,.006), black, [0,.737,0]);
+[-0.52,0.52].forEach(x => { mesh(scene, RB(.07,.71,.055), S(0xffffff,{ map:perfTex, roughness:.65 }), [x,.37,-.02]); mesh(scene, RB(.07,.03,.52), blackD, [x,.015,-.02]); });
+mesh(scene, RB(1.0,.04,.03), blackD, [0,.16,-.12]);
+const kb = grp('keyboard','this-site','THIS SITE');
+mesh(kb, RB(.82,.018,.30), black, [0,.655,.2]);
+/* compact keyboard with a number pad (about 370 x 137 x 23 mm), graphite, no logo */
+const kbd = new THREE.Group(); kbd.position.set(-.1,.664,.22); kbd.rotation.x = .06; kb.add(kbd);
+mesh(kbd, RB(.37,.016,.137,.006), S(0x2A2D33,{ roughness:.55 }), [0,.008,0]);
+mesh(kbd, RB(.354,.004,.12,.002), S(0x17191D,{ roughness:.8 }), [0,.0165,.002], null, { cast:false });
+{ const keyGeo = new RoundedBoxGeometry(1,1,1,2,.12), keyMat = S(0x23262C,{ roughness:.62 });
+  const U = .0168, keys = [];
+  const row = (z, x0, list) => { let x = x0; list.forEach(w => { if(w > 0) keys.push([x + w*U/2, z, w*U - .0022]); x += Math.abs(w)*U; }); };
+  const L = -.172;
+  row(-.047, L, [1,-.4,1,1,1,1,-.3,1,1,1,1,-.3,1,1,1,1]);
+  row(-.027, L, [1,1,1,1,1,1,1,1,1,1,1,1,1,2]); row(-.009, L, [1.5,1,1,1,1,1,1,1,1,1,1,1,1,1.5]);
+  row(.009, L, [1.8,1,1,1,1,1,1,1,1,1,1,1,2.2]); row(.027, L, [2.3,1,1,1,1,1,1,1,1,1,1,2.7]);
+  row(.045, L, [1.3,1.3,1.3,6.2,1.3,1.3,-.1,1,1,1]);
+  const nx = .108; [[-.027,[1,1,1,1]],[-.009,[1,1,1,1]],[.009,[1,1,1,1]],[.027,[1,1,1,1]],[.045,[2,1,1]]].forEach(([z,l]) => row(z, nx, l));
+  const im = new THREE.InstancedMesh(keyGeo, keyMat, keys.length); const m4 = new THREE.Matrix4();
+  keys.forEach(([x,z,w],i) => { m4.compose(new THREE.Vector3(x,.021,z), new THREE.Quaternion(), new THREE.Vector3(w,.0065,U-.0024)); im.setMatrixAt(i, m4); });
+  im.castShadow = true; im.receiveShadow = true; im.userData.mat = keyMat; kbd.add(im);
+  mesh(kbd, new THREE.CircleGeometry(.0015,12).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({ color:0x5CD6FF }), [.16,.0172,-.058], null, { cast:false }); }
+/* black cloth mouse pad: woven texture, stitched edge */
+const clothTex = canvasTex(512, 512, (g,w,h) => { g.fillStyle='#141519'; g.fillRect(0,0,w,h); for(let y=0;y<h;y+=3){ for(let x=0;x<w;x+=3){ const v = ((x/3+y/3)%2 ? 26 : 18) + Math.random()*6; g.fillStyle=`rgb(${v},${v},${v+3})`; g.fillRect(x,y,3,3); } } g.strokeStyle='rgba(120,128,150,.55)'; g.setLineDash([6,5]); g.lineWidth=3; g.strokeRect(10,10,w-20,h-20); });
+mesh(kb, RB(.25,.004,.2,.002), S(0xffffff,{ map:clothTex, bumpMap:clothTex, bumpScale:.6, roughness:.95 }), [.2,.666,.22]);
+/* trackball mouse (thumb-ball style), graphite body, blue ball, no logo */
+const tb = new THREE.Group(); tb.position.set(.2,.668,.225); tb.rotation.y = -.12; kb.add(tb);
+const bodyGeo = new THREE.SphereGeometry(.05,48,32); bodyGeo.scale(1,.42,1.3); bodyGeo.translate(0,.0,0);
+const pp = bodyGeo.attributes.position; for(let i=0;i<pp.count;i++){ if(pp.getY(i) < 0) pp.setY(i, pp.getY(i)*.15); const x = pp.getX(i); pp.setY(i, pp.getY(i) + (x>0 ? .004 : 0) * (pp.getY(i)>0?1:0)); } bodyGeo.computeVertexNormals();
+mesh(tb, bodyGeo, S(0x26292F,{ roughness:.45 }), [0,.002,0]);
+mesh(tb, new THREE.SphereGeometry(.0175,40,28), new THREE.MeshPhysicalMaterial({ color:0x1D3E9E, roughness:.12, clearcoat:1, clearcoatRoughness:.08 }), [-.03,.016,-.012]);
+mesh(tb, new THREE.TorusGeometry(.0185,.0022,10,40).rotateX(Math.PI/2), S(0x15171B,{ roughness:.4 }), [-.03,.012,-.012], null, { cast:false });
+mesh(tb, new THREE.CylinderGeometry(.007,.007,.006,24).rotateZ(Math.PI/2), S(0x3A3E46,{ roughness:.5 }), [.008,.021,-.035], null, { cast:false });
+mesh(tb, RB(.001,.002,.03,.0005), S(0x0E0F12), [.008,.0205,-.045], null, { cast:false });
+const mon = grp('monitor','research','RESEARCH');
+mesh(mon, RB(.06,.03,.06), blackD, [-.49,.765,-.2]);
+mesh(mon, new THREE.CylinderGeometry(.018,.018,.5,28), black, [-.49,1.0,-.2]);
+mesh(mon, new THREE.TorusGeometry(.026,.005,10,24), blackD, [-.49,1.12,-.2], [Math.PI/2,0,0]);
+mesh(mon, RB(.2,.025,.025), blackD, [-.39,1.06,-.19]);
+mesh(mon, RB(.63,.375,.03,.008), S(0x0A0B0F,{ roughness:.4 }), [-.12,1.06,-.17]);
+const screenMat = new THREE.MeshBasicMaterial({ map:monTex, toneMapped:false });
+mesh(mon, new THREE.PlaneGeometry(.605,.345), screenMat, [-.12,1.062,-.1545], null, { cast:false });
+const spk = grp('speakers','sound','SOUND');
+const seatEye = new THREE.Vector3(0, 1.15, .75);
+[[-.42,-.06],[.2,-.07]].forEach(([x,z],i) => {
+  const s = new THREE.Group(); s.position.set(x,.808,z); spk.add(s);
+  mesh(s, new THREE.SphereGeometry(.058,48,32), plastic, [0,0,0]);
+  const d = new THREE.Group(); s.add(d); s.updateMatrixWorld(true); d.lookAt(seatEye); d.rotateX(-.35);
+  mesh(d, new THREE.CylinderGeometry(.021,.021,.01,40).rotateX(Math.PI/2), silver, [0,0,.053]);
+  mesh(d, new THREE.CylinderGeometry(.016,.016,.006,40).rotateX(Math.PI/2), S(0x1A1C22,{ roughness:.8 }), [0,0,.058]);
+  mesh(d, new THREE.SphereGeometry(.0055,16,10), S(0xCDB88E,{ metalness:.7, roughness:.3 }), [0,0,.06]);
+  if(i===1) mesh(s, new THREE.CylinderGeometry(.007,.007,.005,20).rotateX(Math.PI/2), silver, [.03,-.032,.044]);
+});
+const mac = grp('macbook','projects','PROJECTS');
+mac.position.set(-.1,.756,.07);
+mesh(mac, RB(.30,.012,.21,.005), gray, [0,0,0]);
+mesh(mac, new THREE.PlaneGeometry(.26,.11).rotateX(-Math.PI/2), S(0x15171D,{ roughness:.7 }), [0,.0063,-.025], null, { cast:false });
+const lid = new THREE.Group(); lid.position.set(0,.006,-.105); lid.rotation.x = -.32; mac.add(lid);
+mesh(lid, RB(.30,.205,.007,.004), gray, [0,.1025,0]);
+mesh(lid, new THREE.PlaneGeometry(.282,.186), S(0x050608,{ roughness:.2 }), [0,.104,.0036], null, { cast:false });
+mesh(lid, new THREE.PlaneGeometry(.27,.17), new THREE.MeshBasicMaterial({ map:macTex, toneMapped:false }), [0,.106,.0038], null, { cast:false });
+const ipad = grp('ipad','apps','APPS');
+ipad.position.set(.42,.752,-.03); ipad.rotation.y = -.42;
+mesh(ipad, RB(.13,.008,.13,.003), silver, [0,0,0]);
+[-.022,.022].forEach(x => mesh(ipad, new THREE.CylinderGeometry(.0045,.0045,.15,14), silver, [x,.07,-.03], [-.25,0,0]));
+mesh(ipad, RB(.07,.012,.016), silver, [0,.006,-.045]);
+const tab = new THREE.Group(); tab.position.set(0,.2,-.045); tab.rotation.x = -.22; ipad.add(tab);
+mesh(tab, RB(.25,.18,.007,.006), S(0xB9BEC8,{ metalness:.8, roughness:.3 }), [0,0,0]);
+mesh(tab, new THREE.PlaneGeometry(.238,.168), S(0x050608,{ roughness:.2 }), [0,0,.0036], null, { cast:false });
+mesh(tab, new THREE.PlaneGeometry(.226,.156), new THREE.MeshBasicMaterial({ map:padTex, toneMapped:false }), [0,0,.0038], null, { cast:false });
+mesh(scene, new THREE.CylinderGeometry(.046,.046,.004,48), silver, [.52,.752,-.16]);
+const pen = grp('pen','profile','PROFILE');
+pen.position.set(.53,.756,.08);
+mesh(pen, new THREE.CylinderGeometry(.0055,.0055,.105,20).rotateX(Math.PI/2), S(0xF1ECDF,{ roughness:.35 }), [0,0,-.01]);
+mesh(pen, new THREE.CylinderGeometry(.0062,.0062,.036,20).rotateX(Math.PI/2), S(0xB89466,{ roughness:.55 }), [0,0,.058]);
+mesh(pen, new THREE.ConeGeometry(.0055,.016,20).rotateX(Math.PI/2), silver, [0,0,.084]);
+mesh(pen, RB(.002,.003,.04,.0008), silver, [.006,.004,-.04]);
+const chair = new THREE.Group(); chair.position.set(.03,0,.62); chair.scale.setScalar(.86); scene.add(chair);
+const sh = new THREE.Shape(); sh.moveTo(-.2,0); sh.bezierCurveTo(-.22,.3,-.2,.5,0,.52); sh.bezierCurveTo(.2,.5,.22,.3,.2,0); sh.lineTo(-.2,0);
+const backGeo = new THREE.ExtrudeGeometry(sh, { depth:.045, bevelEnabled:true, bevelSize:.014, bevelThickness:.014, bevelSegments:5, curveSegments:32 }); backGeo.center();
+const meshTex = canvasTex(256, 256, (g,w,h) => { g.fillStyle='#16181E'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(255,255,255,.05)'; g.lineWidth=1; for(let i=0;i<w;i+=4){ g.beginPath(); g.moveTo(i,0); g.lineTo(i+h,h); g.stroke(); g.beginPath(); g.moveTo(i,0); g.lineTo(i-h,h); g.stroke(); } }, [6,6]);
+mesh(chair, backGeo, S(0xffffff,{ map:meshTex, roughness:.95 }), [0,.84,.2], [-.12,0,0]);
+mesh(chair, RB(.46,.07,.44,.03), S(0x15171D,{ roughness:.95 }), [0,.48,0]);
+mesh(chair, new THREE.CylinderGeometry(.025,.025,.36,20), blackD, [0,.27,0]);
+for(let i=0;i<5;i++){ const a = i*Math.PI*2/5 + .3; mesh(chair, RB(.32,.035,.05,.012), blackD, [Math.cos(a)*.16,.07,Math.sin(a)*.16], [0,-a,0]); mesh(chair, new THREE.SphereGeometry(.028,16,12), blackD, [Math.cos(a)*.32,.03,Math.sin(a)*.32]); }
+/* background: an open space with a fading grid floor (no walls) */
+const wall = new THREE.Group(); wall.material = { color:new THREE.Color(1,1,1) }; const WK = 1;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math.PI/2), new THREE.ShadowMaterial({ color:0x000000, opacity:.55 })); floor.receiveShadow = true; scene.add(floor);
+const gridMat = new THREE.ShaderMaterial({ transparent:true, depthWrite:false, extensions:{ derivatives:true },
+  uniforms:{ col:{ value:new THREE.Color(0xA8B8F0) }, opacity:{ value:1 } },
+  vertexShader:'varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
+  fragmentShader:`uniform vec3 col; uniform float opacity; varying vec3 vW;
+    float line(vec2 p, float s){ vec2 q = p/s; vec2 g = abs(fract(q-.5)-.5)/fwidth(q); return 1.-min(min(g.x,g.y),1.); }
+    void main(){ vec2 p = vW.xz; float d = length(p - vec2(0.,.4));
+      float a = line(p,.2)*.22 + line(p,1.)*.45; a *= 1.-smoothstep(1.0, 6.5, d); a *= opacity;
+      if(a < .003) discard; gl_FragColor = vec4(col, a); }` });
+const grid = new THREE.Mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math.PI/2), gridMat); grid.position.y = .001; grid.renderOrder = -1; scene.add(grid);
+/* a faint horizon glow so the space reads as wide, not as a box */
+const glowTex = canvasTex(512, 256, (g,w,h) => { const gr = g.createRadialGradient(w/2,h*.9,10,w/2,h*.9,w*.55); gr.addColorStop(0,'rgba(46,91,255,.35)'); gr.addColorStop(1,'rgba(46,91,255,0)'); g.fillStyle=gr; g.fillRect(0,0,w,h); });
+const horizon = new THREE.Mesh(new THREE.PlaneGeometry(14,7), new THREE.MeshBasicMaterial({ map:glowTex, transparent:true, depthWrite:false, fog:false })); horizon.position.set(0,2.2,-6); horizon.visible = false;
+const N = 110, dp = new Float32Array(N*3); for(let i=0;i<N;i++){ dp[i*3]=-.65+Math.random()*1.1; dp[i*3+1]=.8+Math.random()*.7; dp[i*3+2]=-.2+Math.random()*.7; }
+const dustG = new THREE.BufferGeometry(); dustG.setAttribute('position', new THREE.BufferAttribute(dp,3));
+const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ color:0xC9D6FF, size:.004, transparent:true, opacity:.35, depthWrite:false, blending:THREE.AdditiveBlending })); scene.add(dust);
+const win = new THREE.Group(); const curtain = new THREE.Group();
+/* light: moonlight from the window, a warm spill from the room, the monitor as an area light */
+const hemi = new THREE.HemisphereLight(0xB8C2E0, 0x2A1E14, .32); scene.add(hemi);
+const warm = new THREE.PointLight(0xFFC9A0, .8, 5, 1.6); warm.position.set(-1.7,1.6,1.1); scene.add(warm);
+const moonL = new THREE.DirectionalLight(0xC8D4FF, .55); moonL.position.set(2.2,2.2,.4); moonL.target.position.set(0,.75,0); scene.add(moonL, moonL.target);
+const key = new THREE.SpotLight(0xFFF1E0, 4, 6, .65, .9, 1.4); key.position.set(-1.1, 2.6, 1.6); key.target.position.set(0,.75,0); scene.add(key, key.target);
+key.castShadow = true; key.shadow.mapSize.set(2048,2048); key.shadow.bias = -.0004; key.shadow.radius = 6; key.shadow.camera.near = .5; key.shadow.camera.far = 6;
+let screenLight = null;
+if(renderer){ RectAreaLightUniformsLib.init(); screenLight = new THREE.RectAreaLight(0x5D7DFF, 7, .6, .34); screenLight.position.set(-.12,1.062,-.152); screenLight.lookAt(-.12,.9,.8); scene.add(screenLight); }
+const glow = new THREE.PointLight(0x3D63FF, .6, 1.4, 2); glow.position.set(-.12,1.0,.1); scene.add(glow);
+
+let composer = null, outline = null, finish = null;
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  outline = new OutlinePass(new THREE.Vector2(innerWidth, innerHeight), scene, camera);
+  outline.edgeStrength = 2.4; outline.edgeGlow = 0; outline.edgeThickness = 1; outline.visibleEdgeColor.set(0x9DB1FF); outline.hiddenEdgeColor.set(0x1A2450);
+  composer.addPass(outline);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .22, .5, .92));
+  finish = new ShaderPass({ uniforms:{ tDiffuse:{value:null}, t:{value:0}, vig:{value:1} },
+    vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader:`uniform sampler2D tDiffuse; uniform float t; uniform float vig; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453); }
+      void main(){ vec4 c=texture2D(tDiffuse,vUv); vec2 d=vUv-.5; c.rgb*=mix(1.,smoothstep(1.05,.3,length(d*vec2(1.15,1.))),.45*vig);
+        c.rgb+= (h(gl_FragCoord.xy)-.5)*.018; gl_FragColor=c; }` });
+  composer.addPass(finish);
+  composer.addPass(new OutputPass());
 }
 
-/* ── RESEARCH TOGGLE ── */
-function toggleRes() {
-  try {
-    var d = document.getElementById('resDetail');
-    var b = document.getElementById('resToggle');
-    if (!d || !b) return;
-    var open = d.classList.toggle('open');
-    b.classList.toggle('open', open);
-    b.setAttribute('aria-expanded', String(open));
-  } catch(e) { console.error('toggleRes', e); }
+/* hover + click */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-9,-9);
+const pickables = Object.values(groups);
+let hovered = null, current = null, mx = 0, my = 0;
+function keyOf(o){ while(o){ if(o.userData && o.userData.key) return o; o = o.parent; } return null; }
+function setHover(g){
+  if(hovered === g) return;
+  hovered = g; const tip = $('#tip');
+  if(outline) outline.selectedObjects = g ? [g] : [];
+  if(g){ tip.textContent = g.userData.label; tip.classList.add('on'); canvas.style.cursor = 'pointer'; }
+  else { tip.classList.remove('on'); canvas.style.cursor = 'default'; }
+}
+canvas.addEventListener('pointermove', (e) => {
+  mx = e.clientX/innerWidth*2-1; my = -(e.clientY/innerHeight*2-1); mouse.set(mx,my);
+  const t = $('#tip'); t.style.left = e.clientX+'px'; t.style.top = e.clientY+'px';
+  if(current || !renderer) return setHover(null);
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickables, true)[0];
+  setHover(hit ? keyOf(hit.object) : null);
+});
+canvas.addEventListener('pointerleave', () => setHover(null));
+canvas.addEventListener('click', (e) => {
+  if(current || !renderer) return;
+  mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight*2-1)); ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables, true)[0], g = hit ? keyOf(hit.object) : null; if(!g) return;
+  const s = g.userData.sec; if(s === 'sound') return setSound(!soundOn); open(s);
+});
+
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const SHOTS = {
+  profile:{ p:V(.36,1.5,.42), t:V(.36,.75,.1) }, research:{ p:V(-.12,1.07,.5), t:V(-.12,1.055,-.16) },
+  projects:{ p:V(-.5,1.0,.55), t:V(-.06,.86,0) }, apps:{ p:V(.24,1.02,.46), t:V(.42,.95,-.05) },
+  'this-site':{ p:V(1.3,1.6,1.6), t:V(0,.8,0) }, vision:{ p:V(.18,1.4,1.95), t:V(-.02,.92,-.06) },
+  hobbies:{ p:V(0,1.7,1.0), t:V(0,1.75,-.3) }, contact:{ p:V(-.12,1.12,.85), t:V(-.12,1.0,-.16) } };
+let tw = null;
+function fly(shot, d=1.6){
+  if(!renderer) return;
+  if(tw) tw.kill();
+  const p0 = camera.position.clone(), t0 = target.clone(), o = { k:0 };
+  tw = gsap.to(o, { k:1, duration:RM ? 0 : d, ease:'power3.inOut', onUpdate:() => { camera.position.lerpVectors(p0, shot.p, o.k); target.lerpVectors(t0, shot.t, o.k); } });
+}
+function lights(h, k, scr, wallV, v=1){
+  const dur = RM ? 0 : 1.2;
+  gsap.to(hemi, { intensity:h, duration:dur }); gsap.to(key, { intensity:k, duration:dur });
+  gsap.to(warm, { intensity:.8*Math.min(1,k/4), duration:dur }); gsap.to(gridMat.uniforms.opacity, { value:Math.max(.35,Math.min(1,h/.3)), duration:dur }); gsap.to(moonL, { intensity:.55*Math.min(1,h/.32), duration:dur });
+  gsap.to(screenMat.color, { r:scr, g:scr, b:scr, duration:dur }); gsap.to(glow, { intensity:.6*scr, duration:dur });
+  if(screenLight) gsap.to(screenLight, { intensity:7*scr, duration:dur });
+  gsap.to(wall.material.color, { r:wallV*WK, g:wallV*WK, b:wallV*WK, duration:dur });
+  if(finish) gsap.to(finish.uniforms.vig, { value:v, duration:dur });
+}
+function wire(on){
+  scene.traverse(o => { if(o.isMesh && o.userData.mat) o.material = on ? wireMat : o.userData.mat; });
+  floor.visible = !on; dust.visible = !on;  scene.fog = on ? null : new THREE.Fog(0x07080D, 2.4, 6.5);
+}
+let controls = null;
+function orbit(on){
+  if(!renderer) return;
+  if(on){ controls = new OrbitControls(camera, canvas); controls.target.copy(SHOTS['this-site'].t); controls.enableDamping = true; controls.dampingFactor = .06; controls.minDistance = .8; controls.maxDistance = 4; controls.maxPolarAngle = Math.PI*.49; }
+  else if(controls){ controls.dispose(); controls = null; }
+}
+const SECS = ['profile','research','projects','apps','this-site','vision','hobbies','contact'];
+let lastFocus = null;
+function open(sec, fromHash){
+  if(!SECS.includes(sec) || sec === current) return;
+  if(current) closePanel(true);
+  current = sec; lastFocus = document.activeElement; setHover(null); tick(988); sweep();
+  document.body.classList.add('open', 'sec-'+sec);
+  fly(SHOTS[sec], sec==='this-site' ? 1.9 : 1.6);
+  if(sec==='this-site'){ wire(true); lights(.32,4,1,1,.4); setTimeout(() => { if(current==='this-site'){ orbit(true); $('#orbitHint').classList.add('on'); } }, RM?0:1900); }
+  else if(sec==='vision') lights(.04,.3,.12,.4,1.5);
+  else if(sec==='hobbies') lights(.03,0,0,.5,1);
+  else lights(.26,3,1,.8,1.1);
+  $('#toast').setAttribute('aria-hidden', sec!=='contact');
+  const p = $('#p-'+sec); p.classList.add('on');
+  if(sec==='profile') penRun();
+  setTimeout(() => { (p.querySelector('a,button') || $('#esc')).focus({ preventScroll:true }); }, 60);
+  if(!fromHash) history.replaceState(null, '', '#'+sec);
+}
+function closePanel(swap){
+  if(!current) return;
+  const sec = current;
+  $('#p-'+sec).classList.remove('on'); document.body.classList.remove('sec-'+sec);
+  if(sec==='this-site'){ orbit(false); wire(false); $('#orbitHint').classList.remove('on'); }
+  current = null;
+  if(swap) return;
+  document.body.classList.remove('open'); $('#toast').setAttribute('aria-hidden','true');
+  lights(.32,4,1,1,1); fly(HOME, 1.5); tick(659); sweep();
+  history.replaceState(null, '', location.pathname + location.search);
+  if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+}
+$$('.menu button').forEach(b => b.addEventListener('click', () => open(b.dataset.sec)));
+$('#esc').addEventListener('click', () => closePanel()); $('#mini').addEventListener('click', () => closePanel());
+addEventListener('keydown', (e) => { if(e.key==='Escape') closePanel(); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if(SECS.includes(h) && h!==current) open(h, true); else if(!h && current) closePanel(); });
+
+function sweep(){ if(RM) return; const w = $('#wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
+/* calendar + moon phase (computed from the date) */
+function moon(){
+  const now = new Date(), syn = 29.530588853, ref = Date.UTC(2000,0,6,18,14);
+  const age = (((now - ref)/86400000) % syn + syn) % syn, p = age/syn;
+  const DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  $('#cMD').textContent = (now.getMonth()+1)+'/'+String(now.getDate()).padStart(2,'0');
+  $('#cDow').textContent = DOW[now.getDay()];
+  $('#cTime').textContent = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' TOKYO';
+  const names = [['NEW MOON','新月'],['WAXING CRESCENT','三日月'],['FIRST QUARTER','上弦の月'],['WAXING GIBBOUS','十三夜月'],['FULL MOON','満月'],['WANING GIBBOUS','寝待月'],['LAST QUARTER','下弦の月'],['WANING CRESCENT','有明月']];
+  const idx = Math.floor((p*8)+.5) % 8; const en = document.body.classList.contains('lang-en');
+  $('#cPh').textContent = en ? names[idx][0] : names[idx][1] + ' · ' + age.toFixed(1);
+  const r = 10, k = Math.cos(2*Math.PI*p), waxing = p < .5;
+  const rx = Math.abs(k*r).toFixed(2), s1 = waxing ? 1 : 0;
+  const sweepIn = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
+  $('#cMoon').setAttribute('d', p < .015 || p > .985 ? '' : `M0,${-r} A${r},${r} 0 0 ${s1} 0,${r} A${rx},${r} 0 0 ${sweepIn} 0,${-r}Z`);
+}
+moon(); setInterval(moon, 30000);
+addEventListener('keydown', (e) => {
+  if(current || !['ArrowDown','ArrowUp'].includes(e.key)) return;
+  const bs = $$('.menu button'); let i = bs.indexOf(document.activeElement);
+  i = i < 0 ? 0 : (i + (e.key==='ArrowDown' ? 1 : -1) + bs.length) % bs.length;
+  bs[i].focus(); tick(1320, .05); e.preventDefault();
+});
+let penT = [];
+function penRun(){
+  penT.forEach(clearTimeout); penT = [];
+  const paper = $('#p-profile .paper'), penEl = $('#pen'), lines = $$('#p-profile .l');
+  const place = (el) => { const r = el.getBoundingClientRect(), pr = paper.getBoundingClientRect(); let right = r.right; const last = el.lastElementChild; if(el.classList.contains('row') && last){ const rr = last.getBoundingClientRect(); right = rr.left + Math.min(rr.width, [...last.children].filter(c => getComputedStyle(c).display!=='none').reduce((a,c) => a + c.getBoundingClientRect().width + 12, 0)); } penEl.style.setProperty('--px', (right - pr.left + 4) + 'px'); penEl.style.setProperty('--py', (r.bottom - pr.top - 14) + 'px'); };
+  penEl.style.transition = 'none'; place(lines[0]); penEl.getBoundingClientRect(); penEl.style.transition = '';
+  lines.forEach((el, i) => penT.push(setTimeout(() => place(el), RM ? 0 : 900 + i*550)));
 }
 
-/* ── SMOOTH ANCHOR SCROLL ──
-   Eased, distance-aware travel. CSS scroll-behavior was too abrupt on
-   mobile: long jumps arrived instantly and lost the sense of place. */
-(function () {
-  function reduced() {
-    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-    catch (e) { return false; }
-  }
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-  function scrollToY(destY, duration) {
-    var startY = window.scrollY || window.pageYOffset || 0;
-    var delta  = destY - startY;
-    var t0     = null;
-    function step(ts) {
-      if (t0 === null) t0 = ts;
-      var p = Math.min((ts - t0) / duration, 1);
-      window.scrollTo(0, startY + delta * easeInOutCubic(p));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  document.addEventListener('click', function (ev) {
-    try {
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
-      if (!a) return;
-      var id = a.getAttribute('href').slice(1);
-      if (!id) return;
-      var el = document.getElementById(id);
-      if (!el) return;
-      ev.preventDefault();
-      var navH = 72;
-      var destY = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - navH;
-      destY = Math.max(0, destY);
-      if (reduced() || !window.requestAnimationFrame) { window.scrollTo(0, destY); return; }
-      var dist = Math.abs(destY - (window.scrollY || window.pageYOffset || 0));
-      /* ~0.55ms per pixel, held between 500ms and 1200ms */
-      var dur = Math.min(1200, Math.max(500, dist * 0.55));
-      scrollToY(destY, dur);
-      if (history.replaceState) history.replaceState(null, '', '#' + id);
-    } catch (e) { console.error('anchorScroll', e); }
-  }, false);
-}());
+const anchors = [ V(-.12,1.25,-.17), V(.2,.87,-.07), V(0,1.0,.88), V(-.12,1.0,.15) ];
+function placeDbg(){
+  if(!document.body.classList.contains('sec-this-site')) return;
+  anchors.forEach((a,i) => { const v = a.clone().project(camera); const el = $('#d'+i); el.style.left = ((v.x+1)/2*innerWidth + 16)+'px'; el.style.top = ((1-v.y)/2*innerHeight - 12)+'px'; el.style.visibility = v.z < 1 ? 'visible' : 'hidden'; });
+}
 
-/* ── SCROLL ── */
-(function () {
-  var nav = document.getElementById('nav');
-  var L   = document.getElementById('hdrLeft');
-  var R   = document.getElementById('hdrRight');
-  function run() {
-    try {
-      var sy = window.scrollY || window.pageYOffset || 0;
-      var vh = window.innerHeight || 800;
-      var desk = window.innerWidth > 800;
-      if (nav) nav.classList.toggle('visible', sy > vh * 0.7);
-      if (desk && L && R) {
-        var p = Math.min(sy / (vh * 0.65), 1);
-        L.style.opacity = R.style.opacity = String(1 - p);
-        L.style.transform = 'translateY(' + p * -36 + 'px)';
-        R.style.transform = 'translateY(' + p * -20 + 'px)';
-      } else if (L && R) {
-        L.style.opacity = L.style.transform =
-        R.style.opacity = R.style.transform = '';
-      }
-    } catch(e) { console.error('scroll', e); }
-  }
-  window.addEventListener('scroll', run, { passive: true });
-  window.addEventListener('resize', run, { passive: true });
-}());
+function resize(){
+  camera.aspect = innerWidth/innerHeight; camera.fov = innerWidth < 900 ? 46 : 34; camera.updateProjectionMatrix();
+  if(renderer){ renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); }
+  placeHobbyLabels();
+}
+addEventListener('resize', resize); resize();
 
-/* ── REVEAL ── */
-(function () {
-  try {
-    var els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
-    if (!('IntersectionObserver' in window)) {
-      for (var n = 0; n < els.length; n++) els[n].classList.add('visible');
-      return;
-    }
-    var obs = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        var e = entries[i];
-        if (!e.isIntersecting) continue;
-        var el = e.target;
-        var par = el.parentElement;
-        var sib = par ? Array.from(par.querySelectorAll('.reveal:not(.visible)')) : [];
-        var dl = Math.max(0, sib.indexOf(el)) * 100;
-        (function (el, dl) {
-          setTimeout(function () { el.classList.add('visible'); }, dl);
-        }(el, dl));
-        obs.unobserve(el);
-      }
-    }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
-    for (var j = 0; j < els.length; j++) obs.observe(els[j]);
-  } catch(e) {
-    console.error('reveal', e);
-    /* Fail open: never leave content permanently invisible. */
-    var all = document.querySelectorAll('.reveal');
-    for (var k = 0; k < all.length; k++) all[k].classList.add('visible');
+let first = true, cx = 0, cy = 0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!renderer) return;
+  if(finish) finish.uniforms.t.value = (ts||0)*.001 % 100;
+  if(controls) controls.update();
+  else {
+    const k = current || RM ? 0 : 1;
+    cx += (mx*k - cx) * .04; cy += (my*k - cy) * .04;
+    const idle = !current && !RM && !(tw && tw.isActive());
+    if(idle){ camera.position.x += (HOME.p.x + cx*.05 - camera.position.x)*.08; camera.position.y += (HOME.p.y + cy*.025 - camera.position.y)*.08; camera.position.z += (HOME.p.z - camera.position.z)*.08; }
+    camera.lookAt(target.x + cx*.015, target.y + cy*.01, target.z);
   }
-}());
+  if(!RM){ const a = dustG.attributes.position; for(let i=0;i<N;i++){ let y = a.getY(i) + .00025 + Math.sin(ts*.0004+i)*.00008; if(y > 1.5) y = .8; a.setY(i, y); } a.needsUpdate = true; }
+  placeDbg();
+  composer.render();
+  if(first){ first = false; setTimeout(() => $('#loader').classList.add('done'), RM ? 0 : 1300); }
+}
+if(renderer){ requestAnimationFrame(loop); setTimeout(() => $('#loader').classList.add('done'), 4500);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.body.classList.add('nogl'); $('#loader').classList.add('done'); });
+} else setTimeout(() => $('#loader').classList.add('done'), 300);
+/* canvas textures that use web fonts: redraw once the fonts are ready */
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { TEX_REDRAW.forEach(f => f()); });
+const h0 = location.hash.slice(1); if(SECS.includes(h0)) setTimeout(() => open(h0, true), 600);
+}
 </script>
 </body>
 </html>
