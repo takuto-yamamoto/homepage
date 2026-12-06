@@ -10,8 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="山本卓立 — Yamamoto Takuto">
 <meta property="og:description" content="会計 × AI × 統計。早稲田大学大学院 会計研究科。夜の机から、研究とプロジェクトを紹介します。">
-<meta property="og:image" content="https://takuto-yamamoto.github.io/homepage/assets/og.png">
+<meta property="og:url" content="https://takuto-yamamoto.github.io/homepage/">
+<meta property="og:image" content="https://takuto-yamamoto.github.io/homepage/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://takuto-yamamoto.github.io/homepage/assets/og.jpg">
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=DM+Mono:wght@300&family=Barlow+Condensed:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
@@ -121,7 +126,7 @@ body.open .hint{opacity:0}
 <span><button id="ja" aria-pressed="true" lang="ja">JA</button> <span class="sep">/</span> <button id="en" aria-pressed="false" lang="en">EN</button></span>
 <button id="snd" aria-pressed="false">SOUND OFF</button>
 <span class="bgm" id="bgmT">BGM — Velvet Crossing</span>
-<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+
 </div>
 <div class="ui hint"><span class="ja">机の上のものにも触れられます</span><span class="en">The desk is interactive</span></div>
 <div class="tip" id="tip"></div>
@@ -152,6 +157,8 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .hd .n{font:300 11px "DM Mono",monospace;color:var(--co2);letter-spacing:.1em}
 .hd h2{position:relative;margin:0;font:600 italic 50px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;padding-bottom:6px}
 .hd h2::after{content:"";position:absolute;left:0;right:-30px;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),transparent);transform:skewX(-30deg)}
+.paper,#p-research>.glass,#p-projects>.glass,#p-this-site>.glass,#p-contact>.glass,#p-apps .home{max-height:calc(90dvh - 40px);overflow:auto;overscroll-behavior:contain}
+.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
 .sub{margin:0 0 28px;color:var(--dim);font-size:13.5px}
 .meta{font:300 11px "DM Mono",monospace;letter-spacing:.1em;color:rgba(232,236,245,.5)}
 .st{font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
@@ -182,7 +189,7 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .pen{position:absolute;width:260px;height:14px;left:var(--px,70%);top:var(--py,80%);transform-origin:0 50%;transform:rotate(34deg);transition:left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1);pointer-events:none;filter:drop-shadow(6px 10px 6px rgba(0,0,0,.35))}
 </style>
 <section class="panel" id="p-profile" role="dialog" aria-modal="true" aria-labelledby="h-profile">
-<div class="paper">
+<div data-scroll class="paper">
 <span class="lb">01 — PROFILE</span>
 <div class="l" style="--i:0"><h2 id="h-profile">山本 卓立</h2></div>
 <div class="l ro" style="--i:0">Yamamoto Takuto</div>
@@ -214,7 +221,7 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .tags{display:flex;gap:18px;flex-wrap:wrap}
 </style>
 <section class="panel" id="p-research" role="dialog" aria-modal="true" aria-labelledby="h-research">
-<div class="glass">
+<div data-scroll class="glass">
 <div class="hd"><span class="n">02</span><h2 id="h-research">Research</h2></div>
 <p class="sub"><span class="ja">統計の手法を、管理会計の研究へ。</span><span class="en">Statistical methods, applied to management accounting.</span></p>
 <div class="rgrid">
@@ -227,8 +234,8 @@ body.open .chrome{opacity:1;pointer-events:auto}
 <span style="left:50%;top:-2px">TOP</span><span style="left:28%;top:36px">MIDDLE</span><span style="left:72%;top:36px">MIDDLE</span><span style="left:50%;top:128px">LOWER</span>
 </div>
 <div style="display:flex;flex-direction:column">
-<a class="lnk" href="https://github.com/takuto-yamamoto/cafe-llm-pricing" style="justify-content:space-between"><span><span class="ja">実験1 — カフェの価格設定</span><span class="en">Experiment 1 — café pricing</span></span><span>GITHUB <span class="ar">↗</span></span></a>
-<a class="lnk" href="https://github.com/takuto-yamamoto/budget-slack-llm" style="justify-content:space-between"><span><span class="ja">実験2 — 予算スラック</span><span class="en">Experiment 2 — budgetary slack</span></span><span>GITHUB <span class="ar">↗</span></span></a>
+<a class="lnk" href="https://github.com/takuto-yamamoto/cafe-llm-pricing" target="_blank" rel="noopener" style="justify-content:space-between"><span><span class="ja">実験1 — カフェの価格設定</span><span class="en">Experiment 1 — café pricing</span></span><span>GITHUB <span class="ar">↗</span></span></a>
+<a class="lnk" href="https://github.com/takuto-yamamoto/budget-slack-llm" target="_blank" rel="noopener" style="justify-content:space-between"><span><span class="ja">実験2 — 予算スラック</span><span class="en">Experiment 2 — budgetary slack</span></span><span>GITHUB <span class="ar">↗</span></span></a>
 </div>
 </div>
 <div class="col">
@@ -263,10 +270,10 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .pl .d{grid-column:1/-1;font-size:12.5px;color:var(--dim);line-height:1.7}
 </style>
 <section class="panel" id="p-projects" role="dialog" aria-modal="true" aria-labelledby="h-projects">
-<div class="glass">
+<div data-scroll class="glass">
 <div class="hd"><span class="n">03</span><h2 id="h-projects">Projects</h2></div>
 <p class="sub"><span class="ja">研究と並行して、形にして公開してきたもの。</span><span class="en">Things built and shipped alongside research.</span></p>
-<ul class="pl" id="plist"></ul>
+<ul class="pl" id="plist"><li style="--i:0"><span class="f meta">causal-inference-tool</span><span class="t"><span class="ja">因果推論ツール</span><span class="en">Causal inference tool</span></span><span class="r"><span class="st">PUBLIC</span><a class="lnk" href="https://github.com/takuto-yamamoto/causal-inference-tool" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a></span><span class="d"><span class="ja">因果推論の推定・検証手順を再利用可能な形にまとめたPythonツール。</span><span class="en">A Python toolkit packaging causal-inference estimation and validation workflows.</span></span></li><li style="--i:1"><span class="f meta">dcf-sensitivity-analysis</span><span class="t"><span class="ja">DCF感度分析</span><span class="en">DCF sensitivity analysis</span></span><span class="r"><span class="st">PUBLIC</span><a class="lnk" href="https://github.com/takuto-yamamoto/dcf-sensitivity-analysis" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a></span><span class="d"><span class="ja">割引率や成長率などの前提変化が評価額に与える影響を可視化する感度分析ツール。</span><span class="en">Visualises how discount-rate and growth assumptions move a DCF valuation.</span></span></li><li style="--i:2"><span class="f meta">carendy</span><span class="t"><span class="ja">Carendy — 在宅介護支援アプリ</span><span class="en">Carendy — home-care support app</span></span><span class="r"><span class="st w">IN DEVELOPMENT</span></span><span class="d"><span class="ja">在宅介護の記録・管理を一つに集約し、介護を担う人の負担に応えるアプリを開発中。</span><span class="en">An app consolidating home-care records and management to ease caregivers’ load. In development.</span></span></li><li style="--i:3"><span class="f meta">cocoris</span><span class="t"><span class="ja">ココリス — 東京都AIハッカソン</span><span class="en">Cocoris — Tokyo Metropolitan AI Hackathon</span></span><span class="r"><span class="st w">AUG 2026</span></span><span class="d"><span class="ja">東京都AIハッカソンで、Googleタイムプラスを活用した防災アプリを提案した。</span><span class="en">A disaster-preparedness app using Google Timeplus, proposed at the Tokyo Metropolitan AI Hackathon.</span></span></li><li style="--i:4"><span class="f meta">patent</span><span class="t"><span class="ja">日用品の新しいアイデア — 特許</span><span class="en">A new everyday-product idea — patent</span></span><span class="r"><span class="st w">IN PREPARATION</span></span><span class="d"><span class="ja">日常的な製品に着目した新しいアイデアの特許取得に向け、準備を進めている。詳細は出願の都合により非公開。</span><span class="en">Preparing a patent filing for a new everyday-product idea. Details withheld pending filing.</span></span></li></ul>
 </div>
 </section>
 
@@ -287,14 +294,14 @@ body.open .chrome{opacity:1;pointer-events:auto}
 @media (max-width:700px){.icons .ad{max-width:100px;font-size:10px}}
 </style>
 <section class="panel" id="p-apps" role="dialog" aria-modal="true" aria-labelledby="h-apps">
-<div class="ipad"><div class="home">
+<div data-scroll class="ipad"><div class="home">
 <div class="sb"><span id="clock">9:41</span><span>iPad</span></div>
 <div class="hd"><span class="n">04</span><h2 id="h-apps">Apps</h2></div>
 <p class="sub" style="margin:0"><span class="ja">毎日の習慣を支える、小さなアプリ。</span><span class="en">Small apps for everyday habits.</span></p>
 <div class="icons">
-<a href="https://takuto-yamamoto.github.io/review.log/"><span class="ic" style="background:linear-gradient(160deg,#3A63FF,#1B2F9E)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg></span><b><span class="ja">復習マネージャー</span><span class="en">Review Manager</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">復習・計画・ToDoを組み合わせ、忘却に抗う復習間隔を設計できる学習管理アプリ。</span><span class="en">Study management combining review, planning and to-dos around spaced repetition.</span></span></a>
-<a href="https://takuto-yamamoto.github.io/sleep/"><span class="ic" style="background:linear-gradient(160deg,#27306A,#0E1233)"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><b><span class="ja">ねむり帳</span><span class="en">Nemuri-cho</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">毎日迷わず使えるシンプルさに特化した睡眠記録アプリ。</span><span class="en">A sleep log designed for effortless daily use.</span></span></a>
-<a href="https://takuto-yamamoto.github.io/flashcard/"><span class="ic" style="background:linear-gradient(160deg,#E9ECF4,#AEB6C9)"><svg viewBox="0 0 24 24" style="stroke:#1B2140"><rect x="6" y="7" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></span><b><span class="ja">単語カード</span><span class="en">Tango Card</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">フォルダで整理でき、オフラインでも使えるPWAの単語カードアプリ。</span><span class="en">Flashcards organised in folders, usable offline as a PWA.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/review.log/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#3A63FF,#1B2F9E)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg></span><b><span class="ja">復習マネージャー</span><span class="en">Review Manager</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">復習・計画・ToDoを組み合わせ、忘却に抗う復習間隔を設計できる学習管理アプリ。</span><span class="en">Study management combining review, planning and to-dos around spaced repetition.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/sleep/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#27306A,#0E1233)"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><b><span class="ja">ねむり帳</span><span class="en">Nemuri-cho</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">毎日迷わず使えるシンプルさに特化した睡眠記録アプリ。</span><span class="en">A sleep log designed for effortless daily use.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/flashcard/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#E9ECF4,#AEB6C9)"><svg viewBox="0 0 24 24" style="stroke:#1B2140"><rect x="6" y="7" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></span><b><span class="ja">単語カード</span><span class="en">Tango Card</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">フォルダで整理でき、オフラインでも使えるPWAの単語カードアプリ。</span><span class="en">Flashcards organised in folders, usable offline as a PWA.</span></span></a>
 </div>
 </div></div>
 </section>
@@ -312,7 +319,7 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 .orbit{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
 </style>
 <section class="panel" id="p-this-site" role="dialog" aria-modal="true" aria-labelledby="h-this-site">
-<div class="glass cfg">
+<div data-scroll class="glass cfg">
 <div class="hd"><span class="n">05</span><h2 id="h-this-site">This site</h2></div>
 <p class="sub"><span class="ja">机のすべてを、コードで組み立てています。</span><span class="en">Every object on the desk is built in code.</span></p>
 <div class="r"><span>3D</span><span>three.js</span></div>
@@ -322,7 +329,7 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 <div class="r"><span>MUSIC</span><span><span class="ja">Velvet Crossing（自作）</span><span class="en">Velvet Crossing (original)</span></span></div>
 <div class="r"><span>HOST</span><span>GitHub Pages</span></div>
 <div class="r" style="border-bottom:1px solid var(--line)"><span>PRIVACY</span><span><span class="ja">お問い合わせの個人情報は返信目的のみに使用します。アクセス解析は行わず、言語設定のみ端末に保存します。</span><span class="en">Contact details are used only to reply. No analytics; only your language choice is stored on this device.</span></span></div>
-<a class="lnk" href="https://github.com/takuto-yamamoto/homepage" style="margin-top:14px">VIEW SOURCE <span class="ar">↗</span></a>
+<a class="lnk" href="https://github.com/takuto-yamamoto/homepage" target="_blank" rel="noopener" style="margin-top:14px">VIEW SOURCE <span class="ar">↗</span></a>
 <p class="meta" style="margin:10px 0 0">LAST UPDATED 2026.12.06</p>
 </div>
 </section>
@@ -364,9 +371,11 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 #p-hobbies svg.sky{position:absolute;inset:0;width:100%;height:100%}
 #p-hobbies .c line{stroke:rgba(150,172,255,.7);stroke-width:1;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s cubic-bezier(.65,0,.25,1)}
 #p-hobbies.on .c line{stroke-dashoffset:0;transition-delay:.55s}
+#p-hobbies .c line.dash{stroke-dasharray:5 7;stroke-dashoffset:0;opacity:0;transition:opacity .8s}#p-hobbies.on .c line.dash{opacity:.8;transition-delay:1.1s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #p-hobbies .c circle{fill:#fff;filter:url(#sg);opacity:0;transition:opacity 1s}
 #p-hobbies.on .c circle{opacity:1;transition-delay:.7s}
-#p-hobbies .lb{position:absolute;display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity 1s}
+#p-hobbies .lb{position:absolute;display:flex;flex-direction:column;gap:2px;max-width:min(440px,calc(100vw - 40px));opacity:0;transition:opacity 1s}
 #p-hobbies.on .lb{opacity:1;transition-delay:1.2s}
 #p-hobbies .lb b{font:300 26px "Cormorant Garamond",serif;letter-spacing:.12em;font-weight:300}
 #p-hobbies .lb b small{font:300 12px "Noto Sans JP";color:var(--co2);margin-left:12px;letter-spacing:.1em}
@@ -375,8 +384,8 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 </style>
 <section class="panel" id="p-hobbies" role="dialog" aria-modal="true" aria-labelledby="h-hobbies">
 <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="sky"><defs><filter id="sg" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<div class="moon" aria-hidden="true" style="right:auto;left:6vw;top:58%;width:min(150px,12vw)"></div>
 <div id="hlabels"></div>
+<ul class="sr"><li>サウナ — 月に1度ほど、整いに行きます。</li><li>研究 — 逆U字や漸近線のあるグラフを見ると、ワクワクします。</li><li>料理 — 毎日作っています。いまはイタリアンを勉強中です。</li><li>筋トレ — 筋トレを習慣にしています。</li></ul>
 <div class="hd"><span class="n">07</span><h2 id="h-hobbies">Hobbies</h2></div>
 </section>
 
@@ -394,18 +403,18 @@ body.sec-contact #toast{opacity:1;transform:none;transition-delay:.4s}
 #toast b{display:block;font-weight:400;font-size:14px}
 </style>
 <section class="panel" id="p-contact" role="dialog" aria-modal="true" aria-labelledby="h-contact">
-<div class="glass">
+<div data-scroll class="glass">
 <div class="hd"><span class="n">08</span><h2 id="h-contact">Contact</h2></div>
 <p class="sub"><span class="ja">ご連絡は、メールでお気軽にどうぞ。</span><span class="en">Email is the best way to reach me.</span></p>
 <div class="to"><span class="meta">TO</span><span>takuto.y@outlook.com</span></div>
 <div class="acts">
 <button class="lnk" id="copy"><span id="copyT"><span class="ja">アドレスをコピー</span><span class="en">COPY ADDRESS</span></span></button>
 <a class="lnk" href="mailto:takuto.y@outlook.com"><span class="ja">メールを書く</span><span class="en">WRITE AN EMAIL</span> <span class="ar">↗</span></a>
-<a class="lnk" href="https://github.com/takuto-yamamoto">GITHUB <span class="ar">↗</span></a>
+<a class="lnk" href="https://github.com/takuto-yamamoto" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a>
 </div>
 </div>
 </section>
-<div id="toast" class="glass" role="status" aria-hidden="true"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><span class="meta"><span class="ja">新着 · いま</span><span class="en">NEW · NOW</span></span><b><span class="ja">お気軽にご連絡ください</span><span class="en">Feel free to get in touch</span></b></span></div>
+<div id="toast" class="glass" role="status" aria-hidden="true"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><span class="meta"><span class="ja">新着</span><span class="en">NEW</span></span><b><span class="ja">お気軽にご連絡ください</span><span class="en">Feel free to get in touch</span></b></span></div>
 
 <style>
 .menubtn{display:none}
@@ -435,6 +444,7 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
 .orbit{display:none}.esc .k{display:none}
 .hd h2{font-size:38px}.sub{margin-bottom:18px}
 #toast{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+.glass{background:rgba(6,9,18,.93);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1)}
 }
 @media (max-width:700px){
 .title{left:max(20px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top))}
@@ -469,7 +479,22 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
 }
 </style>
 
-<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+/* if the 3D libraries cannot load, keep the menu and panels usable without them */
+(function(){ var on = [], cur = null;
+  function add(el, ev, f){ if(!el) return; el.addEventListener(ev, f); on.push([el, ev, f]); }
+  function q(s){ return document.querySelector(s); }
+  function close(){ if(!cur) return; q('#p-'+cur).classList.remove('on'); document.body.classList.remove('open','sec-'+cur); cur = null; }
+  function open(s){ close(); cur = s; document.body.classList.remove('menu-open'); document.body.classList.add('open','sec-'+s); q('#p-'+s).classList.add('on'); }
+  window.__unbindFallback = function(){ on.forEach(function(x){ x[0].removeEventListener(x[1], x[2]); }); on = []; };
+  setTimeout(function(){ if(window.__ready) return;
+    document.body.classList.add('nogl'); q('#loader').classList.add('done');
+    document.querySelectorAll('.menu button').forEach(function(b){ add(b, 'click', function(){ open(b.dataset.sec); }); });
+    add(q('#esc'), 'click', close); add(q('#mini'), 'click', close); add(document, 'keydown', function(e){ if(e.key === 'Escape') close(); });
+    add(q('#menuBtn'), 'click', function(){ document.body.classList.toggle('menu-open'); });
+    add(q('#ja'), 'click', function(){ document.body.classList.remove('lang-en'); }); add(q('#en'), 'click', function(){ document.body.classList.add('lang-en'); });
+  }, 8000); })();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -484,6 +509,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 {
+if(!window.gsap){ window.gsap = { defaults(){}, to(o, v){ for(const k in v){ if(!['duration','ease','onUpdate','onComplete','overwrite','delay'].includes(k)) o[k] = v[k]; } if(v.onUpdate) v.onUpdate(); if(v.onComplete) v.onComplete(); return { kill(){}, isActive(){ return false; } }; } }; }
+if(window.__unbindFallback) window.__unbindFallback(); window.__ready = true;
 gsap.defaults({ overwrite:'auto' });
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -492,36 +519,32 @@ const EMBLEM_D = document.querySelector('#emblem path').getAttribute('d');
 
 /* ---------- content rendered from data ---------- */
 const PROJECTS = [
-  { f:'causal-inference-tool', ja:'因果推論ツール', en:'Causal inference tool', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/causal-inference-tool',
-    dja:'因果推論の推定・検証手順を再利用可能な形にまとめたPythonツール。', den:'A Python toolkit packaging causal-inference estimation and validation workflows.' },
-  { f:'dcf-sensitivity-analysis', ja:'DCF感度分析', en:'DCF sensitivity analysis', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/dcf-sensitivity-analysis',
-    dja:'割引率や成長率などの前提変化が評価額に与える影響を可視化する感度分析ツール。', den:'Visualises how discount-rate and growth assumptions move a DCF valuation.' },
-  { f:'carendy', ja:'Carendy — 在宅介護支援アプリ', en:'Carendy — home-care support app', s:'IN DEVELOPMENT',
-    dja:'在宅介護の記録・管理を一つに集約し、介護を担う人の負担に応えるアプリを開発中。', den:'An app consolidating home-care records and management to ease caregivers\u2019 load. In development.' },
-  { f:'cocoris', ja:'ココリス — 東京都AIハッカソン', en:'Cocoris — Tokyo Metropolitan AI Hackathon', s:'AUG 2026',
-    dja:'東京都AIハッカソンで、Googleタイムプラスを活用した防災アプリを提案した。', den:'A disaster-preparedness app using Google Timeplus, proposed at the Tokyo Metropolitan AI Hackathon.' },
-  { f:'patent', ja:'日用品の新しいアイデア — 特許', en:'A new everyday-product idea — patent', s:'IN PREPARATION',
-    dja:'日常的な製品に着目した新しいアイデアの特許取得に向け、準備を進めている。詳細は出願の都合により非公開。', den:'Preparing a patent filing for a new everyday-product idea. Details withheld pending filing.' } ];
-$('#plist').innerHTML = PROJECTS.map((p,i) => `<li style="--i:${i}"><span class="f meta">${p.f}</span><span class="t"><span class="ja">${p.ja}</span><span class="en">${p.en}</span></span><span class="r"><span class="st${p.s==='PUBLIC'?'':' w'}">${p.s}</span>${p.u?`<a class="lnk" href="${p.u}">GITHUB <span class="ar">↗</span></a>`:''}</span><span class="d"><span class="ja">${p.dja}</span><span class="en">${p.den}</span></span></li>`).join('');
+  { f:'causal-inference-tool', ja:'因果推論ツール', en:'Causal inference tool', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/causal-inference-tool' },
+  { f:'dcf-sensitivity-analysis', ja:'DCF感度分析', en:'DCF sensitivity analysis', s:'PUBLIC', u:'https://github.com/takuto-yamamoto/dcf-sensitivity-analysis' },
+  { f:'carendy', ja:'Carendy — 在宅介護支援アプリ', en:'Carendy — home-care support app', s:'IN DEVELOPMENT' },
+  { f:'cocoris', ja:'ココリス — 東京都AIハッカソン', en:'Cocoris — Tokyo Metropolitan AI Hackathon', s:'AUG 2026' },
+  { f:'patent', ja:'日用品の新しいアイデア — 特許', en:'A new everyday-product idea — patent', s:'IN PREPARATION' } ];
+
 
 const pan = Array.from({length:10},(_,t)=>[Math.round(60+52*Math.cos(t*Math.PI/5)),Math.round(60+52*Math.sin(t*Math.PI/5))]).concat([[150,48],[250,30]]);
 const HOB = [
-  { o:[170,170], ja:'サウナ', en:'Sauna', tja:'月に1度ほど、整いに行きます。', ten:'About once a month, for a proper reset.',
-    p:[[0,90],[20,118],[60,132],[100,118],[120,90],[30,68],[20,40],[34,10],[60,68],[50,40],[64,10],[90,68],[80,40],[94,10]], l:[[0,1],[1,2],[2,3],[3,4],[4,0],[5,6],[6,7],[8,9],[9,10],[11,12],[12,13]] },
-  { o:[540,130], ja:'研究', en:'Research', tja:'逆U字のグラフを見ると、ワクワクします。', ten:'An inverted-U curve makes my day.',
-    p:[[0,0],[0,190],[330,190],[20,180],[60,100],[110,45],[165,25],[220,45],[270,100],[310,180]], l:[[0,1],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]] },
+  { o:[180,160], ja:'サウナ', en:'Sauna', tja:'月に1度ほど、整いに行きます。', ten:'About once a month, for a proper reset.',
+    p:[[0,0],[100,0],[0,140],[100,140],[12,6],[45,70],[12,134],[88,6],[55,70],[88,134],[30,128],[70,128],[50,110]], l:[[0,1],[2,3],[0,2],[1,3],[4,5],[5,6],[7,8],[8,9],[10,11],[11,12],[12,10]] },
+  { o:[520,120], ja:'研究', en:'Research', tja:'逆U字や漸近線のあるグラフを見ると、ワクワクします。', ten:'An inverted-U or a clean asymptote makes my day.',
+    p:[[0,0],[0,190],[345,190],[10,186],[38,112],[75,66],[110,56],[145,74],[175,128],[195,186],[215,150],[245,92],[280,60],[315,46],[345,40],[0,34],[345,34]],
+    l:[[0,1],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[10,11],[11,12],[12,13],[13,14]], d:[[15,16]] },
   { o:[1030,160], ja:'料理', en:'Cooking', tja:'毎日作っています。いまはイタリアンを勉強中です。', ten:'I cook every day — learning Italian right now.', p:pan, l:[...Array.from({length:10},(_,i)=>[i,(i+1)%10]),[0,10],[10,11]] },
   { o:[1020,520], ja:'筋トレ', en:'Workout', tja:'筋トレを習慣にしています。', ten:'Strength training is part of my routine.',
     p:[[0,0],[24,0],[24,92],[0,92],[24,16],[42,16],[42,76],[24,76],[42,46],[178,46],[178,16],[196,16],[196,76],[178,76],[196,0],[220,0],[220,92],[196,92]],
     l:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[8,9],[10,11],[11,12],[12,13],[14,15],[15,16],[16,17],[17,14]] } ];
-const HOB_P = [[270,170],[195,420],[235,740],[250,1030]];
+const HOB_P = [[290,150],[190,420],[235,740],[250,1030]];
 let skyMode = '';
 function buildSky(){
   const portrait = innerWidth/innerHeight < .8, mode = portrait ? 'p' : 'l'; if(mode === skyMode) return placeHobbyLabels(); skyMode = mode;
   const sky = $('#sky'); sky.setAttribute('viewBox', portrait ? '0 0 720 1280' : '0 0 1440 900');
   sky.querySelectorAll('g.c').forEach(g => g.remove()); let html = '';
   HOB.forEach((h,k) => { const o = portrait ? HOB_P[k] : h.o; const P = h.p.map(([x,y]) => [o[0]+x, o[1]+y]);
-    html += `<g class="c">${h.l.map(([a,b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.2}"/>`).join('')}</g>`;
+    html += `<g class="c">${h.l.map(([a,b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${(h.d||[]).map(([a,b]) => `<line class="dash" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.2}"/>`).join('')}</g>`;
     h.lab = [Math.min(...P.map(p=>p[0])), Math.max(...P.map(p=>p[1]))+26]; });
   sky.insertAdjacentHTML('beforeend', html); placeHobbyLabels();
 }
@@ -535,11 +558,24 @@ buildSky();
 /* ---------- sound: soft sine ticks, only after a click ---------- */
 let actx = null, soundOn = false;
 function tick(f=880, d=.12){ if(!soundOn) return; try{ actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(.0001, actx.currentTime); g.gain.exponentialRampToValueAtTime(.035, actx.currentTime+.01); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+d); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+d); }catch(e){} }
-const bgm = $('#bgm'); let bgmOk = true; bgm.volume = 0; bgm.addEventListener('error', () => { bgmOk = false; });
-function setSound(on){ soundOn = on; const b = $('#snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'SOUND ON' : 'SOUND OFF'; document.body.classList.toggle('snd-on', on && bgmOk); tick(1046);
-  if(on && bgmOk){ const p = bgm.play(); if(p && p.catch) p.catch(() => { bgmOk = false; document.body.classList.remove('snd-on'); }); gsap.to(bgm, { volume:.45, duration:RM ? 0 : 1.6 }); }
-  else gsap.to(bgm, { volume:0, duration:RM ? 0 : .8, onComplete:() => { if(!soundOn) bgm.pause(); } }); }
-document.addEventListener('visibilitychange', () => { if(!soundOn || !bgmOk) return; if(document.hidden) bgm.pause(); else bgm.play().catch(() => {}); });
+/* BGM: fetched while idle, decoded once, looped with a 2-second crossfade so the seam never clicks */
+let bgmOk = true, bgmData = null, bgmLoad = null, abuf = null, master = null, loopT = null, segs = [];
+function loadBgm(){ if(bgmLoad) return bgmLoad; bgmLoad = fetch('assets/bgm.mp3').then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { bgmData = b; }).catch(() => { bgmOk = false; }); return bgmLoad; }
+(window.requestIdleCallback || ((f) => setTimeout(f, 2500)))(() => loadBgm(), { timeout:4000 });
+function seg(t){ const X = 2, trim = .06, dur = abuf.duration - trim*2; const src = actx.createBufferSource(), g = actx.createGain(); src.buffer = abuf; src.connect(g).connect(master);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + X); g.gain.setValueAtTime(1, t + dur - X); g.gain.linearRampToValueAtTime(0, t + dur);
+  src.start(t, trim); src.stop(t + dur + .05); segs.push(src); src.onended = () => { segs = segs.filter(x => x !== src); };
+  const next = t + dur - X; loopT = setTimeout(() => seg(next), Math.max(0, (next - actx.currentTime - 1.2)*1000)); }
+async function bgmOn(){ try{ actx = actx || new AudioContext(); if(actx.state === 'suspended') await actx.resume(); await loadBgm(); if(!bgmOk || !soundOn) return;
+    if(!abuf) abuf = await actx.decodeAudioData(bgmData.slice(0)); if(!soundOn) return;
+    if(!master){ master = actx.createGain(); master.gain.value = 0; master.connect(actx.destination); }
+    if(!segs.length) seg(actx.currentTime + .05);
+    master.gain.cancelScheduledValues(actx.currentTime); master.gain.setValueAtTime(master.gain.value, actx.currentTime); master.gain.linearRampToValueAtTime(.45, actx.currentTime + (RM ? .05 : 1.6));
+    document.body.classList.add('snd-on'); }catch(e){ bgmOk = false; } }
+function bgmOff(){ document.body.classList.remove('snd-on'); if(!master) return; const t = actx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + (RM ? .05 : .8));
+  setTimeout(() => { if(soundOn) return; clearTimeout(loopT); segs.forEach(x => { try{ x.stop(); }catch(e){} }); segs = []; }, 900); }
+function setSound(on){ soundOn = on; const b = $('#snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'SOUND ON' : 'SOUND OFF'; tick(1046); if(on) bgmOn(); else bgmOff(); }
+document.addEventListener('visibilitychange', () => { if(!actx || !soundOn) return; if(document.hidden) actx.suspend(); else actx.resume(); });
 $('#snd').addEventListener('click', () => setSound(!soundOn));
 function setLang(l){ document.body.classList.toggle('lang-en', l==='en'); if(typeof moon==='function') setTimeout(moon,0); document.documentElement.lang = l; $('#ja').setAttribute('aria-pressed', l==='ja'); $('#en').setAttribute('aria-pressed', l==='en'); tick(784); try{localStorage.setItem('lang',l)}catch(e){} }
 $('#ja').addEventListener('click', () => setLang('ja')); $('#en').addEventListener('click', () => setLang('en'));
@@ -564,8 +600,8 @@ const HOME = { p:new THREE.Vector3(0.12,1.56,1.86), t:new THREE.Vector3(-0.02,0.
 let homeKey = '';
 function setHome(){
   const a = innerWidth/innerHeight, k = a < .62 ? 'tall' : a < 1 ? 'portrait' : innerHeight < 500 ? 'short' : 'wide'; if(k === homeKey) return; homeKey = k;
-  if(k === 'tall'){ HOME.p.set(.02,2.3,3.35); HOME.t.set(-.02,.98,-.05); }
-  else if(k === 'portrait'){ HOME.p.set(.05,2.0,2.75); HOME.t.set(-.02,.92,-.05); }
+  if(k === 'tall'){ HOME.p.set(1.15,1.95,2.15); HOME.t.set(-.04,.93,-.04); }
+  else if(k === 'portrait'){ HOME.p.set(.95,1.85,2.1); HOME.t.set(-.04,.9,-.04); }
   else if(k === 'short'){ HOME.p.set(.1,1.62,2.0); HOME.t.set(.02,.86,-.06); }
   else { HOME.p.set(.12,1.56,1.86); HOME.t.set(-.02,.86,-.06); }
   if(!document.body.classList.contains('open')){ camera.position.copy(HOME.p); target.copy(HOME.t); }
@@ -650,7 +686,6 @@ const seatEye = new THREE.Vector3(0, 1.15, .75);
   mesh(d, new THREE.CylinderGeometry(.021,.021,.01,40).rotateX(Math.PI/2), silver, [0,0,.053]);
   mesh(d, new THREE.CylinderGeometry(.016,.016,.006,40).rotateX(Math.PI/2), S(0x1A1C22,{ roughness:.8 }), [0,0,.058]);
   mesh(d, new THREE.SphereGeometry(.0055,16,10), S(0xCDB88E,{ metalness:.7, roughness:.3 }), [0,0,.06]);
-  if(i===1) mesh(s, new THREE.CylinderGeometry(.007,.007,.005,20).rotateX(Math.PI/2), silver, [.03,-.032,.044]);
 });
 const mac = grp('macbook','projects','PROJECTS');
 mac.position.set(-.1,.756,.07);
@@ -715,7 +750,7 @@ if(renderer){ RectAreaLightUniformsLib.init(); screenLight = new THREE.RectAreaL
 const glow = new THREE.PointLight(0x3D63FF, .6, 1.4, 2); glow.position.set(-.12,1.0,.1); scene.add(glow);
 
 let composer = null, outline = null, finish = null;
-let DPR = Math.min(devicePixelRatio, COARSE ? 1.5 : 2);
+const DPR_MAX = Math.min(devicePixelRatio, COARSE ? 1.5 : 2); let DPR = DPR_MAX;
 if(renderer){
   renderer.setPixelRatio(DPR);
   renderer.setSize(innerWidth, innerHeight, false);
@@ -750,7 +785,9 @@ function proxy(obj, g, pad){ obj.updateMatrixWorld(true); const b = new THREE.Bo
 const pickables = proxies;
 let hovered = null, current = null, mx = 0, my = 0, pDirty = false, pType = 'mouse';
 function keyOf(o){ return o && o.userData.g ? o.userData.g : null; }
-function setHover(g){
+let hoverProxy = null;
+function setHover(g, px){
+  hoverProxy = px || null;
   if(hovered === g) return;
   hovered = g; const tip = $('#tip');
   if(outline){ outline.selectedObjects = g ? [g] : []; outline.enabled = !!g; }
@@ -761,10 +798,13 @@ const tipEl = $('#tip');
 canvas.addEventListener('pointermove', (e) => {
   pType = e.pointerType || 'mouse';
   mx = e.clientX/innerWidth*2-1; my = -(e.clientY/innerHeight*2-1); mouse.set(mx,my); pDirty = true;
-  tipEl.style.transform = `translate3d(${e.clientX+16}px,${e.clientY-38}px,0) rotate(-7deg)`;
 }, { passive:true });
 function pick(){ if(!pDirty) return; pDirty = false; if(current || !renderer || pType !== 'mouse') return setHover(null);
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickables, false)[0]; setHover(hit ? keyOf(hit.object) : null); }
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickables, false)[0]; setHover(hit ? keyOf(hit.object) : null, hit ? hit.object : null); }
+const tipV = new THREE.Vector3();
+function placeTip(){ if(!hoverProxy) return; const g = hoverProxy.geometry; if(!g.boundingBox) g.computeBoundingBox();
+  tipV.set(0, g.boundingBox.max.y, 0).add(hoverProxy.position).project(camera);
+  tipEl.style.transform = `translate3d(${(tipV.x+1)/2*innerWidth - 20}px,${(1-tipV.y)/2*innerHeight - 46}px,0) rotate(-7deg)`; }
 canvas.addEventListener('pointerleave', () => setHover(null));
 canvas.addEventListener('click', (e) => {
   if(current || !renderer) return;
@@ -811,7 +851,7 @@ let lastFocus = null;
 function open(sec, fromHash){
   if(!SECS.includes(sec) || sec === current) return;
   if(current) closePanel(true);
-  current = sec; lastFocus = document.activeElement; setHover(null); tick(988); sweep();
+  current = sec; lastFocus = getComputedStyle($('#menuBtn')).display !== 'none' ? $('#menuBtn') : (document.activeElement && document.activeElement !== document.body ? document.activeElement : $('.menu button[data-sec="'+sec+'"]')); setHover(null); tick(988); sweep();
   document.body.classList.add('open', 'sec-'+sec);
   let shot = SHOTS[sec]; const asp = innerWidth/innerHeight;
   if(asp < 1 && ['this-site','vision','hobbies','contact'].includes(sec)){ const f = asp < .62 ? 1.8 : 1.35; shot = { p:shot.t.clone().add(shot.p.clone().sub(shot.t).multiplyScalar(f)), t:shot.t }; }
@@ -823,6 +863,7 @@ function open(sec, fromHash){
   $('#toast').setAttribute('aria-hidden', sec!=='contact');
   const p = $('#p-'+sec); p.classList.add('on');
   if(sec==='profile') penRun();
+  setTimeout(() => { p.querySelectorAll('[data-scroll]').forEach(moreCheck); }, 900); p.querySelectorAll('[data-scroll]').forEach(el => { el.scrollTop = 0; });
   setTimeout(() => { (p.querySelector('a,button') || $('#esc')).focus({ preventScroll:true }); }, 60);
   if(!fromHash) history.replaceState(null, '', '#'+sec);
 }
@@ -842,9 +883,17 @@ function menuOpen(on){ document.body.classList.toggle('menu-open', on); $('#menu
 $('#menuBtn').addEventListener('click', () => menuOpen(!document.body.classList.contains('menu-open')));
 $$('.menu button').forEach(b => b.addEventListener('click', () => { menuOpen(false); open(b.dataset.sec); }));
 $('#esc').addEventListener('click', () => closePanel()); $('#mini').addEventListener('click', () => closePanel());
+addEventListener('keydown', (e) => {
+  if(e.key !== 'Tab' || !current) return;
+  const p = $('#p-'+current), f = [$('#mini'), ...p.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'), $('#esc')].filter(el => el.offsetParent !== null || el === $('#esc'));
+  if(!f.length) return; const i = f.indexOf(document.activeElement);
+  if(e.shiftKey && (i <= 0)){ f[f.length-1].focus(); e.preventDefault(); } else if(!e.shiftKey && (i === f.length-1 || i < 0)){ f[0].focus(); e.preventDefault(); }
+});
 addEventListener('keydown', (e) => { if(e.key==='Escape'){ if(document.body.classList.contains('menu-open')) return menuOpen(false); closePanel(); } });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if(SECS.includes(h) && h!==current) open(h, true); else if(!h && current) closePanel(); });
 
+function moreCheck(el){ el.classList.toggle('more', el.scrollTop + el.clientHeight < el.scrollHeight - 6); }
+$$('[data-scroll]').forEach(el => el.addEventListener('scroll', () => moreCheck(el), { passive:true }));
 function sweep(){ if(RM) return; const w = $('#wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
 /* calendar + moon phase (computed from the date) */
 function moon(){
@@ -891,7 +940,8 @@ function resize(){
 }
 addEventListener('resize', resize); if(window.visualViewport) visualViewport.addEventListener('resize', resize); resize();
 
-let first = true, cx = 0, cy = 0, last = 0, fAcc = 0, fN = 0;
+let first = true, cx = 0, cy = 0, last = 0, fAcc = 0, fN = 0, good = 0;
+function setDPR(){ renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); composer.setSize(innerWidth, innerHeight); }
 function loop(ts){
   requestAnimationFrame(loop);
   if(!renderer) return;
@@ -907,10 +957,13 @@ function loop(ts){
     camera.lookAt(target.x + cx*.015, target.y + cy*.01, target.z);
   }
   if(!RM && dust.visible){ const a = dustG.attributes.position; for(let i=0;i<N;i++){ let y = a.getY(i) + .015*dt + Math.sin(ts*.0004+i)*.00008; if(y > 1.5) y = .8; a.setY(i, y); } a.needsUpdate = true; }
-  placeDbg();
+  placeDbg(); placeTip();
   composer.render();
   /* adaptive resolution: if frames are slow, render fewer pixels */
-  if(fN < 240){ fAcc += dt; fN++; if(fN % 60 === 0){ const avg = fAcc/60; fAcc = 0; if(avg > .024 && DPR > 1){ DPR = Math.max(1, DPR - .25); renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); composer.setSize(innerWidth, innerHeight); } } }
+  fAcc += dt; fN++;
+  if(fAcc >= 3){ const avg = fAcc/fN; fAcc = 0; fN = 0;
+    if(avg > .024 && DPR > 1){ DPR = Math.max(1, DPR - .25); good = 0; setDPR(); }
+    else if(avg < .0135 && DPR < DPR_MAX){ if(++good >= 3){ DPR = Math.min(DPR_MAX, DPR + .25); good = 0; setDPR(); } } else good = 0; }
   if(first){ first = false; setTimeout(() => $('#loader').classList.add('done'), RM ? 0 : 500); }
 }
 if(renderer){ requestAnimationFrame(loop); setTimeout(() => $('#loader').classList.add('done'), 4500);

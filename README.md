@@ -8,7 +8,7 @@
 index.html        サイト本体（HTML・CSS・JavaScript をこの1ファイルにまとめています）
 favicon.svg       ブラウザのタブに出るアイコン
 assets/bgm.mp3    BGM（Velvet Crossing）。SOUND ON でループ再生されます
-assets/og.png     SNS でリンクを共有したときに出る画像
+assets/og.jpg     SNS でリンクを共有したときに出る画像（1200×630）
 .nojekyll         GitHub Pages にそのまま配信させるための空ファイル
 ```
 
@@ -25,13 +25,9 @@ three.js と GSAP は CDN（jsDelivr / cdnjs）から読み込むので、ビル
 4. 「Build and deployment」の Source を「Deploy from a branch」にして、Branch を `main`、フォルダを `/ (root)` にして「Save」を押します。
 5. 1〜2分待つと、同じ画面の上部に公開URLが表示されます。
 
-## 公開後に1か所だけ直すところ
+## 共有用のURL
 
-`index.html` の `<meta property="og:image" content="assets/og.png">` は、SNS で正しく表示させるには完全なURLが必要です。公開URLが決まったら、次のように書き換えてください。
-
-```html
-<meta property="og:image" content="https://ユーザー名.github.io/assets/og.png">
-```
+`index.html` の `og:url`・`og:image`・`twitter:image` は `https://takuto-yamamoto.github.io/homepage/` に合わせてあります。リポジトリ名やURLを変えたときは、ここも書き換えてください。
 
 ## 内容を更新するとき
 
