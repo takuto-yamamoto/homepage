@@ -119,10 +119,14 @@ body.open .menu{opacity:0;pointer-events:none;transform:translateX(-12px)}
 body.open .cal{opacity:0;pointer-events:none}
 .hint{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:rgba(232,236,245,.4)}
 body.open .hint{opacity:0}
-.touchhint{left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);display:flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(10,13,22,.82);border:1px solid var(--line);font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}
-.touchhint i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgba(92,214,255,.6);animation:ping 1.6s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(92,214,255,0)}100%{box-shadow:0 0 0 0 rgba(92,214,255,0)}}
-body.thint .touchhint{opacity:1;transform:translateX(-50%)}body.open .touchhint,body.menu-open .touchhint{opacity:0}
+#beacons{position:fixed;inset:0;z-index:11;pointer-events:none;opacity:0;transition:opacity .8s}
+body.thint #beacons{opacity:1}body.open #beacons,body.menu-open #beacons{opacity:0;transition-duration:.25s}
+.bc{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.bc i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px 4px rgba(92,214,255,.55)}
+.bc i::before,.bc i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--cy);opacity:0;animation:bcr 2.6s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:var(--d)}
+.bc i::after{animation-delay:calc(var(--d) + .9s)}
+@keyframes bcr{0%{transform:scale(1);opacity:.95}100%{transform:scale(4.6);opacity:0}}
 .tip{position:fixed;left:0;top:0;z-index:12;pointer-events:none;will-change:transform;font:600 italic 18px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#06102E;padding:2px 16px 2px 12px;background:linear-gradient(90deg,var(--cy),#A8E9FF);clip-path:polygon(3% 0,100% 0,96% 100%,0 100%);transform:translate3d(-999px,-999px,0);opacity:0;transition:opacity .2s}
 .tip.on{opacity:1}
 </style>
@@ -143,7 +147,7 @@ body.thint .touchhint{opacity:1;transform:translateX(-50%)}body.open .touchhint,
 <span class="bgm" id="bgmT">BGM — Velvet Crossing</span>
 
 </div>
-<div class="ui touchhint" id="thint" aria-hidden="true"><i></i><span class="ja">机の上のものに触れてみてください</span><span class="en">Tap things on the desk</span></div>
+<div id="beacons" aria-hidden="true"></div>
 <div class="ui hint"><span class="ja">机の上のものにも触れられます</span><span class="en">The desk is interactive</span></div>
 <div class="tip" id="tip"></div>
 <div class="ui cal" aria-label="今日の日付と月齢">
@@ -204,7 +208,6 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .paper .now{margin-left:12px;font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co)}
 .paper .sk{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px "Noto Serif JP",serif;color:#30354A}
 .paper .sig{position:absolute;right:48px;bottom:40px;width:86px;height:41px;fill:#15171F;opacity:.75}
-.pen{position:absolute;width:260px;height:14px;left:var(--px,70%);top:var(--py,80%);transform-origin:0 50%;transform:rotate(34deg);transition:left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1);pointer-events:none;filter:drop-shadow(6px 10px 6px rgba(0,0,0,.35))}
 </style>
 <section class="panel" id="p-profile" role="dialog" aria-modal="true" aria-labelledby="h-profile">
 <div data-scroll class="paper">
@@ -216,7 +219,6 @@ body.open .chrome{opacity:1;pointer-events:auto}
 <div class="l row" style="--i:3;width:100%"><span class="y">2026</span><span><span class="ja">早稲田大学大学院 会計研究科</span><span class="en">Waseda University, Graduate School of Accountancy</span><span class="now">NOW</span></span></div>
 <div class="l sk" style="--i:4"><span><span class="ja">統計検定2級</span><span class="en">Statistics Certificate, Grade 2</span></span><span>Python · R · JavaScript</span><span><span class="ja">USCPA・G検定 学習中（公認会計士は卒業後）</span><span class="en">Studying for the USCPA and JDLA G-Test (JCPA after graduation)</span></span></div>
 <svg class="sig" viewBox="0 0 1168 560" aria-hidden="true"><use href="#emblem"/></svg>
-<svg class="pen" id="pen" viewBox="0 0 260 14" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F0"/><stop offset="1" stop-color="#D9D2C2"/></linearGradient><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6B98A"/><stop offset="1" stop-color="#A9875A"/></linearGradient><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F8"/><stop offset="1" stop-color="#9AA1AE"/></linearGradient></defs><polygon points="0,7 18,3 18,11" fill="url(#mg)"/><rect x="18" y="2" width="44" height="10" rx="2" fill="url(#og)"/><rect x="62" y="2" width="196" height="10" rx="5" fill="url(#pg)"/><rect x="170" y="0" width="70" height="3" rx="1.5" fill="url(#mg)"/></svg>
 </div>
 </section>
 
@@ -248,20 +250,79 @@ body.scrmode #p-research .tags span{font-size:16px}
 .org span{position:absolute;transform:translateX(-50%);font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 .figs{display:flex;gap:36px;align-items:baseline}.figs b{display:block;font:300 36px/1.1 "Noto Serif JP",serif;letter-spacing:.02em;color:#fff;font-variant-numeric:lining-nums}
 .tags{display:flex;gap:18px;flex-wrap:wrap}
+.rlead{margin:0 0 18px;font-size:13.5px;color:var(--dim);line-height:1.85}
+.rflow{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.rflow li{padding:12px 16px 12px 0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.6}
+.rflow li+li{padding-left:16px;border-left:1px solid var(--line)}
+.rflow li:last-child b{color:#fff}.rflow b{font-weight:400;color:var(--mist)}.rflow small{color:var(--dim);font-size:12px}
+.rc h3 small{display:block;margin-top:4px;font-size:.62em;color:var(--dim);letter-spacing:.06em}
+.rk{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;line-height:1.75}
+.rk dt{font:300 10.5px/2.1 "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}.rk dd{margin:0;color:var(--dim)}
+.rq{margin:4px 0 0;padding:12px 16px;border-left:2px solid var(--co2);background:rgba(124,151,255,.07);font:300 14px/1.9 "Noto Serif JP",serif;color:var(--mist)}
+/* full-screen reader: the camera has gone into the monitor */
+body.scrmode.diving #p-research.on{opacity:0;transition:opacity .35s .5s,visibility 0s}
+body.rdive:not(.scrmode):not(.scrfull) #p-research.on{opacity:0;visibility:hidden}
+body.scrfull #p-research{left:0;top:0;right:auto;width:100vw;height:100vh;height:100dvh;max-height:none;transform:none!important;background:#050B2C}
+body.scrfull #p-research.on{transition:opacity .6s .05s,visibility 0s}
+body.scrfull #p-research>.glass{height:100%;max-height:none;padding:140px clamp(32px,5vw,88px) 96px;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:auto;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(46,91,255,.16),transparent 70%),linear-gradient(160deg,#060E34,#040820)}
+body.scrfull #p-research>.glass::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px)}
+body.scrfull #p-research .rv{max-width:1240px;margin:0 auto}
+body.scrfull #p-research h2{font-size:clamp(56px,6vw,84px)}
+body.scrfull #p-research .sub{font-size:21px;margin:10px 0 6px}
+body.scrfull #p-research .rlead{font-size:17px;margin-bottom:26px}
+body.scrfull #p-research .rflow li{font-size:15.5px;padding-top:16px;padding-bottom:16px}
+body.scrfull #p-research .rflow small{font-size:14px}
+body.scrfull #p-research .rc{padding-top:36px;padding-bottom:36px;gap:16px}
+body.scrfull #p-research .rgrid .col .rc{padding-left:44px}
+body.scrfull #p-research .rgrid>.rc{padding-right:44px}
+body.scrfull #p-research .rc h3{font-size:clamp(24px,2.1vw,30px)}
+body.scrfull #p-research .rc .rd{font-size:17px;line-height:1.95}
+body.scrfull #p-research .rk{font-size:16px}
+body.scrfull #p-research .rq{font-size:17px}
+body.scrfull #p-research .meta,body.scrfull #p-research .st{font-size:13px}
+body.scrfull #p-research .lnk{font-size:14px;min-height:52px}
+body.scrfull #p-research .tags span{font-size:13px}
+body.scrfull #p-research .figs b{font-size:48px}
+body.scrfull #p-research .org{height:190px}
+body.scrfull #p-research>.glass{-webkit-mask-image:linear-gradient(transparent 0 84px,#000 136px,#000 calc(100% - 92px),transparent calc(100% - 40px));mask-image:linear-gradient(transparent 0 84px,#000 136px,#000 calc(100% - 92px),transparent calc(100% - 40px))}
+body.scrfull #p-research .rv{padding-bottom:40px}
+@media (max-width:900px){body.scrfull #p-research .rgrid{grid-template-columns:1fr}body.scrfull #p-research .rgrid .col{border-left:0;border-top:1px solid var(--line)}body.scrfull #p-research .rgrid .col .rc{padding-left:0}body.scrfull #p-research .rgrid>.rc{padding-right:0}}
+@media (max-width:700px),(max-height:500px),(max-aspect-ratio:4/5){
+body.scrfull #p-research>.glass{padding:96px max(20px,env(safe-area-inset-right)) 120px max(20px,env(safe-area-inset-left));-webkit-mask-image:linear-gradient(transparent 0 64px,#000 104px,#000 calc(100% - 100px),transparent calc(100% - 56px));mask-image:linear-gradient(transparent 0 64px,#000 104px,#000 calc(100% - 100px),transparent calc(100% - 56px))}
+body.scrfull #p-research h2{font-size:46px}body.scrfull #p-research .sub{font-size:17px}
+body.scrfull #p-research .rlead,body.scrfull #p-research .rc .rd,body.scrfull #p-research .rq{font-size:16px}
+body.scrfull #p-research .rk{font-size:15px}body.scrfull #p-research .rflow li{font-size:15px}body.scrfull #p-research .rflow small{font-size:13.5px}
+body.scrfull #p-research .rc{padding-top:28px;padding-bottom:28px}body.scrfull #p-research .rc h3{font-size:22px}
+body.scrfull #p-research .figs{gap:24px}body.scrfull #p-research .figs b{font-size:38px}body.scrfull #p-research .org{height:140px}
+body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
+}
+@media (max-width:700px){.rflow{grid-template-columns:1fr}.rflow li{padding:10px 0}.rflow li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 </style>
 <section class="panel" id="p-research" role="dialog" aria-modal="true" aria-labelledby="h-research">
-<div data-scroll class="glass">
+<div data-scroll class="glass"><div class="rv">
 <div class="hd"><span class="n">02</span><h2 id="h-research">Research</h2></div>
 <p class="sub"><span class="ja">統計の手法を、管理会計の研究へ。</span><span class="en">Statistical methods, applied to management accounting.</span></p>
+<p class="rlead"><span class="ja">学部で培った統計的アプローチを、大学院では管理会計の実証研究へと発展させている。</span><span class="en">The quantitative approach built as an undergraduate, now extended into empirical research in management accounting.</span></p>
+<ol class="rflow" aria-label="研究の流れ">
+<li><span class="meta">2019–22</span><b><span class="ja">高校</span><span class="en">High school</span></b><small><span class="ja">日本の中小企業について研究</span><span class="en">Research on Japanese SMEs</span></small></li>
+<li><span class="meta">2022–26</span><b><span class="ja">学部（人間科学部）</span><span class="en">Undergraduate (Human Sciences)</span></b><small><span class="ja">社会科学・統計学 ／ SSM調査データ分析</span><span class="en">Social science &amp; statistics / SSM survey analysis</span></small></li>
+<li><span class="meta">2026–</span><b><span class="ja">大学院（会計研究科）</span><span class="en">Graduate School of Accountancy</span></b><small><span class="ja">管理会計ゼミ ／ LLM×管理会計の共同研究</span><span class="en">Management accounting seminar / joint LLM research</span></small></li>
+</ol>
 <div class="rgrid">
 <div class="rc">
 <div class="top"><span class="st">IN PROGRESS</span><span class="st w">JOINT RESEARCH WITH A PROFESSOR</span></div>
-<h3><span class="ja">LLMエージェントによる組織シミュレーションと管理会計</span><span class="en">Organisational simulation with LLM agents, and management accounting</span></h3>
+<span class="meta"><span class="ja">2026– ／ 教授との共同研究</span><span class="en">2026– / Joint research with a professor</span></span>
+<h3><span class="ja">LLMエージェントによる組織シミュレーションと管理会計<small>大規模言語モデルが管理会計にもたらす可能性</small></span><span class="en">Organisational simulation with LLM agents, and management accounting<small>What large language models bring to management accounting</small></span></h3>
 <p class="rd"><span class="ja">仮想企業に3階層（トップ／ミドル／ロワー）のLLMエージェントを配置し、相互作用から管理会計の仕組みが意思決定に与える影響を観察する。前段階として、価格設定学習と予算スラックの実験を公開済み。</span><span class="en">A virtual firm staffed by three tiers of LLM agents — top, middle, lower — to observe how management-accounting mechanisms shape decisions. Two preliminary experiments, on pricing and budgetary slack, are already public.</span></p>
 <div class="org" role="img" aria-label="トップ、ミドル、ロワーの3階層のエージェント">
 <svg viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(124,151,255,.55)" stroke-width="1" fill="none"><line x1="250" y1="22" x2="140" y2="72"/><line x1="250" y1="22" x2="360" y2="72"/><line x1="140" y1="72" x2="75" y2="122"/><line x1="140" y1="72" x2="205" y2="122"/><line x1="360" y1="72" x2="295" y2="122"/><line x1="360" y1="72" x2="425" y2="122"/></g><g fill="#0A0D16" stroke="#7C97FF" stroke-width="1.2"><circle cx="250" cy="22" r="6" fill="#7C97FF"/><circle cx="140" cy="72" r="5"/><circle cx="360" cy="72" r="5"/><circle cx="75" cy="122" r="4"/><circle cx="205" cy="122" r="4"/><circle cx="295" cy="122" r="4"/><circle cx="425" cy="122" r="4"/></g></svg>
 <span style="left:50%;top:-2px">TOP</span><span style="left:28%;top:36px">MIDDLE</span><span style="left:72%;top:36px">MIDDLE</span><span style="left:50%;top:128px">LOWER</span>
 </div>
+<dl class="rk">
+<dt><span class="ja">ねらい</span><span class="en">AIM</span></dt><dd><span class="ja">実験と実証の両面から、管理会計データの構造を解き明かし、意思決定支援ツールの開発につなげる。</span><span class="en">Combining experiments and empirical analysis to uncover structure in management-accounting data and build decision-support tools.</span></dd>
+<dt><span class="ja">実験1</span><span class="en">EXP. 1</span></dt><dd><span class="ja">LLM店長がカフェの価格設定を学習していく過程を観察。</span><span class="en">How an LLM café manager learns to set prices.</span></dd>
+<dt><span class="ja">実験2</span><span class="en">EXP. 2</span></dt><dd><span class="ja">予算スラック（予算の水増し）がLLMエージェントでも生じるかを検証。</span><span class="en">Whether budgetary slack — padding the budget — appears among LLM agents.</span></dd>
+</dl>
 <div style="display:flex;flex-direction:column">
 <a class="lnk" href="https://github.com/takuto-yamamoto/cafe-llm-pricing" target="_blank" rel="noopener" style="justify-content:space-between"><span><span class="ja">実験1 — カフェの価格設定</span><span class="en">Experiment 1 — café pricing</span></span><span>GITHUB <span class="ar">↗</span></span></a>
 <a class="lnk" href="https://github.com/takuto-yamamoto/budget-slack-llm" target="_blank" rel="noopener" style="justify-content:space-between"><span><span class="ja">実験2 — 予算スラック</span><span class="en">Experiment 2 — budgetary slack</span></span><span>GITHUB <span class="ar">↗</span></span></a>
@@ -269,16 +330,23 @@ body.scrmode #p-research .tags span{font-size:16px}
 </div>
 <div class="col">
 <div class="rc">
-<div class="top"><span class="st">IN PROGRESS</span></div>
+<div class="top"><span class="st">IN PROGRESS</span><span class="st w">MANAGEMENT ACCOUNTING SEMINAR</span></div>
+<span class="meta"><span class="ja">2026– ／ 早稲田大学大学院 会計研究科（管理会計ゼミ）</span><span class="en">2026– / Waseda Graduate School of Accountancy</span></span>
 <h3><span class="ja">因果推論・機械学習による管理会計の実証分析</span><span class="en">Empirical management accounting with causal inference and machine learning</span></h3>
 <p class="rd"><span class="ja">差分の差分法やパネルデータ分析、機械学習の手法基盤を構築し、組織シミュレーションの分析にも用いる。応用テーマとして、CEO報酬格差や女性管理職比率といった人的資本の論点も候補としている。</span><span class="en">Building a toolkit of difference-in-differences, panel-data and machine-learning methods, also used to analyse the organisational simulation. Candidate applications include CEO pay gaps and the share of women in management.</span></p>
-<div class="tags meta"><span>DID</span><span>PANEL DATA</span><span>MACHINE LEARNING</span></div>
+<div class="tags meta"><span>DID</span><span>PANEL DATA</span><span>MACHINE LEARNING</span><span>CAUSAL INFERENCE</span></div>
+<p class="rd"><span class="ja">分析はPython（pandas・NumPy・SciPy）を中心に、重回帰分析・因果推論・機械学習を自分で記述して実行している。</span><span class="en">Analyses are written and run by hand, mainly in Python (pandas, NumPy, SciPy).</span></p>
+<a class="lnk" href="https://github.com/takuto-yamamoto/causal-inference-tool" target="_blank" rel="noopener" style="justify-content:space-between"><span><span class="ja">因果推論ツール</span><span class="en">Causal inference tool</span></span><span>GITHUB <span class="ar">↗</span></span></a>
 </div>
 <div class="rc">
 <div class="top"><span class="st w">UNDERGRADUATE THESIS</span></div>
-<h3><span class="ja">学校外教育費支出の規定要因</span><span class="en">What drives spending on out-of-school education</span></h3>
+<span class="meta"><span class="ja">2022–2026 ／ 早稲田大学 人間科学部</span><span class="en">2022–2026 / Waseda University, Faculty of Human Sciences</span></span>
+<h3><span class="ja">学校外教育費支出の規定要因<small>中学生の塾代に対する保護者要因の統計的検証</small></span><span class="en">What drives spending on out-of-school education<small>Parental factors behind junior-high cram-school costs</small></span></h3>
 <div class="figs"><div><b>688</b><span class="meta">HOUSEHOLDS</span></div><div><b>SSM 2015</b><span class="meta">MULTIPLE REGRESSION</span></div></div>
 <p class="rd"><span class="ja">SSM調査2015（688世帯）の重回帰分析で、世帯年収・親の学歴に加え、保護者の教育熱意と通塾経験が塾代に独立した影響を持つことを検証した。</span><span class="en">Multiple regression on SSM 2015 data (688 households) showed that parents' educational enthusiasm and their own cram-school experience affect tutoring spending independently of income and education.</span></p>
+<p class="rd"><span class="ja">保護者の教育熱意や自身の通塾経験は、所得・学歴とは独立した押し上げ要因として働く。教育格差の是正には経済支援に加え、保護者間の情報格差の解消と、地域特性を踏まえた多角的な施策が必要だと提言した。</span><span class="en">These parental factors push spending up independently of income and education. The thesis argues that narrowing the gap needs more than financial aid: closing information gaps between parents, and policy that reflects regional differences.</span></p>
+<blockquote class="rq"><span class="ja">親の「学歴」と「塾経験」が、無意識に子の選択肢を縛る。― 教育格差の再生産メカニズムを計量化する。</span><span class="en">Parents' education and cram-school experience quietly narrow their children's options — quantifying how educational inequality reproduces itself.</span></blockquote>
+</div>
 </div>
 </div>
 </div>
@@ -482,8 +550,7 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
 .cal .m{padding:2px 10px 2px 8px}.cal .m svg{width:16px;height:16px}.cal .m b{font-size:12px}.cal .m small{display:none}
 #p-profile{width:94vw}.paper{padding:28px 22px 34px;max-height:80dvh;overflow:auto}.paper .lb{position:static;display:block;margin-bottom:10px}
 .paper h2{font-size:27px}.paper .ro{font-size:16px;margin-bottom:14px}.paper .row{grid-template-columns:46px minmax(0,1fr);font-size:14px;padding:8px 0}
-.paper .sk{font-size:13px;gap:4px 18px}.paper .sig{width:62px;height:30px;right:20px;bottom:16px}.pen{width:170px;height:10px}
-#p-research{width:94vw;max-height:82dvh}#p-research>.glass{padding:24px 20px 20px}.rc{padding:18px 0}.rc h3{font-size:16.5px}.org{height:118px}.figs b{font-size:32px}
+.paper .sk{font-size:13px;gap:4px 18px}.paper .sig{width:62px;height:30px;right:20px;bottom:16px}#p-research{width:94vw;max-height:82dvh}#p-research>.glass{padding:24px 20px 20px}.rc{padding:18px 0}.rc h3{font-size:16.5px}.org{height:118px}.figs b{font-size:32px}
 #p-projects{left:3vw;right:3vw;width:auto}#p-projects>.glass{padding:24px 20px 14px;max-height:80dvh;overflow:auto}.pl li{padding:13px 0}.pl .t{font-size:15px}
 #p-apps{width:94vw}.ipad{padding:10px;border-radius:26px}.home{padding:12px 14px 30px;border-radius:18px}.home .hd{margin-top:16px}.icons{gap:14px 20px;margin-top:24px}.icons .ic{width:72px}.icons b{font-size:12px}
 #p-this-site{left:3vw;right:3vw;width:auto;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateY(16px)}#p-this-site.on{transform:none}
@@ -718,19 +785,22 @@ const seatEye = new THREE.Vector3(0, 1.15, .75);
 });
 const mac = grp('macbook','projects','PROJECTS');
 mac.position.set(-.1,.756,.07);
-mesh(mac, RB(.30,.012,.21,.005), gray, [0,0,0]);
+const macBody = gray.clone(); macBody.emissive.set(0x5B78FF); macBody.emissiveIntensity = 0; mats.push(macBody);
+mesh(mac, RB(.30,.012,.21,.005), macBody, [0,0,0]);
 mesh(mac, new THREE.PlaneGeometry(.26,.11).rotateX(-Math.PI/2), S(0x15171D,{ roughness:.7 }), [0,.0063,-.025], null, { cast:false });
 const lid = new THREE.Group(); lid.position.set(0,.006,-.105); lid.rotation.x = -.32; mac.add(lid);
-mesh(lid, RB(.30,.205,.007,.004), gray, [0,.1025,0]);
+mesh(lid, RB(.30,.205,.007,.004), macBody, [0,.1025,0]);
 mesh(lid, new THREE.PlaneGeometry(.282,.186), S(0x050608,{ roughness:.2 }), [0,.104,.0036], null, { cast:false });
 mesh(lid, new THREE.PlaneGeometry(.27,.17), new THREE.MeshBasicMaterial({ map:macTex, toneMapped:false }), [0,.106,.0038], null, { cast:false });
 const ipad = grp('ipad','apps','APPS');
 ipad.position.set(.42,.752,-.03); ipad.rotation.y = -.42;
-mesh(ipad, RB(.13,.008,.13,.003), silver, [0,0,0]);
-[-.022,.022].forEach(x => mesh(ipad, new THREE.CylinderGeometry(.0045,.0045,.15,14), silver, [x,.07,-.03], [-.25,0,0]));
-mesh(ipad, RB(.07,.012,.016), silver, [0,.006,-.045]);
+const padStand = silver.clone(); padStand.emissive.set(0x5B78FF); padStand.emissiveIntensity = 0; mats.push(padStand);
+mesh(ipad, RB(.13,.008,.13,.003), padStand, [0,0,0]);
+[-.022,.022].forEach(x => mesh(ipad, new THREE.CylinderGeometry(.0045,.0045,.15,14), padStand, [x,.07,-.03], [-.25,0,0]));
+mesh(ipad, RB(.07,.012,.016), padStand, [0,.006,-.045]);
 const tab = new THREE.Group(); tab.position.set(0,.2,-.045); tab.rotation.x = -.22; ipad.add(tab);
-mesh(tab, RB(.25,.18,.007,.006), S(0xB9BEC8,{ metalness:.8, roughness:.3 }), [0,0,0]);
+const padBody = S(0xB9BEC8,{ metalness:.8, roughness:.3, emissive:0x5B78FF, emissiveIntensity:0 });
+mesh(tab, RB(.25,.18,.007,.006), padBody, [0,0,0]);
 mesh(tab, new THREE.PlaneGeometry(.238,.168), S(0x050608,{ roughness:.2 }), [0,0,.0036], null, { cast:false });
 mesh(tab, new THREE.PlaneGeometry(.226,.156), new THREE.MeshBasicMaterial({ map:padTex, toneMapped:false }), [0,0,.0038], null, { cast:false });
 mesh(scene, new THREE.CylinderGeometry(.046,.046,.004,48), silver, [.52,.752,-.16]);
@@ -820,6 +890,8 @@ function setHover(g, px){
   if(hovered === g) return;
   hovered = g; const tip = $('#tip');
   if(outline){ outline.selectedObjects = g ? [g] : []; outline.enabled = !!g; }
+  gsap.to(macBody, { emissiveIntensity: g && g.userData.key === 'macbook' ? .55 : 0, duration: RM ? 0 : .35, overwrite:true });
+  gsap.to([padStand, padBody], { emissiveIntensity: g && g.userData.key === 'ipad' ? .55 : 0, duration: RM ? 0 : .35, overwrite:true });
   if(g){ tip.textContent = g.userData.label; if(pType === 'mouse') tip.classList.add('on'); canvas.style.cursor = 'pointer'; }
   else { tip.classList.remove('on'); canvas.style.cursor = 'default'; }
 }
@@ -828,6 +900,18 @@ canvas.addEventListener('pointermove', (e) => {
   pType = e.pointerType || 'mouse';
   mx = e.clientX/innerWidth*2-1; my = -(e.clientY/innerHeight*2-1); mouse.set(mx,my); pDirty = true;
 }, { passive:true });
+const BEAC = [];
+{ const box = $('#beacons'), seen = new Set();
+  proxies.forEach(m => { const g = m.userData.g; if(seen.has(g)) return; seen.add(g);
+    const el = document.createElement('div'); el.className = 'bc'; el.style.setProperty('--d', (BEAC.length*.4)+'s');
+    el.innerHTML = '<i></i>'; box.appendChild(el); BEAC.push([m, el]); }); }
+const bcV = new THREE.Vector3();
+function placeBeacons(){
+  if(!document.body.classList.contains('thint')) return;
+  for(const [m, el] of BEAC){ bcV.copy(m.position).project(camera);
+    const x = (bcV.x+1)/2*innerWidth, y = (1-bcV.y)/2*innerHeight;
+    el.style.transform = `translate3d(${x}px,${y}px,0)`; el.style.visibility = bcV.z < 1 ? 'visible' : 'hidden'; }
+}
 function pick(){ if(!pDirty) return; pDirty = false; if(current || !renderer || pType !== 'mouse') return setHover(null);
   ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickables, false)[0]; setHover(hit ? keyOf(hit.object) : null, hit ? hit.object : null); }
 const tipV = new THREE.Vector3();
@@ -887,7 +971,7 @@ function open(sec, fromHash){
   if(!SECS.includes(sec) || sec === current) return;
   if(current) closePanel(true);
   current = sec; lastFocus = getComputedStyle($('#menuBtn')).display !== 'none' ? $('#menuBtn') : (document.activeElement && document.activeElement !== document.body ? document.activeElement : $('.menu button[data-sec="'+sec+'"]')); setHover(null); tick(988); sweep();
-  document.body.classList.toggle('scrmode', sec==='research' && scrMode()); if(sec!=='research') $('#p-research').style.transform = '';
+  if(diveCall){ diveCall.kill(); diveCall = null; } document.body.classList.remove('diving','scrfull','rdive'); document.body.classList.toggle('scrmode', sec==='research' && scrMode()); if(sec==='research' && renderer){ document.body.classList.add('rdive'); diveCall = gsap.delayedCall(RM ? 0 : scrMode() ? 1.45 : .9, dive); } if(sec!=='research') $('#p-research').style.transform = '';
   document.body.classList.add('open', 'sec-'+sec);
   let shot = SHOTS[sec]; const asp = innerWidth/innerHeight;
   if(asp < 1 && ['this-site','vision','hobbies','contact'].includes(sec)){ const f = asp < .62 ? 1.8 : 1.35; shot = { p:shot.t.clone().add(shot.p.clone().sub(shot.t).multiplyScalar(f)), t:shot.t }; }
@@ -899,7 +983,6 @@ function open(sec, fromHash){
   else lights(.26,3,1,.8,1.1);
   $('#toast').setAttribute('aria-hidden', sec!=='contact');
   const p = $('#p-'+sec); p.classList.add('on');
-  if(sec==='profile') penRun();
   setTimeout(() => { p.querySelectorAll('[data-scroll]').forEach(moreCheck); }, 900); p.querySelectorAll('[data-scroll]').forEach(el => { el.scrollTop = 0; });
   setTimeout(() => { (p.querySelector('a,button') || $('#esc')).focus({ preventScroll:true }); }, 60);
   if(!fromHash) history.replaceState(null, '', '#'+sec);
@@ -911,7 +994,7 @@ function closePanel(swap){
   if(sec==='this-site'){ orbit(false); wire(false); $('#orbitHint').classList.remove('on'); }
   current = null;
   if(swap) return;
-  document.body.classList.remove('open','scrmode'); $('#p-research').style.transform = ''; $('#toast').setAttribute('aria-hidden','true');
+  if(diveCall){ diveCall.kill(); diveCall = null; } document.body.classList.remove('open','scrmode','diving','scrfull','rdive'); $('#p-research').style.transform = ''; $('#toast').setAttribute('aria-hidden','true');
   lights(.32,4,1,1,1); fly(HOME, .95); tick(659); sweep();
   history.replaceState(null, '', location.pathname + location.search);
   if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
@@ -955,21 +1038,28 @@ addEventListener('keydown', (e) => {
   i = i < 0 ? 0 : (i + (e.key==='ArrowDown' ? 1 : -1) + bs.length) % bs.length;
   bs[i].focus(); tick(1320, .05); e.preventDefault();
 });
-let penT = [];
-function penRun(){
-  penT.forEach(clearTimeout); penT = [];
-  const paper = $('#p-profile .paper'), penEl = $('#pen'), lines = $$('#p-profile .l');
-  const place = (el) => { const r = el.getBoundingClientRect(), pr = paper.getBoundingClientRect(); let right = r.right; const last = el.lastElementChild; if(el.classList.contains('row') && last){ const rr = last.getBoundingClientRect(); right = rr.left + Math.min(rr.width, [...last.children].filter(c => getComputedStyle(c).display!=='none').reduce((a,c) => a + c.getBoundingClientRect().width + 12, 0)); } penEl.style.setProperty('--px', (right - pr.left + 4) + 'px'); penEl.style.setProperty('--py', (r.bottom - pr.top - 14) + 'px'); };
-  penEl.style.transition = 'none'; place(lines[0]); penEl.getBoundingClientRect(); penEl.style.transition = '';
-  lines.forEach((el, i) => penT.push(setTimeout(() => place(el), RM ? 0 : 550 + i*320)));
-}
 
 const anchors = [ V(-.12,1.25,-.17), V(.2,.87,-.07), V(0,1.0,.88), V(-.12,1.0,.15) ];
 const SCR = { c:new THREE.Vector3(-.12,1.062,-.1545), w:.605, h:.345 }, scrV = new THREE.Vector3();
 function scrMode(){ return innerWidth > 1000 && innerWidth/innerHeight >= 1.05; }
+/* RESEARCH: after the monitor shot, push the camera into the screen until it fills the view, then open the full-screen reader */
+let diveCall = null;
+function diveShot(){
+  const t = Math.tan(camera.fov*Math.PI/360), d = Math.min((SCR.h/2)/t, (SCR.w/2)/(t*camera.aspect))*.9;
+  return { p:V(SCR.c.x, SCR.c.y, SCR.c.z + d), t:V(SCR.c.x, SCR.c.y, SCR.c.z - .5) };
+}
+function dive(){
+  diveCall = null;
+  if(current !== 'research' || !renderer) return;
+  document.body.classList.add('diving'); tick(523, .25);
+  if(tw) tw.kill();
+  const shot = diveShot(), p0 = camera.position.clone(), t0 = target.clone(), o = { k:0 };
+  tw = gsap.to(o, { k:1, duration:RM ? 0 : .95, ease:'power3.in', onUpdate:() => { camera.position.lerpVectors(p0, shot.p, o.k); target.lerpVectors(t0, shot.t, o.k); },
+    onComplete:() => { if(current !== 'research') return; document.body.classList.remove('diving','rdive'); document.body.classList.add('scrfull'); const g = $('#p-research [data-scroll]'); if(g) g.scrollTop = 0; } });
+}
 function placeScreen(){
   const p = $('#p-research');
-  if(current !== 'research' || !document.body.classList.contains('scrmode')) return;
+  if(current !== 'research' || !document.body.classList.contains('scrmode') || document.body.classList.contains('scrfull')) return;
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ scrV.set(SCR.c.x + sx*SCR.w/2, SCR.c.y + sy*SCR.h/2, SCR.c.z).project(camera);
     const X = (scrV.x+1)/2*innerWidth, Y = (1-scrV.y)/2*innerHeight; x0 = Math.min(x0,X); x1 = Math.max(x1,X); y0 = Math.min(y0,Y); y1 = Math.max(y1,Y); }
@@ -981,8 +1071,8 @@ function placeDbg(){
 }
 
 function resize(){
-  if(typeof current !== 'undefined' && current === 'research'){ const m = scrMode(); document.body.classList.toggle('scrmode', m); if(!m) $('#p-research').style.transform = ''; }
-  camera.aspect = innerWidth/innerHeight; camera.fov = innerWidth < 900 ? 46 : 34; camera.updateProjectionMatrix();
+  if(typeof current !== 'undefined' && current === 'research' && !document.body.classList.contains('scrfull')){ const m = scrMode(); document.body.classList.toggle('scrmode', m); if(!m) $('#p-research').style.transform = ''; }
+  camera.aspect = innerWidth/innerHeight; camera.fov = innerWidth < 900 ? 46 : 34; camera.updateProjectionMatrix(); if(document.body.classList.contains('scrfull')){ const d = diveShot(); camera.position.copy(d.p); target.copy(d.t); }
   if(renderer){ renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); }
   buildSky(); setHome();
 }
@@ -1006,7 +1096,7 @@ function loop(ts){
     camera.lookAt(target.x + cx*.015, target.y + cy*.01, target.z);
   }
   if(!RM && dust.visible){ const a = dustG.attributes.position; for(let i=0;i<N;i++){ let y = a.getY(i) + .015*dt + Math.sin(ts*.0004+i)*.00008; if(y > 1.5) y = .8; a.setY(i, y); } a.needsUpdate = true; }
-  placeDbg(); placeTip(); placeScreen();
+  placeDbg(); placeTip(); placeScreen(); placeBeacons();
   composer.render();
   /* adaptive resolution: if frames are slow, render fewer pixels */
   fAcc += dt; fN++;
