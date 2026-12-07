@@ -351,6 +351,7 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 </div>
 </div>
 </div>
+<div class="scrhint" id="scrHint" aria-hidden="true"><span>SCROLL</span></div>
 </section>
 
 <style>
@@ -628,7 +629,7 @@ const HOB = [
   { o:[1020,520], ja:'筋トレ', en:'Workout', tja:'筋トレを習慣にしています。', ten:'Strength training is part of my routine.',
     p:[[0,0],[24,0],[24,92],[0,92],[24,16],[42,16],[42,76],[24,76],[42,46],[178,46],[178,16],[196,16],[196,76],[178,76],[196,0],[220,0],[220,92],[196,92]],
     l:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[8,9],[10,11],[11,12],[12,13],[14,15],[15,16],[16,17],[17,14]] } ];
-const HOB_P = [[290,150],[190,420],[235,740],[250,1030]];
+const HOB_P = [[360,215],[190,470],[235,765],[250,1005]];
 let skyMode = '';
 function buildSky(){
   const portrait = innerWidth/innerHeight < .8, mode = portrait ? 'p' : 'l'; if(mode === skyMode) return placeHobbyLabels(); skyMode = mode;
@@ -636,13 +637,13 @@ function buildSky(){
   sky.querySelectorAll('g.c').forEach(g => g.remove()); let html = '';
   HOB.forEach((h,k) => { const o = portrait ? HOB_P[k] : h.o; const P = h.p.map(([x,y]) => [o[0]+x, o[1]+y]);
     html += `<g class="c">${h.l.map(([a,b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${(h.d||[]).map(([a,b]) => `<line class="dash" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.2}"/>`).join('')}</g>`;
-    h.lab = [Math.min(...P.map(p=>p[0])), Math.max(...P.map(p=>p[1]))+26]; });
+    h.lab = [Math.min(...P.map(p=>p[0])), Math.max(...P.map(p=>p[1]))+26]; h.cx = (Math.min(...P.map(p=>p[0])) + Math.max(...P.map(p=>p[0]))) / 2; });
   sky.insertAdjacentHTML('beforeend', html); placeHobbyLabels();
 }
 function placeHobbyLabels(){
   const portrait = skyMode === 'p', VW = portrait ? 720 : 1440, VH = portrait ? 1280 : 900;
   const W = innerWidth, H = innerHeight, s = Math.min(W/VW, H/VH), ox = (W-VW*s)/2, oy = (H-VH*s)/2;
-  $('#hlabels').innerHTML = HOB.map(h => `<div class="lb" style="left:${ox+h.lab[0]*s}px;top:${oy+h.lab[1]*s}px"><b>${h.en}<small>${h.ja}</small></b><span><span class="ja">${h.tja}</span><span class="en">${h.ten}</span></span></div>`).join('');
+  $('#hlabels').innerHTML = HOB.map(h => `<div class="lb" style="left:${portrait ? Math.max(12, Math.min(ox+h.cx*s-110, W-232)) : ox+h.lab[0]*s}px;top:${oy+h.lab[1]*s}px"><b>${h.en}<small>${h.ja}</small></b><span><span class="ja">${h.tja}</span><span class="en">${h.ten}</span></span></div>`).join('');
 }
 buildSky();
 
@@ -959,6 +960,7 @@ function lights(h, k, scr, wallV, v=1){
   if(finish) gsap.to(finish.uniforms.vig, { value:v, duration:dur });
 }
 function wire(on){
+  wireMat.opacity = innerWidth < 700 ? .9 : .5;
   if(renderer) renderer.shadowMap.needsUpdate = true;
   scene.traverse(o => { if(o.isMesh && o.userData.mat) o.material = on ? wireMat : o.userData.mat; });
   floor.visible = !on; dust.visible = !on;  scene.fog = on ? null : new THREE.Fog(0x07080D, 2.4, 6.5);
@@ -1072,7 +1074,7 @@ function placeScreen(){
 }
 function placeDbg(){
   if(!document.body.classList.contains('sec-this-site')) return;
-  anchors.forEach((a,i) => { const v = a.clone().project(camera); const el = $('#d'+i); el.style.left = ((v.x+1)/2*innerWidth + 16)+'px'; el.style.top = ((1-v.y)/2*innerHeight - 12)+'px'; el.style.visibility = v.z < 1 ? 'visible' : 'hidden'; });
+  anchors.forEach((a,i) => { const v = a.clone().project(camera); const el = $('#d'+i); el.style.left = Math.max(8, Math.min((v.x+1)/2*innerWidth + 16, innerWidth - el.offsetWidth - 8))+'px'; el.style.top = ((1-v.y)/2*innerHeight - 12)+'px'; el.style.visibility = v.z < 1 ? 'visible' : 'hidden'; });
 }
 
 function resize(){
@@ -1117,6 +1119,65 @@ if(renderer){ requestAnimationFrame(loop); setTimeout(() => $('#loader').classLi
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { TEX_REDRAW.forEach(f => f()); });
 const h0 = location.hash.slice(1); if(SECS.includes(h0)) setTimeout(() => open(h0, true), 600);
 }
+</script>
+
+<style id="v7-proto">
+/* ===== v7: RESEARCH readability (scrfull) ===== */
+body.scrfull #p-research>.glass::before{display:none}
+body.scrfull #p-research>.glass{-webkit-mask-image:linear-gradient(transparent 0 64px,#000 118px,#000 100%);mask-image:linear-gradient(transparent 0 64px,#000 118px,#000 100%);background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(46,91,255,.10),transparent 70%),linear-gradient(160deg,#060E34,#040820);scrollbar-width:thin;scrollbar-color:rgba(124,151,255,.55) transparent}
+body.scrfull #p-research>.glass::-webkit-scrollbar{width:10px}
+body.scrfull #p-research>.glass::-webkit-scrollbar-thumb{background:rgba(124,151,255,.45);border-radius:5px}
+body.scrfull #p-research .sub{color:rgba(232,236,245,.9)}
+body.scrfull #p-research .rlead,body.scrfull #p-research .rc .rd,body.scrfull #p-research .rk dd,body.scrfull #p-research .rq{font-family:"Noto Serif JP",serif;font-weight:400;color:rgba(238,241,248,.93)}
+body.scrfull #p-research .rlead{font-size:18px;line-height:2}
+body.scrfull #p-research .rc .rd{font-size:17.5px;line-height:2.05;letter-spacing:.015em}
+body.scrfull #p-research .rk dd{line-height:1.95}
+body.scrfull #p-research .rc{gap:20px}
+body.scrfull #p-research .meta{color:rgba(232,236,245,.76)}
+body.scrfull #p-research .st{color:#9DB4FF}
+body.scrfull #p-research .st.w{color:rgba(232,236,245,.72)}
+body.scrfull #p-research .rflow b{font-size:16.5px}
+body.scrfull #p-research .rflow small{color:rgba(232,236,245,.84);font-size:14.5px;line-height:1.75}
+body.scrfull #p-research .rc h3 small{color:rgba(232,236,245,.74)}
+body.scrfull #p-research .lnk{color:var(--mist)}
+.scrhint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(5,8,20,.78);border:1px solid rgba(124,151,255,.35);padding:8px 14px 10px;font:300 11px "DM Mono",monospace;letter-spacing:.22em;color:rgba(232,236,245,.85);pointer-events:none}
+.scrhint::after{content:"";width:10px;height:10px;border-right:1.5px solid #9DB4FF;border-bottom:1.5px solid #9DB4FF;transform:rotate(45deg)}
+body.scrfull #p-research.on .scrhint{display:flex}
+body.scrfull #p-research.on .scrhint.hide{display:none}
+/* ===== v7: THIS SITE mobile (explanation tucked top-left, center free for touch orbit) ===== */
+@media (max-width:700px){
+#p-this-site{left:12px;right:auto;top:calc(60px + env(safe-area-inset-top));bottom:auto;width:min(252px,66vw);transform:translateY(-10px)}
+#p-this-site.on{transform:none}
+#p-this-site>.glass{background:linear-gradient(180deg,rgba(10,14,26,.97),rgba(6,9,18,.97));-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);max-height:34dvh;padding:14px 16px 12px;scrollbar-width:thin;scrollbar-color:rgba(124,151,255,.55) transparent}
+#p-this-site>.glass::-webkit-scrollbar{width:6px}
+#p-this-site>.glass::-webkit-scrollbar-thumb{background:rgba(124,151,255,.45);border-radius:3px}
+#p-this-site .hd h2{font-size:24px}
+#p-this-site .sub{display:block;font-size:12.5px;line-height:1.65;color:rgba(232,236,245,.88);margin:0 0 4px}
+.cfg .r{grid-template-columns:52px minmax(0,1fr);gap:8px;padding:7px 0}
+.cfg .r span:first-child{font-size:10px;color:#9DB4FF}
+.cfg .r span:last-child{font-size:13px;line-height:1.55;color:var(--mist)}
+#p-this-site .lnk{margin-top:10px!important}
+#p-this-site .meta{font-size:10px}
+.dbg{font-size:10.5px;padding:4px 9px;background:rgba(5,8,20,.92);border-color:rgba(124,151,255,.55);transform:translateY(-26px)}
+.dbg::before{width:14px;left:-16px;background:#9DB4FF}
+.orbit{display:block;left:50%;right:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:none;background:rgba(5,8,20,.78);border:1px solid rgba(124,151,255,.35);padding:7px 14px;font-size:11px;color:#9DB4FF;white-space:nowrap}
+/* ===== v7: HOBBIES mobile ===== */
+#p-hobbies{background:linear-gradient(180deg,rgba(4,6,16,.55),rgba(4,6,16,.32) 42%,rgba(4,6,16,.84))}
+#p-hobbies .lb span{color:rgba(238,241,248,.94);font-size:13.5px;line-height:1.75;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+#p-hobbies .lb b{font-size:23px;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+#p-hobbies .hd h2{text-shadow:0 2px 14px rgba(0,0,0,.8)}
+/* RESEARCH mobile serif sizes */
+body.scrfull #p-research .rc .rd{font-size:16.5px;line-height:2}
+body.scrfull #p-research .rlead{font-size:16.5px}
+}
+</style>
+
+<script>
+/* v7: scroll hint + mobile wireframe/label clamps */
+(function(){
+  var g = document.querySelector('#p-research>.glass'), h = document.querySelector('#scrHint');
+  if(g && h){ var upd = function(){ var atBottom = g.scrollTop + g.clientHeight >= g.scrollHeight - 12; h.classList.toggle('hide', atBottom || g.scrollHeight <= g.clientHeight + 4); }; g.addEventListener('scroll', upd, {passive:true}); setInterval(upd, 1200); }
+})();
 </script>
 </body>
 </html>
