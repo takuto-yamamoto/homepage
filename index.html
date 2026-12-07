@@ -861,18 +861,18 @@ if(renderer){
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
-  composer = new EffectComposer(renderer);
+  composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type:THREE.HalfFloatType, samples: COARSE ? 2 : 4 }));
   composer.addPass(new RenderPass(scene, camera));
   outline = new OutlinePass(new THREE.Vector2(innerWidth, innerHeight), scene, camera);
   outline.edgeStrength = 2.4; outline.edgeGlow = 0; outline.edgeThickness = 1; outline.visibleEdgeColor.set(0x9DB1FF); outline.hiddenEdgeColor.set(0x1A2450);
   outline.enabled = false; composer.addPass(outline);
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .22, .5, .92));
-  finish = new ShaderPass({ uniforms:{ tDiffuse:{value:null}, t:{value:0}, vig:{value:1} },
+  finish = new ShaderPass({ uniforms:{ tDiffuse:{value:null}, t:{value:0}, vig:{value:1}, gamp:{value:.018} },
     vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader:`uniform sampler2D tDiffuse; uniform float t; uniform float vig; varying vec2 vUv;
+    fragmentShader:`uniform sampler2D tDiffuse; uniform float t; uniform float vig; uniform float gamp; varying vec2 vUv;
       float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453); }
       void main(){ vec4 c=texture2D(tDiffuse,vUv); vec2 d=vUv-.5; c.rgb*=mix(1.,smoothstep(1.05,.3,length(d*vec2(1.15,1.))),.45*vig);
-        c.rgb+= (h(gl_FragCoord.xy)-.5)*.018; gl_FragColor=c; }` });
+        c.rgb+= (h(gl_FragCoord.xy)-.5)*gamp; gl_FragColor=c; }` });
   composer.addPass(finish);
   composer.addPass(new OutputPass());
 }
@@ -959,9 +959,12 @@ function lights(h, k, scr, wallV, v=1){
   gsap.to(wall.material.color, { r:wallV*WK, g:wallV*WK, b:wallV*WK, duration:dur });
   if(finish) gsap.to(finish.uniforms.vig, { value:v, duration:dur });
 }
+let wireOn = false;
 function wire(on){
+  wireOn = on;
   wireMat.opacity = innerWidth < 700 ? .9 : .5;
   if(renderer) renderer.shadowMap.needsUpdate = true;
+  if(finish) gsap.to(finish.uniforms.gamp, { value: on ? .007 : .018, duration: RM ? 0 : .7 });
   scene.traverse(o => { if(o.isMesh && o.userData.mat) o.material = on ? wireMat : o.userData.mat; });
   floor.visible = !on; dust.visible = !on;  scene.fog = on ? null : new THREE.Fog(0x07080D, 2.4, 6.5);
 }
@@ -1072,9 +1075,31 @@ function placeScreen(){
     const X = (scrV.x+1)/2*innerWidth, Y = (1-scrV.y)/2*innerHeight; x0 = Math.min(x0,X); x1 = Math.max(x1,X); y0 = Math.min(y0,Y); y1 = Math.max(y1,Y); }
   p.style.transform = `translate3d(${x0}px,${y0}px,0) scale(${(x1-x0)/1200})`;
 }
+const dbgPos = anchors.map(() => null), dbgW = [0,0,0,0], dbgVis = [false,false,false,false];
+let dbgPanel = null, dbgPanelAt = 0;
+const dbgV = new THREE.Vector3();
 function placeDbg(){
   if(!document.body.classList.contains('sec-this-site')) return;
-  anchors.forEach((a,i) => { const v = a.clone().project(camera); const el = $('#d'+i); el.style.left = Math.max(8, Math.min((v.x+1)/2*innerWidth + 16, innerWidth - el.offsetWidth - 8))+'px'; el.style.top = ((1-v.y)/2*innerHeight - 12)+'px'; el.style.visibility = v.z < 1 ? 'visible' : 'hidden'; });
+  const now = performance.now();
+  if(!dbgPanel || now - dbgPanelAt > 300){ dbgPanel = $('#p-this-site').getBoundingClientRect(); dbgPanelAt = now; }
+  const offY = innerWidth < 700 ? -26 : 0;
+  anchors.forEach((a,i) => {
+    const el = $('#d'+i);
+    if(!dbgW[i]) dbgW[i] = el.offsetWidth;
+    dbgV.copy(a).applyMatrix4(camera.matrixWorldInverse);
+    const cz = dbgV.z, wasVis = dbgVis[i];
+    if(cz > -0.05) dbgVis[i] = false; else if(cz < -0.25) dbgVis[i] = true;
+    if(!dbgVis[i]){ el.classList.add('dbg-off'); return; }
+    const v = a.clone().project(camera);
+    const tx = Math.max(8, Math.min((v.x+1)/2*innerWidth + 16, innerWidth - dbgW[i] - 8));
+    const ty = Math.max(8, Math.min((1-v.y)/2*innerHeight - 12, innerHeight - 32));
+    const p = dbgPos[i] || (dbgPos[i] = { x:tx, y:ty });
+    if(!wasVis){ p.x = tx; p.y = ty; } else { p.x += (tx - p.x) * .35; p.y += (ty - p.y) * .35; }
+    const rx = Math.round(p.x), ry = Math.round(p.y);
+    el.style.left = rx+'px'; el.style.top = ry+'px';
+    const overlap = dbgPanel && rx < dbgPanel.right + 4 && rx + dbgW[i] > dbgPanel.left - 4 && ry + offY < dbgPanel.bottom + 4 && ry + offY + 24 > dbgPanel.top - 4;
+    el.classList.toggle('dbg-off', !!overlap);
+  });
 }
 
 function resize(){
@@ -1092,7 +1117,7 @@ function loop(ts){
   requestAnimationFrame(loop);
   if(!renderer) return;
   const dt = Math.min(.05, last ? (ts - last)/1000 : .016); last = ts;
-  if(finish) finish.uniforms.t.value = (ts||0)*.001 % 100;
+  if(finish && !wireOn) finish.uniforms.t.value = (ts||0)*.001 % 100;
   pick();
   if(controls) controls.update();
   else {
@@ -1108,8 +1133,8 @@ function loop(ts){
   /* adaptive resolution: if frames are slow, render fewer pixels */
   fAcc += dt; fN++;
   if(fAcc >= 3){ const avg = fAcc/fN; fAcc = 0; fN = 0;
-    if(avg > .024 && DPR > 1){ DPR = Math.max(1, DPR - .25); good = 0; setDPR(); }
-    else if(avg < .0135 && DPR < DPR_MAX){ if(++good >= 3){ DPR = Math.min(DPR_MAX, DPR + .25); good = 0; setDPR(); } } else good = 0; }
+    if(avg > .027 && DPR > 1){ DPR = Math.max(1, DPR - .25); good = 0; setDPR(); }
+    else if(avg < .0125 && DPR < DPR_MAX){ if(++good >= 5){ DPR = Math.min(DPR_MAX, DPR + .25); good = 0; setDPR(); } } else good = 0; }
   if(first){ first = false; setTimeout(() => $('#loader').classList.add('done'), RM ? 0 : 500); if(COARSE) setTimeout(() => { if(!touched) document.body.classList.add('thint'); }, 1600); }
 }
 if(renderer){ requestAnimationFrame(loop); setTimeout(() => $('#loader').classList.add('done'), 4500);
@@ -1148,7 +1173,7 @@ body.scrfull #p-research.on .scrhint.hide{display:none}
 @media (max-width:700px){
 #p-this-site{left:12px;right:auto;top:calc(60px + env(safe-area-inset-top));bottom:auto;width:min(252px,66vw);transform:translateY(-10px)}
 #p-this-site.on{transform:none}
-#p-this-site>.glass{background:linear-gradient(180deg,rgba(10,14,26,.97),rgba(6,9,18,.97));-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);max-height:34dvh;padding:14px 16px 12px;scrollbar-width:thin;scrollbar-color:rgba(124,151,255,.55) transparent}
+#p-this-site>.glass{background:linear-gradient(180deg,rgba(10,14,26,.98),rgba(6,9,18,.98));-webkit-backdrop-filter:none;backdrop-filter:none;max-height:34dvh;padding:14px 16px 12px;scrollbar-width:thin;scrollbar-color:rgba(124,151,255,.55) transparent}
 #p-this-site>.glass::-webkit-scrollbar{width:6px}
 #p-this-site>.glass::-webkit-scrollbar-thumb{background:rgba(124,151,255,.45);border-radius:3px}
 #p-this-site .hd h2{font-size:24px}
@@ -1160,7 +1185,7 @@ body.scrfull #p-research.on .scrhint.hide{display:none}
 #p-this-site .meta{font-size:10px}
 .dbg{font-size:10.5px;padding:4px 9px;background:rgba(5,8,20,.92);border-color:rgba(124,151,255,.55);transform:translateY(-26px)}
 .dbg::before{width:14px;left:-16px;background:#9DB4FF}
-.orbit{display:block;left:50%;right:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:none;background:rgba(5,8,20,.78);border:1px solid rgba(124,151,255,.35);padding:7px 14px;font-size:11px;color:#9DB4FF;white-space:nowrap}
+.orbit{display:none}
 /* ===== v7: HOBBIES mobile ===== */
 #p-hobbies{background:linear-gradient(180deg,rgba(4,6,16,.55),rgba(4,6,16,.32) 42%,rgba(4,6,16,.84))}
 #p-hobbies .lb span{color:rgba(238,241,248,.94);font-size:13.5px;line-height:1.75;text-shadow:0 1px 10px rgba(0,0,0,.85)}
@@ -1170,6 +1195,10 @@ body.scrfull #p-research.on .scrhint.hide{display:none}
 body.scrfull #p-research .rc .rd{font-size:16.5px;line-height:2}
 body.scrfull #p-research .rlead{font-size:16.5px}
 }
+/* ===== v7.1: THIS SITE flicker fixes ===== */
+.dbg.dbg-off{opacity:0!important;transition-delay:0s}
+body.sec-this-site .esc{gap:0;min-width:48px;justify-content:center;padding:0}
+body.sec-this-site .esc span:not(.x){display:none}
 </style>
 
 <script>
