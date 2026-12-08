@@ -31,15 +31,15 @@ python3 -m http.server 8000
 
 ## 共有用のURL
 
-`index.html` の `og:url`・`og:image`・`twitter:image`・`canonical` は `https://takuto-yamamoto.github.io/homepage/` に合わせてあります。リポジトリ名やURLを変えたときは、ここも書き換えてください。
+`index.html` の `og:url`・`og:image`・`twitter:image`・`canonical` は `https://takuto-yamamoto.github.io/homepage/` に合わせてあります。リポジトリ名やURLを変えたときは、ここも合わせて書き換える。
 
 ## 内容を更新するとき
 
 - プロジェクト一覧：`index.html` の中の `<ul class="pl" id="plist">` の `<li>`（静的HTML）
 - 趣味：`const HOB = [` の部分
 - それ以外の文章：HTML の中で、日本語は `<span class="ja">`、英語は `<span class="en">` に書いてあります
-- 文章を追加・変更したら、`assets/fonts/` のサブセットに新しい字形が含まれているか確認してください（含まれていない字は代替フォントで表示されます）
+- 文章を追加・変更したら、`assets/fonts/` のサブセットに新しい字形が含まれているか確認する（含まれていない字は代替フォントで表示される）
 
 ## BGM について
 
-`assets/bgm.webm` / `assets/bgm.mp3`（Velvet Crossing）は自作曲です。公開リポジトリに置くと誰でもダウンロードできる状態になる点だけ留意してください。節約モード（Save-Data）や低速回線では、BGM の先読みは行いません。
+`assets/bgm.webm` / `assets/bgm.mp3`（Velvet Crossing）は自作曲です。公開リポジトリに置いているため、誰でもダウンロードできる状態になっています。節約モード（Save-Data）や低速回線では、BGM の先読みは行いません。
