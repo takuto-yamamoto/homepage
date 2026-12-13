@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://takuto-yamamoto.github.io/homepage/assets/og.jpg">
 <link rel="preload" href="assets/fonts/serif-jp-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/sans-jp-300.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/serif-jp-300.woff2) format("woff2")}@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/serif-jp-400.woff2) format("woff2")}@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/sans-jp-300.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-300.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/cormorant-400.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 400;font-display:swap;src:url(assets/fonts/cormorant-300i.woff2) format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/dmmono-300.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-500i.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:600 700;font-display:swap;src:url(assets/fonts/barlow-600i.woff2) format("woff2")}</style>
+<link rel="preload" href="assets/fonts/sans-jp-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/serif-jp-300.woff2) format("woff2")}@font-face{font-family:"Noto Serif JP";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/serif-jp-400.woff2) format("woff2")}@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/sans-jp-300.woff2) format("woff2")}@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/sans-jp-400.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-300.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/cormorant-400.woff2) format("woff2")}@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 400;font-display:swap;src:url(assets/fonts/cormorant-300i.woff2) format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/dmmono-300.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-500i.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:600 700;font-display:swap;src:url(assets/fonts/barlow-600i.woff2) format("woff2")}</style>
 <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
@@ -41,9 +41,9 @@
    PICTURE: a softly lit 3D desk, the monitor's cobalt light falling across matte black surfaces.
    COLOUR and TYPE: night ink #07090F, cobalt #2E5BFF as light only, mist white. Noto Serif JP + Cormorant Garamond display, Noto Sans JP body, DM Mono for small data.
    LAYOUT: identity top-left, menu bottom-left, desk fills the frame; opened sections share one quiet chrome of hairlines and glass. */
-:root{--ink:#07090F;--co:#2E5BFF;--co2:#7C97FF;--cy:#5CD6FF;--deep:#0A1A5C;--mist:#E8ECF5;--dim:rgba(232,236,245,.62);--line:rgba(232,236,245,.14);--glass:rgba(10,13,22,.72);color-scheme:dark}
+:root{--ink:#07090F;--co:#2E5BFF;--co2:#7C97FF;--cy:#5CD6FF;--deep:#0A1A5C;--mist:#E8ECF5;--dim:rgba(232,236,245,.78);--line:rgba(232,236,245,.14);--glass:rgba(10,13,22,.84);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none;background:var(--ink);color:var(--mist);font:300 15px/1.75 "Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none;background:var(--ink);color:var(--mist);font:400 15px/1.8 "Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 a{color:var(--mist)}
 :focus-visible{outline:1px solid var(--co2);outline-offset:4px}
@@ -60,7 +60,7 @@ body.nogl #gl{display:none}
 body.nogl{background:radial-gradient(ellipse 70% 55% at 55% 40%,rgba(46,91,255,.28),transparent 70%),var(--ink)}
 #loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;transition:opacity .8s .2s}
 #loader .ld{display:flex;flex-direction:column;align-items:center;gap:22px}#loader svg{width:min(260px,55vw);height:auto;fill:var(--mist);animation:rev 1.8s cubic-bezier(.65,0,.25,1) both}
-#lp{font:300 11px "DM Mono",monospace;letter-spacing:.24em;color:rgba(232,236,245,.55);min-width:12ch;text-align:center}
+#lp{font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.24em;color:rgba(232,236,245,.55);min-width:12ch;text-align:center}
 #loader.done{opacity:0;pointer-events:none}
 @keyframes rev{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .ui{position:fixed;z-index:10;transition:opacity .5s,transform .6s cubic-bezier(.65,0,.25,1)}
@@ -69,14 +69,14 @@ body.nogl{background:radial-gradient(ellipse 70% 55% at 55% 40%,rgba(46,91,255,.
 .title h1{margin:0;font:300 44px/1.15 "Noto Serif JP",serif;letter-spacing:.24em}
 .title .ro{margin-top:10px;font:300 15px "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--dim)}
 .title .rule{width:36px;height:1px;background:var(--co);margin:24px 0 18px}
-.title .tag{font:300 12px "DM Mono",monospace;letter-spacing:.12em;color:var(--mist)}
-.title p{margin:6px 0 0;font-size:13px;color:var(--dim)}
+.title .tag{font:300 12px "DM Mono","Noto Sans JP",monospace;letter-spacing:.12em;color:var(--mist)}
+.title p{margin:6px 0 0;font-size:14px;color:var(--dim)}
 body.open .title{opacity:0;pointer-events:none;transform:translateY(-8px)}
 </style>
 <div id="loader" aria-hidden="true"><div class="ld"><svg viewBox="0 0 1168 560"><use href="#emblem"/></svg><span id="lp">LOADING</span></div></div>
 <script>
 /* rough loading progress from the resources the page needs (3D modules, animation library, fonts) */
-(function(){ var need = 21, got = 0, el = document.getElementById('lp'); if(!('PerformanceObserver' in window) || !el) return;
+(function(){ var need = 22, got = 0, el = document.getElementById('lp'); if(!('PerformanceObserver' in window) || !el) return;
   try{ new PerformanceObserver(function(list){ list.getEntries().forEach(function(e){ if(/three|gsap|woff2|fonts\.g/.test(e.name)) got++; });
     el.textContent = 'LOADING ' + Math.min(96, Math.round(got/need*100)) + '%'; }).observe({ type:'resource', buffered:true }); }catch(e){} })();
 </script>
@@ -96,7 +96,7 @@ body.open .title{opacity:0;pointer-events:none;transform:translateY(-8px)}
 .menu button{position:relative;display:flex;align-items:baseline;gap:14px;background:none;border:0;cursor:pointer;padding:0 26px 0 12px;min-height:44px;text-align:left;margin-left:calc(var(--o)*10px);isolation:isolate}
 .menu button::before{content:"";position:absolute;inset:4px -6px 2px 0;background:linear-gradient(90deg,var(--cy),#9FE6FF);clip-path:polygon(0 18%,100% 0,97% 100%,2% 86%);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s cubic-bezier(.65,0,.25,1);z-index:-1}
 .menu button::after{content:"";position:absolute;left:-2px;right:-14px;bottom:2px;height:1px;background:rgba(92,214,255,.35);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s .05s cubic-bezier(.65,0,.25,1)}
-.menu .n{font:300 11px "DM Mono",monospace;color:rgba(232,236,245,.4);transition:color .25s}
+.menu .n{font:300 11px "DM Mono","Noto Sans JP",monospace;color:rgba(232,236,245,.55);transition:color .25s}
 .menu .w{display:inline-block;font:600 italic 34px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:rgba(232,236,245,.72);transform-origin:0 70%;transition:color .25s,transform .3s cubic-bezier(.65,0,.25,1)}
 .menu button:hover::before,.menu button:focus-visible::before{transform:scaleX(1)}
 .menu button:hover::after,.menu button:focus-visible::after{transform:scaleX(1)}
@@ -104,21 +104,21 @@ body.open .title{opacity:0;pointer-events:none;transform:translateY(-8px)}
 .menu button:hover .n,.menu button:focus-visible .n{color:#06102E}
 .menu button:focus-visible{outline:0}
 body.open .menu{opacity:0;pointer-events:none;transform:translateX(-12px)}
-.hud{z-index:21;left:56px;bottom:30px;display:flex;gap:22px;align-items:center;font:300 11px "DM Mono",monospace;letter-spacing:.14em}
+.hud{z-index:21;left:56px;bottom:30px;display:flex;gap:22px;align-items:center;font:300 12px "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em}
 body.open .hud::before{content:"";position:absolute;inset:-12px -22px -12px -16px;background:linear-gradient(90deg,rgba(5,8,20,.8),rgba(5,8,20,.55) 72%,rgba(5,8,20,0));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;z-index:-1}
-.hud button{background:none;border:0;cursor:pointer;min-height:32px;padding:0;color:rgba(232,236,245,.45);letter-spacing:.14em;transition:color .3s}
+.hud button{background:none;border:0;cursor:pointer;min-height:32px;padding:0;color:rgba(232,236,245,.64);letter-spacing:.1em;transition:color .3s}
 .hud button[aria-pressed=true]{color:var(--mist);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--co2)}
-.hud .bgm{opacity:0;transition:opacity .6s;color:rgba(232,236,245,.4)}body.snd-on .hud .bgm{opacity:1}
-.hud .sep{color:rgba(232,236,245,.25)}
+.hud .bgm{opacity:0;transition:opacity .6s;color:rgba(232,236,245,.6)}body.snd-on .hud .bgm{opacity:1}
+.hud .sep{color:rgba(232,236,245,.35)}
 .cal{right:48px;top:44px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;transform:rotate(-7deg);transform-origin:100% 0}
 .cal .d{display:flex;align-items:baseline;gap:12px;font:600 italic 52px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
 .cal .d span+span{font-size:24px;color:var(--cy);letter-spacing:.06em}
 .cal .m{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 10px;background:linear-gradient(90deg,transparent,rgba(10,26,92,.85));clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
 .cal .m svg{width:22px;height:22px}
 .cal .m b{display:block;font:500 italic 15px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.cal .m small{display:block;font:300 10.5px "DM Mono",monospace;letter-spacing:.12em;color:var(--dim)}
+.cal .m small{display:block;font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em;color:var(--dim)}
 body.open .cal{opacity:0;pointer-events:none}
-.hint{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:rgba(232,236,245,.4)}
+.hint{right:48px;bottom:34px;font:300 12.5px "DM Mono","Noto Sans JP",monospace;letter-spacing:.08em;color:rgba(232,236,245,.66)}
 body.open .hint{opacity:0}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(92,214,255,0)}100%{box-shadow:0 0 0 0 rgba(92,214,255,0)}}
 #beacons{position:fixed;inset:0;z-index:11;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -153,7 +153,7 @@ body.thint #beacons{opacity:1}body.open #beacons,body.menu-open #beacons{opacity
 
 </div>
 <div id="beacons" aria-hidden="true"></div>
-<div class="ui hint"><span class="ja">机の上のものにも触れられます</span><span class="en">The desk is interactive</span></div>
+<div class="ui hint"><span class="ja">机の上の物をクリックしても開けます</span><span class="en">Click objects on the desk to open them</span></div>
 <div class="tip" id="tip"></div>
 <div class="ui cal" aria-label="今日の日付と月齢">
 <div class="d"><span id="cMD">12/06</span><span id="cDow">SUN</span></div>
@@ -169,11 +169,12 @@ body.thint #beacons{opacity:1}body.open #beacons,body.menu-open #beacons{opacity
 #wipe.go i{animation:sweep .62s cubic-bezier(.65,0,.25,1) both}
 #wipe.go i:nth-child(2){animation-delay:.06s}#wipe.go i:nth-child(3){animation-delay:.12s}
 @keyframes sweep{0%{transform:translateX(-60vw) skewX(-24deg);opacity:1}100%{transform:translateX(160vw) skewX(-24deg);opacity:1}}
-.chrome{position:fixed;z-index:20;opacity:0;pointer-events:none;transition:opacity .5s}
-body.open .chrome{opacity:1;pointer-events:auto}
+.chrome{position:fixed;z-index:20;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+body.open .chrome{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .5s,visibility 0s}
+body.open .esc{transition:background .25s,border-color .25s,color .25s,opacity .5s,visibility 0s}
 .mini{left:56px;top:44px;display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;padding:6px 0}
 .mini svg{width:44px;height:21px;fill:var(--mist)}.mini span{font:300 14px "Cormorant Garamond",serif;letter-spacing:.36em}
-.esc{right:48px;top:42px;min-height:48px;padding:0 18px 0 14px;display:flex;align-items:center;gap:12px;background:rgba(10,13,22,.82);border:1px solid rgba(232,236,245,.5);font:400 12px "DM Mono",monospace;letter-spacing:.2em;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:background .25s,border-color .25s,color .25s}
+.esc{right:48px;top:42px;min-height:48px;padding:0 18px 0 14px;display:flex;align-items:center;gap:12px;background:rgba(10,13,22,.82);border:1px solid rgba(232,236,245,.5);font:400 12px "DM Mono","Noto Sans JP",monospace;letter-spacing:.2em;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:background .25s,border-color .25s,color .25s}
 .esc .x{position:relative;width:18px;height:18px;flex:none}.esc .x::before,.esc .x::after{content:"";position:absolute;left:-1px;right:-1px;top:50%;height:1.5px;background:var(--cy);transform:rotate(45deg);transition:background .25s,transform .35s cubic-bezier(.65,0,.25,1)}.esc .x::after{transform:rotate(-45deg)}
 .esc .k{padding:2px 6px;border:1px solid rgba(232,236,245,.3);font-size:10px;letter-spacing:.1em;color:rgba(232,236,245,.7)}
 .esc:hover{background:var(--cy);border-color:var(--cy);color:#06102E}.esc:hover .x::before{background:#06102E;transform:rotate(135deg)}.esc:hover .x::after{background:#06102E;transform:rotate(45deg)}.esc:focus-visible{outline:1px solid var(--cy);outline-offset:4px}.esc:hover .k{color:#06102E;border-color:rgba(6,16,46,.4)}
@@ -181,16 +182,16 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .panel.on{opacity:1;visibility:visible;transition:opacity .45s .32s,transform .6s .28s cubic-bezier(.22,1,.36,1),visibility 0s}
 .glass{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
 .hd{display:flex;align-items:baseline;gap:16px;margin:0 0 6px}
-.hd .n{font:300 11px "DM Mono",monospace;color:var(--co2);letter-spacing:.1em}
+.hd .n{font:300 11px "DM Mono","Noto Sans JP",monospace;color:var(--co2);letter-spacing:.1em}
 .hd h2{position:relative;margin:0;font:600 italic 50px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;padding-bottom:6px}
 .hd h2::after{content:"";position:absolute;left:0;right:-30px;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),transparent);transform:skewX(-30deg)}
-.paper,#p-research>.glass,#p-projects>.glass,#p-this-site>.glass,#p-contact>.glass,#p-apps .home{max-height:calc(90dvh - 40px);overflow:auto;overscroll-behavior:contain}
+.paper,#p-research>.glass,#p-projects>.glass,#p-this-site>.glass,#p-contact>.glass,#p-apps .home{max-height:min(calc(90dvh - 40px),calc(100dvh - 156px));overflow:auto;overscroll-behavior:contain}
 .more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
-.sub{margin:0 0 28px;color:var(--dim);font-size:13.5px}
-.meta{font:300 11px "DM Mono",monospace;letter-spacing:.1em;color:rgba(232,236,245,.5)}
-.st{font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
-.st.w{color:rgba(232,236,245,.55)}
-.lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:300 12px "DM Mono",monospace;letter-spacing:.12em;color:var(--mist);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .3s,color .3s}
+.sub{margin:0 0 28px;color:var(--dim);font-size:15px}
+.meta{font:300 12px "DM Mono","Noto Sans JP",monospace;letter-spacing:.07em;color:rgba(232,236,245,.68)}
+.st{font:300 11.5px "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em;color:#9DB4FF}
+.st.w{color:rgba(232,236,245,.7)}
+.lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:300 12.5px "DM Mono","Noto Sans JP",monospace;letter-spacing:.08em;color:var(--mist);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .3s,color .3s}
 .lnk:hover{border-color:var(--co2);color:#fff}
 .lnk .ar{display:inline-block;transition:transform .35s cubic-bezier(.65,0,.25,1)}.lnk:hover .ar{transform:translate(3px,-3px)}
 .lnk:focus-visible{outline-offset:2px}
@@ -205,12 +206,12 @@ body.open .chrome{opacity:1;pointer-events:auto}
 .paper{position:relative;background:#F3F1EC radial-gradient(circle,rgba(20,24,40,.10) .8px,transparent 1.1px) 0 0/22px 22px;color:#15171F;padding:44px 52px 48px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.5) inset}
 .paper .l{clip-path:inset(0 100% 0 0);width:fit-content}
 #p-profile.on .l{animation:rev .7s cubic-bezier(.65,0,.25,1) forwards;animation-delay:calc(.55s + var(--i)*.32s)}
-.paper .lb{position:absolute;right:52px;top:46px;font:300 10.5px "DM Mono",monospace;letter-spacing:.18em;color:#6A7086}
+.paper .lb{position:absolute;right:52px;top:46px;font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.14em;color:#5A6078}
 .paper h2{margin:0;font:300 38px/1.3 "Noto Serif JP",serif;letter-spacing:.18em}
 .paper .ro{margin:2px 0 26px;font:italic 300 18px "Cormorant Garamond",serif;letter-spacing:.08em;color:#4A5068}
 .paper .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(21,23,31,.12);font:400 16px/1.6 "Noto Serif JP",serif}
-.paper .row .y{font:300 12px "DM Mono",monospace;color:#6A7086}
-.paper .now{margin-left:12px;font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co)}
+.paper .row .y{font:300 12.5px "DM Mono","Noto Sans JP",monospace;color:#555B72}
+.paper .now{margin-left:12px;font:300 10.5px "DM Mono","Noto Sans JP",monospace;letter-spacing:.14em;color:var(--co)}
 .paper .sk{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px "Noto Serif JP",serif;color:#30354A}
 .paper .sig{position:absolute;right:48px;bottom:40px;width:86px;height:41px;fill:#15171F;opacity:.75}
 </style>
@@ -249,20 +250,20 @@ body.scrmode #p-research .tags span{font-size:16px}
 .rgrid .col .rc+.rc{border-top:1px solid var(--line)}
 .rc h3{margin:0;font:400 19px/1.55 "Noto Serif JP",serif;letter-spacing:.04em}
 .rc .top{display:flex;gap:16px}
-.rc .rd{margin:0;font-size:13.5px;color:var(--dim);line-height:1.85}
+.rc .rd{margin:0;font-size:15px;color:var(--dim);line-height:1.9}
 .org{position:relative;height:150px;margin:6px 0}
 .org svg{position:absolute;inset:0;width:100%;height:100%}
-.org span{position:absolute;transform:translateX(-50%);font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+.org span{position:absolute;transform:translateX(-50%);font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 .figs{display:flex;gap:36px;align-items:baseline}.figs b{display:block;font:300 36px/1.1 "Noto Serif JP",serif;letter-spacing:.02em;color:#fff;font-variant-numeric:lining-nums}
 .tags{display:flex;gap:18px;flex-wrap:wrap}
-.rlead{margin:0 0 18px;font-size:13.5px;color:var(--dim);line-height:1.85}
+.rlead{margin:0 0 18px;font-size:15px;color:var(--dim);line-height:1.9}
 .rflow{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.rflow li{padding:12px 16px 12px 0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.6}
+.rflow li{padding:12px 16px 12px 0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.65}
 .rflow li+li{padding-left:16px;border-left:1px solid var(--line)}
-.rflow li:last-child b{color:#fff}.rflow b{font-weight:400;color:var(--mist)}.rflow small{color:var(--dim);font-size:12px}
+.rflow li:last-child b{color:#fff}.rflow b{font-weight:400;color:var(--mist)}.rflow small{color:var(--dim);font-size:13px}
 .rc h3 small{display:block;margin-top:4px;font-size:.62em;color:var(--dim);letter-spacing:.06em}
-.rk{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;line-height:1.75}
-.rk dt{font:300 10.5px/2.1 "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}.rk dd{margin:0;color:var(--dim)}
+.rk{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;line-height:1.8}
+.rk dt{font:300 11.5px/2.1 "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em;color:#9DB4FF}.rk dd{margin:0;color:var(--dim)}
 .rq{margin:4px 0 0;padding:12px 16px;border-left:2px solid var(--co2);background:rgba(124,151,255,.07);font:300 14px/1.9 "Noto Serif JP",serif;color:var(--mist)}
 /* full-screen reader: the camera has gone into the monitor */
 body.scrmode.diving #p-research.on{opacity:0;transition:opacity .35s .5s,visibility 0s}
@@ -307,7 +308,7 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 <div data-scroll class="glass"><div class="rv">
 <div class="hd"><span class="n">02</span><h2 id="h-research">Research</h2></div>
 <p class="sub"><span class="ja">統計の手法を、管理会計の研究へ。</span><span class="en">Statistical methods, applied to management accounting.</span></p>
-<p class="rlead"><span class="ja">学部で培った統計的アプローチを、大学院では管理会計の実証研究へと発展させている。</span><span class="en">The quantitative approach built as an undergraduate, now extended into empirical research in management accounting.</span></p>
+<p class="rlead"><span class="ja">学部で学んだ統計の手法を、大学院では管理会計の実証研究に使っている。</span><span class="en">Statistical methods from my undergraduate years, now applied to empirical research in management accounting.</span></p>
 <ol class="rflow" aria-label="研究の流れ">
 <li><span class="meta">2019–22</span><b><span class="ja">高校</span><span class="en">High school</span></b><small><span class="ja">日本の中小企業について研究</span><span class="en">Research on Japanese SMEs</span></small></li>
 <li><span class="meta">2022–26</span><b><span class="ja">学部（人間科学部）</span><span class="en">Undergraduate (Human Sciences)</span></b><small><span class="ja">社会科学・統計学 ／ SSM調査データ分析</span><span class="en">Social science &amp; statistics / SSM survey analysis</span></small></li>
@@ -315,17 +316,17 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 </ol>
 <div class="rgrid">
 <div class="rc">
-<div class="top"><span class="st">IN PROGRESS</span><span class="st w">JOINT RESEARCH WITH A PROFESSOR</span></div>
+<div class="top"><span class="st">IN PROGRESS</span></div>
 <span class="meta"><span class="ja">2026– ／ 教授との共同研究</span><span class="en">2026– / Joint research with a professor</span></span>
 <h3><span class="ja">LLMエージェントによる組織シミュレーションと管理会計<small>大規模言語モデルが管理会計にもたらす可能性</small></span><span class="en">Organisational simulation with LLM agents, and management accounting<small>What large language models bring to management accounting</small></span></h3>
-<p class="rd"><span class="ja">仮想企業に3階層（トップ／ミドル／ロワー）のLLMエージェントを配置し、相互作用から管理会計の仕組みが意思決定に与える影響を観察する。前段階として、価格設定学習と予算スラックの実験を公開済み。</span><span class="en">A virtual firm staffed by three tiers of LLM agents — top, middle, lower — to observe how management-accounting mechanisms shape decisions. Two preliminary experiments, on pricing and budgetary slack, are already public.</span></p>
+<p class="rd"><span class="ja">仮想企業にトップ・ミドル・ロワーの3階層のLLMエージェントを置き、管理会計の仕組みが意思決定をどう変えるかを観察する。準備として、価格設定と予算スラックの2つの実験を公開している。</span><span class="en">A virtual firm staffed by three tiers of LLM agents — top, middle, lower — to observe how management-accounting mechanisms change decisions. Two preliminary experiments, on pricing and budgetary slack, are public.</span></p>
 <div class="org" role="img" aria-label="トップ、ミドル、ロワーの3階層のエージェント">
 <svg viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(124,151,255,.55)" stroke-width="1" fill="none"><line x1="250" y1="22" x2="140" y2="72"/><line x1="250" y1="22" x2="360" y2="72"/><line x1="140" y1="72" x2="75" y2="122"/><line x1="140" y1="72" x2="205" y2="122"/><line x1="360" y1="72" x2="295" y2="122"/><line x1="360" y1="72" x2="425" y2="122"/></g><g fill="#0A0D16" stroke="#7C97FF" stroke-width="1.2"><circle cx="250" cy="22" r="6" fill="#7C97FF"/><circle cx="140" cy="72" r="5"/><circle cx="360" cy="72" r="5"/><circle cx="75" cy="122" r="4"/><circle cx="205" cy="122" r="4"/><circle cx="295" cy="122" r="4"/><circle cx="425" cy="122" r="4"/></g></svg>
 <span style="left:50%;top:-2px">TOP</span><span style="left:28%;top:36px">MIDDLE</span><span style="left:72%;top:36px">MIDDLE</span><span style="left:50%;top:128px">LOWER</span>
 </div>
 <dl class="rk">
-<dt><span class="ja">ねらい</span><span class="en">AIM</span></dt><dd><span class="ja">実験と実証の両面から、管理会計データの構造を解き明かし、意思決定支援ツールの開発につなげる。</span><span class="en">Combining experiments and empirical analysis to uncover structure in management-accounting data and build decision-support tools.</span></dd>
-<dt><span class="ja">実験1</span><span class="en">EXP. 1</span></dt><dd><span class="ja">LLM店長がカフェの価格設定を学習していく過程を観察。</span><span class="en">How an LLM café manager learns to set prices.</span></dd>
+<dt><span class="ja">ねらい</span><span class="en">AIM</span></dt><dd><span class="ja">実験と実証分析で管理会計データの構造を明らかにし、意思決定を支えるツールにつなげる。</span><span class="en">Combining experiments and empirical analysis to uncover structure in management-accounting data and build decision-support tools.</span></dd>
+<dt><span class="ja">実験1</span><span class="en">EXP. 1</span></dt><dd><span class="ja">LLMの店長が、カフェの価格設定を学ぶ過程を観察。</span><span class="en">How an LLM café manager learns to set prices.</span></dd>
 <dt><span class="ja">実験2</span><span class="en">EXP. 2</span></dt><dd><span class="ja">予算スラック（予算の水増し）がLLMエージェントでも生じるかを検証。</span><span class="en">Whether budgetary slack — padding the budget — appears among LLM agents.</span></dd>
 </dl>
 <div style="display:flex;flex-direction:column">
@@ -335,21 +336,21 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 </div>
 <div class="col">
 <div class="rc">
-<div class="top"><span class="st">IN PROGRESS</span><span class="st w">MANAGEMENT ACCOUNTING SEMINAR</span></div>
+<div class="top"><span class="st">IN PROGRESS</span></div>
 <span class="meta"><span class="ja">2026– ／ 早稲田大学大学院 会計研究科（管理会計ゼミ）</span><span class="en">2026– / Waseda Graduate School of Accountancy</span></span>
 <h3><span class="ja">因果推論・機械学習による管理会計の実証分析</span><span class="en">Empirical management accounting with causal inference and machine learning</span></h3>
-<p class="rd"><span class="ja">差分の差分法やパネルデータ分析、機械学習の手法基盤を構築し、組織シミュレーションの分析にも用いる。応用テーマとして、CEO報酬格差や女性管理職比率といった人的資本の論点も候補としている。</span><span class="en">Building a toolkit of difference-in-differences, panel-data and machine-learning methods, also used to analyse the organisational simulation. Candidate applications include CEO pay gaps and the share of women in management.</span></p>
+<p class="rd"><span class="ja">差分の差分法・パネルデータ分析・機械学習の分析手法を整え、組織シミュレーションの分析にも使う。応用テーマの候補は、CEO報酬の格差や女性管理職比率など人的資本の論点。</span><span class="en">Building a toolkit of difference-in-differences, panel-data and machine-learning methods, also used to analyse the organisational simulation. Candidate applications include CEO pay gaps and the share of women in management.</span></p>
 <div class="tags meta"><span>DID</span><span>PANEL DATA</span><span>MACHINE LEARNING</span><span>CAUSAL INFERENCE</span></div>
-<p class="rd"><span class="ja">分析はPython（pandas・NumPy・SciPy）を中心に、重回帰分析・因果推論・機械学習を自分で記述して実行している。</span><span class="en">Analyses are written and run by hand, mainly in Python (pandas, NumPy, SciPy).</span></p>
+<p class="rd"><span class="ja">分析は主にPython（pandas・NumPy・SciPy）で、重回帰・因果推論・機械学習のコードを自分で書いている。</span><span class="en">Analyses are written and run by hand, mainly in Python (pandas, NumPy, SciPy).</span></p>
 <a class="lnk" href="https://github.com/takuto-yamamoto/causal-inference-tool" target="_blank" rel="noopener" style="justify-content:space-between"><span><span class="ja">因果推論ツール</span><span class="en">Causal inference tool</span></span><span>GITHUB <span class="ar">↗</span></span></a>
 </div>
 <div class="rc">
 <div class="top"><span class="st w">UNDERGRADUATE THESIS</span></div>
-<span class="meta"><span class="ja">2022–2026 ／ 早稲田大学 人間科学部</span><span class="en">2022–2026 / Waseda University, Faculty of Human Sciences</span></span>
+<span class="meta"><span class="ja">2022–2026 ／ 早稲田大学 人間科学部</span><span class="en">2022–2026 / Waseda University, School of Human Sciences</span></span>
 <h3><span class="ja">学校外教育費支出の規定要因<small>中学生の塾代に対する保護者要因の統計的検証</small></span><span class="en">What drives spending on out-of-school education<small>Parental factors behind junior-high cram-school costs</small></span></h3>
 <div class="figs"><div><b>688</b><span class="meta">HOUSEHOLDS</span></div><div><b>SSM 2015</b><span class="meta">MULTIPLE REGRESSION</span></div></div>
-<p class="rd"><span class="ja">SSM調査2015（688世帯）の重回帰分析で、世帯年収・親の学歴に加え、保護者の教育熱意と通塾経験が塾代に独立した影響を持つことを検証した。</span><span class="en">Multiple regression on SSM 2015 data (688 households) showed that parents' educational enthusiasm and their own cram-school experience affect tutoring spending independently of income and education.</span></p>
-<p class="rd"><span class="ja">保護者の教育熱意や自身の通塾経験は、所得・学歴とは独立した押し上げ要因として働く。教育格差の是正には経済支援に加え、保護者間の情報格差の解消と、地域特性を踏まえた多角的な施策が必要だと提言した。</span><span class="en">These parental factors push spending up independently of income and education. The thesis argues that narrowing the gap needs more than financial aid: closing information gaps between parents, and policy that reflects regional differences.</span></p>
+<p class="rd"><span class="ja">SSM調査2015（688世帯）を重回帰分析し、世帯年収・親の学歴とは別に、保護者の教育熱意と本人の通塾経験も塾代を押し上げることを示した。</span><span class="en">Multiple regression on SSM 2015 data (688 households) showed that parents' educational enthusiasm and their own cram-school experience affect tutoring spending independently of income and education.</span></p>
+<p class="rd"><span class="ja">教育格差を縮めるには、経済的な支援に加えて、保護者間の情報格差の解消と、地域の特性に合わせた施策が必要だと提言した。</span><span class="en">The thesis argues that narrowing the gap needs more than financial aid: closing information gaps between parents, and policy that reflects regional differences.</span></p>
 <blockquote class="rq"><span class="ja">親の「学歴」と「塾経験」が、無意識に子の選択肢を縛る。― 教育格差の再生産メカニズムを計量化する。</span><span class="en">Parents' education and cram-school experience quietly narrow their children's options — quantifying how educational inequality reproduces itself.</span></blockquote>
 </div>
 </div>
@@ -362,12 +363,12 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 <style>
 #p-projects{right:6vw;top:50%;width:min(560px,88vw);transform:translate(24px,-50%)}
 #p-projects.on{transform:translate(0,-50%)}
-#p-projects>.glass{padding:38px 40px 30px}
+#p-projects>.glass{padding:38px 40px 30px;background:rgba(8,11,20,.86)}
 .pl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1)}
 #p-projects.on .pl li{opacity:1;transform:none;transition-delay:calc(.45s + var(--i)*.06s)}
 .pl .f{grid-column:1/-1}
-.pl .d{grid-column:1/-1;font-size:12.5px;color:var(--dim);line-height:1.7}
+.pl .d{grid-column:1/-1;font-size:14px;color:var(--dim);line-height:1.75}
 .pl .t{font:400 17px "Noto Serif JP",serif;letter-spacing:.04em}
 .pl .r{display:flex;gap:16px;align-items:baseline}
 .pl .lnk{min-height:0;border:0}
@@ -375,8 +376,8 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 <section class="panel" id="p-projects" role="dialog" aria-modal="true" aria-labelledby="h-projects">
 <div data-scroll class="glass">
 <div class="hd"><span class="n">03</span><h2 id="h-projects">Projects</h2></div>
-<p class="sub"><span class="ja">研究と並行して、形にして公開してきたもの。</span><span class="en">Things built and shipped alongside research.</span></p>
-<ul class="pl" id="plist"><li style="--i:0"><span class="f meta">causal-inference-tool</span><span class="t"><span class="ja">因果推論ツール</span><span class="en">Causal inference tool</span></span><span class="r"><span class="st">PUBLIC</span><a class="lnk" href="https://github.com/takuto-yamamoto/causal-inference-tool" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a></span><span class="d"><span class="ja">因果推論の推定・検証手順を再利用可能な形にまとめたPythonツール。</span><span class="en">A Python toolkit packaging causal-inference estimation and validation workflows.</span></span></li><li style="--i:1"><span class="f meta">dcf-sensitivity-analysis</span><span class="t"><span class="ja">DCF感度分析</span><span class="en">DCF sensitivity analysis</span></span><span class="r"><span class="st">PUBLIC</span><a class="lnk" href="https://github.com/takuto-yamamoto/dcf-sensitivity-analysis" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a></span><span class="d"><span class="ja">割引率や成長率などの前提変化が評価額に与える影響を可視化する感度分析ツール。</span><span class="en">Visualises how discount-rate and growth assumptions move a DCF valuation.</span></span></li><li style="--i:2"><span class="f meta">carendy</span><span class="t"><span class="ja">Carendy — 在宅介護支援アプリ</span><span class="en">Carendy — home-care support app</span></span><span class="r"><span class="st w">IN DEVELOPMENT</span></span><span class="d"><span class="ja">在宅介護の記録・管理を一つに集約し、介護を担う人の負担に応えるアプリを開発中。</span><span class="en">An app consolidating home-care records and management to ease caregivers’ load. In development.</span></span></li><li style="--i:3"><span class="f meta">cocoris</span><span class="t"><span class="ja">ココリス — 東京都AIハッカソン</span><span class="en">Cocoris — Tokyo Metropolitan AI Hackathon</span></span><span class="r"><span class="st w">AUG 2026</span></span><span class="d"><span class="ja">東京都AIハッカソンで、Googleタイムプラスを活用した防災アプリを提案した。</span><span class="en">A disaster-preparedness app using Google Timeplus, proposed at the Tokyo Metropolitan AI Hackathon.</span></span></li><li style="--i:4"><span class="f meta">patent</span><span class="t"><span class="ja">日用品の新しいアイデア — 特許</span><span class="en">A new everyday-product idea — patent</span></span><span class="r"><span class="st w">IN PREPARATION</span></span><span class="d"><span class="ja">日常的な製品に着目した新しいアイデアの特許取得に向け、準備を進めている。詳細は出願の都合により非公開。</span><span class="en">Preparing a patent filing for a new everyday-product idea. Details withheld pending filing.</span></span></li></ul>
+<p class="sub"><span class="ja">研究と並行して作り、公開したもの。</span><span class="en">Things built and shipped alongside research.</span></p>
+<ul class="pl" id="plist"><li style="--i:0"><span class="f meta">causal-inference-tool</span><span class="t"><span class="ja">因果推論ツール</span><span class="en">Causal inference tool</span></span><span class="r"><span class="st">PUBLIC</span><a class="lnk" href="https://github.com/takuto-yamamoto/causal-inference-tool" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a></span><span class="d"><span class="ja">因果推論の推定と検証の手順を、繰り返し使えるようにまとめたPythonツール。</span><span class="en">A Python toolkit packaging causal-inference estimation and validation workflows.</span></span></li><li style="--i:1"><span class="f meta">dcf-sensitivity-analysis</span><span class="t"><span class="ja">DCF感度分析</span><span class="en">DCF sensitivity analysis</span></span><span class="r"><span class="st">PUBLIC</span><a class="lnk" href="https://github.com/takuto-yamamoto/dcf-sensitivity-analysis" target="_blank" rel="noopener">GITHUB <span class="ar">↗</span></a></span><span class="d"><span class="ja">割引率や成長率の前提を変えたとき、評価額がどう動くかを可視化するツール。</span><span class="en">Visualises how discount-rate and growth assumptions move a DCF valuation.</span></span></li><li style="--i:2"><span class="f meta">carendy</span><span class="t"><span class="ja">Carendy — 在宅介護支援アプリ</span><span class="en">Carendy — home-care support app</span></span><span class="r"><span class="st w">IN DEVELOPMENT</span></span><span class="d"><span class="ja">在宅介護の記録と管理を1つにまとめ、介護する人の負担を減らすアプリ。</span><span class="en">An app consolidating home-care records and management to ease caregivers’ load.</span></span></li><li style="--i:3"><span class="f meta">cocoris</span><span class="t"><span class="ja">ココリス — 東京都AIハッカソン</span><span class="en">Cocoris — Tokyo Metropolitan AI Hackathon</span></span><span class="r"><span class="st w">AUG 2026</span></span><span class="d"><span class="ja">東京都AIハッカソンで、Googleのサービスを活用した防災アプリを提案した。</span><span class="en">A disaster-preparedness app built on Google services, proposed at the Tokyo Metropolitan AI Hackathon.</span></span></li><li style="--i:4"><span class="f meta">patent</span><span class="t"><span class="ja">日用品の新しいアイデア — 特許</span><span class="en">A new everyday-product idea — patent</span></span><span class="r"><span class="st w">IN PREPARATION</span></span><span class="d"><span class="ja">日用品に関する新しいアイデアで、特許の出願を準備している。内容は出願まで非公開。</span><span class="en">Preparing a patent filing for a new everyday-product idea. Details withheld pending filing.</span></span></li></ul>
 </div>
 </section>
 
@@ -385,7 +386,7 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 #p-apps.on{transform:translate(-50%,-50%)}
 .ipad{background:#0B0D12;border:1px solid rgba(255,255,255,.16);border-radius:34px;padding:18px;box-shadow:0 50px 100px rgba(0,0,0,.6)}
 .home{border-radius:20px;overflow:hidden;background:radial-gradient(ellipse 90% 80% at 30% 10%,#1B2E8C,#0B1236 60%,#070A1C);padding:16px 30px 54px}
-.home .sb{display:flex;justify-content:space-between;font:300 11px "DM Mono",monospace;letter-spacing:.1em;color:var(--dim)}
+.home .sb{display:flex;justify-content:space-between;font:300 11.5px "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em;color:var(--dim)}
 .home .hd{margin-top:26px}
 .icons{display:flex;justify-content:center;gap:clamp(28px,7vw,80px);margin-top:42px;flex-wrap:wrap}
 .icons a{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--mist)}
@@ -393,8 +394,8 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 .icons a:hover .ic{transform:translateY(-4px)}
 .icons .ic svg{width:42%;height:42%;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .icons b{font:400 14px "Noto Sans JP",sans-serif}
-.icons .ad{font-size:11px;color:var(--dim);line-height:1.6;max-width:190px;text-align:center}
-@media (max-width:700px){.icons .ad{max-width:100px;font-size:10px}}
+.icons .ad{font-size:12.5px;color:var(--dim);line-height:1.65;max-width:200px;text-align:center}
+@media (max-width:700px){.icons .ad{max-width:118px;font-size:11.5px}}
 </style>
 <section class="panel" id="p-apps" role="dialog" aria-modal="true" aria-labelledby="h-apps">
 <div data-scroll class="ipad"><div class="home">
@@ -402,8 +403,8 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 <div class="hd"><span class="n">04</span><h2 id="h-apps">Apps</h2></div>
 <p class="sub" style="margin:0"><span class="ja">毎日の習慣を支える、小さなアプリ。</span><span class="en">Small apps for everyday habits.</span></p>
 <div class="icons">
-<a href="https://takuto-yamamoto.github.io/review.log/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#3B6CF2,#2550D6)"><svg viewBox="0 0 24 24" style="width:56%;height:56%;stroke-width:1.6"><rect x="6.5" y="3.5" width="11" height="17" rx="2.2"/><path d="M9.3 10.3h5.4M9.3 13.7h5.4"/></svg></span><b><span class="ja">復習マネージャー</span><span class="en">Review Manager</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">復習・計画・ToDoを組み合わせ、忘却に抗う復習間隔を設計できる学習管理アプリ。</span><span class="en">Study management combining review, planning and to-dos around spaced repetition.</span></span></a>
-<a href="https://takuto-yamamoto.github.io/sleep/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#FFFFFF,#E6E7EB)"><svg viewBox="0 0 24 24" style="width:58%;height:58%;stroke:none;fill:#111216"><path d="M14.2 3.4a8.8 8.8 0 1 0 6.6 14.1A7.6 7.6 0 0 1 14.2 3.4z"/></svg></span><b><span class="ja">ねむり帳</span><span class="en">Nemuri-cho</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">毎日迷わず使えるシンプルさに特化した睡眠記録アプリ。</span><span class="en">A sleep log designed for effortless daily use.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/review.log/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#3B6CF2,#2550D6)"><svg viewBox="0 0 24 24" style="width:56%;height:56%;stroke-width:1.6"><rect x="6.5" y="3.5" width="11" height="17" rx="2.2"/><path d="M9.3 10.3h5.4M9.3 13.7h5.4"/></svg></span><b><span class="ja">復習マネージャー</span><span class="en">Review Manager</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">復習・計画・ToDoを1つにまとめた学習管理アプリ。忘れにくいタイミングで復習を組める。</span><span class="en">Study management combining review, planning and to-dos around spaced repetition.</span></span></a>
+<a href="https://takuto-yamamoto.github.io/sleep/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#FFFFFF,#E6E7EB)"><svg viewBox="0 0 24 24" style="width:58%;height:58%;stroke:none;fill:#111216"><path d="M14.2 3.4a8.8 8.8 0 1 0 6.6 14.1A7.6 7.6 0 0 1 14.2 3.4z"/></svg></span><b><span class="ja">ねむり帳</span><span class="en">Nemuri-cho</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">毎日迷わず記録できる、シンプルな睡眠記録アプリ。</span><span class="en">A sleep log designed for effortless daily use.</span></span></a>
 <a href="https://takuto-yamamoto.github.io/flashcard/" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(160deg,#7E62F2,#4C34C9)"><svg viewBox="0 0 24 24" style="width:58%;height:58%;stroke-width:1.3"><rect x="8" y="3.8" width="12.2" height="12.2" rx="2.6" style="stroke:rgba(255,255,255,.9)"/><rect x="3.8" y="8" width="12.2" height="12.2" rx="2.6" style="fill:#ECEAF8;stroke:none"/></svg></span><b><span class="ja">単語カード</span><span class="en">Tango Card</span></b><span class="meta">OPEN ↗</span><span class="ad"><span class="ja">フォルダで整理でき、オフラインでも使えるPWAの単語カードアプリ。</span><span class="en">Flashcards organised in folders, usable offline as a PWA.</span></span></a>
 </div>
 </div></div>
@@ -414,12 +415,12 @@ body.scrfull #p-research .top{flex-wrap:wrap;gap:4px 14px}
 #p-this-site.on{transform:translate(0,-50%)}
 #p-this-site>.glass{padding:36px 34px 30px}
 .cfg .r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
-.cfg .r span:first-child{font:300 10.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
+.cfg .r span:first-child{font:300 11.5px "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em;color:#9DB4FF}
 .cfg .r span:last-child{font-size:14px}
-.dbg{position:fixed;z-index:14;pointer-events:none;font:300 10.5px "DM Mono",monospace;letter-spacing:.1em;color:var(--mist);padding:3px 8px;background:var(--glass);border:1px solid var(--line);white-space:nowrap;opacity:0;transition:opacity .5s}
+.dbg{position:fixed;z-index:14;pointer-events:none;font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.1em;color:var(--mist);padding:3px 8px;background:var(--glass);border:1px solid var(--line);white-space:nowrap;opacity:0;transition:opacity .5s}
 body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 .dbg::before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:1px;background:var(--co2)}
-.orbit{right:48px;bottom:34px;font:300 11px "DM Mono",monospace;letter-spacing:.14em;color:var(--co2)}
+.orbit{right:48px;bottom:34px;font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.14em;color:var(--co2)}
 </style>
 <section class="panel" id="p-this-site" role="dialog" aria-modal="true" aria-labelledby="h-this-site">
 <div data-scroll class="glass cfg">
@@ -431,9 +432,9 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 <div class="r"><span>MOTION</span><span>GSAP</span></div>
 <div class="r"><span>MUSIC</span><span><span class="ja">Velvet Crossing（自作）</span><span class="en">Velvet Crossing (original)</span></span></div>
 <div class="r"><span>HOST</span><span>GitHub Pages</span></div>
-<div class="r" style="border-bottom:1px solid var(--line)"><span>PRIVACY</span><span><span class="ja">お問い合わせの個人情報は返信目的のみに使用します。アクセス解析は行わず、言語設定のみ端末に保存します。</span><span class="en">Contact details are used only to reply. No analytics; only your language choice is stored on this device.</span></span></div>
+<div class="r" style="border-bottom:1px solid var(--line)"><span>PRIVACY</span><span><span class="ja">メールでいただいた個人情報は、返信のためだけに使用します。アクセス解析は行わず、言語設定のみ端末に保存します。3Dなどのライブラリは外部のCDN（jsDelivr・cdnjs）を利用しています。</span><span class="en">Personal details you send by email are used only to reply. No analytics; only your language choice is stored on this device. The 3D and animation libraries load from public CDNs (jsDelivr, cdnjs).</span></span></div>
 <a class="lnk" href="https://github.com/takuto-yamamoto/homepage" target="_blank" rel="noopener" style="margin-top:14px">VIEW SOURCE <span class="ar">↗</span></a>
-<p class="meta" style="margin:10px 0 0">LAST UPDATED 2026.12.06</p>
+<p class="meta" style="margin:10px 0 0">LAST UPDATED 2026.12.12</p>
 </div>
 </section>
 <div class="dbg" id="d0">BoxGeometry · monitor</div><div class="dbg" id="d1">SphereGeometry · speaker</div><div class="dbg" id="d2">ExtrudeGeometry · chair</div><div class="dbg" id="d3">RectAreaLight · screen</div>
@@ -447,21 +448,21 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 .panel.on .moon{opacity:.92;transform:none;transition-delay:.5s}
 #p-vision .ln{position:absolute;left:-10%;right:-10%;top:58%;height:1px;background:linear-gradient(90deg,transparent,var(--co2) 30%,var(--co2) 70%,transparent);transform:rotate(-9deg) scaleX(0);transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
 #p-vision.on .ln{transform:rotate(-9deg) scaleX(1);transition-delay:.35s}
-#p-vision .st{position:absolute;left:12vw;top:30%;max-width:min(900px,80vw);opacity:0;transform:translateY(12px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.22,1,.36,1)}
-#p-vision.on .st{opacity:1;transform:none;transition-delay:.45s}
+#p-vision .vst{position:absolute;left:12vw;top:30%;max-width:min(900px,80vw);color:var(--co2);opacity:0;transform:translateY(12px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.22,1,.36,1)}
+#p-vision.on .vst{opacity:1;transform:none;transition-delay:.45s}
 #p-vision h2{margin:18px 0 22px;font:300 clamp(30px,3.9vw,56px)/1.55 "Noto Serif JP",serif;letter-spacing:.08em;text-wrap:balance}
-#p-vision p{margin:0;color:var(--dim);font-size:15px;letter-spacing:.04em}
+#p-vision p{margin:0;color:var(--dim);font-size:16px;letter-spacing:.03em;max-width:40em}
 #p-vision .pl3{position:absolute;left:12vw;bottom:110px;display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:0;opacity:0;transition:opacity 1s}
 #p-vision.on .pl3{opacity:1;transition-delay:.8s}
-#p-vision .pl3 div{padding:4px 24px 4px 0;border-left:1px solid var(--line);padding-left:20px;font-size:13.5px}
-#p-vision .pl3 b{display:block;font:300 10.5px "DM Mono",monospace;color:var(--co2);letter-spacing:.14em;font-weight:300}
+#p-vision .pl3 div{padding:4px 24px 4px 0;border-left:1px solid var(--line);padding-left:20px;font-size:14.5px;color:var(--mist)}
+#p-vision .pl3 b{display:block;font:300 11px "DM Mono","Noto Sans JP",monospace;color:var(--co2);letter-spacing:.14em;font-weight:300}
 </style>
 <section class="panel" id="p-vision" role="dialog" aria-modal="true" aria-labelledby="h-vision">
 <div class="veil" aria-hidden="true"></div>
 <div class="ln" aria-hidden="true"></div>
-<div class="st">
+<div class="vst">
 <div class="hd"><span class="n">06</span><span style="font:300 20px 'Cormorant Garamond',serif;letter-spacing:.3em">VISION</span></div>
-<h2 id="h-vision"><span class="ja">会計の専門性と、<br>テクノロジーの高次な融合を。</span><span class="en">Accounting expertise,<br>fused with technology at a higher level.</span></h2>
+<h2 id="h-vision"><span class="ja">会計の専門性に、<br>テクノロジーを重ねる。</span><span class="en">Accounting expertise,<br>combined with technology.</span></h2>
 <p><span class="ja">複雑化する社会の意思決定を支える専門家を目指しています。</span><span class="en">I aim to become a professional who supports decisions in an increasingly complex world.</span></p>
 <p style="margin-top:14px"><span class="ja">数字の背後にある構造を読み解き、意思決定の精度を高める仕事に携わりたい。</span><span class="en">I want to read the structure behind the numbers and sharpen the quality of decisions.</span></p>
 </div>
@@ -471,32 +472,33 @@ body.sec-this-site .dbg{opacity:1;transition-delay:.9s}
 <style>
 #p-hobbies{inset:0;pointer-events:none}
 #p-hobbies svg.sky{position:absolute;inset:0;width:100%;height:100%}
-#p-hobbies .c line{stroke:rgba(150,172,255,.7);stroke-width:1;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s cubic-bezier(.65,0,.25,1)}
-#p-hobbies.on .c line{stroke-dashoffset:0;transition-delay:.55s}
-#p-hobbies .c line.dash{stroke-dasharray:5 7;stroke-dashoffset:0;opacity:0;transition:opacity .8s}#p-hobbies.on .c line.dash{opacity:.8;transition-delay:1.1s}
+#p-hobbies .c line{stroke:rgba(150,172,255,.7);stroke-width:1;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.25,1)}
+#p-hobbies.on .c line{stroke-dashoffset:0;transition-delay:.3s}
+#p-hobbies .c line.dash{stroke-dasharray:5 7;stroke-dashoffset:0;opacity:0;transition:opacity .8s}#p-hobbies.on .c line.dash{opacity:.8;transition-delay:.8s}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #p-hobbies .c circle{fill:#fff;filter:url(#sg);opacity:0;transition:opacity 1s}
-#p-hobbies.on .c circle{opacity:1;transition-delay:.7s}
-#p-hobbies .lb{position:absolute;display:flex;flex-direction:column;gap:2px;max-width:min(440px,calc(100vw - 40px));opacity:0;transition:opacity 1s}
-#p-hobbies.on .lb{opacity:1;transition-delay:1.2s}
+#p-hobbies.on .c circle{opacity:1;transition-delay:.4s}
+#p-hobbies .lb{position:absolute;display:flex;flex-direction:column;gap:2px;max-width:min(440px,calc(100vw - 40px));opacity:0;transition:opacity .6s}
+#p-hobbies.on .lb{opacity:1;transition-delay:.6s}
 #p-hobbies .lb b{font:300 26px "Cormorant Garamond",serif;letter-spacing:.12em;font-weight:300}
-#p-hobbies .lb b small{font:300 12px "Noto Sans JP";color:var(--co2);margin-left:12px;letter-spacing:.1em}
-#p-hobbies .lb span{font-size:13.5px;color:var(--dim)}
+#p-hobbies .lb b small{font:400 12.5px "Noto Sans JP";color:#9DB4FF;margin-left:12px;letter-spacing:.1em}
+#p-hobbies .lb span{font-size:14.5px;color:var(--dim)}
 #p-hobbies .hd{position:absolute;left:56px;bottom:84px}
+body.nogl #p-hobbies .sr{position:absolute;left:max(20px,8vw);top:32%;width:min(440px,calc(100vw - 40px));height:auto;overflow:visible;clip:auto;white-space:normal;margin:0;padding:0;list-style:none;color:var(--dim);font-size:14px;line-height:2.1}
 </style>
 <section class="panel" id="p-hobbies" role="dialog" aria-modal="true" aria-labelledby="h-hobbies">
 <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="sky"><defs><filter id="sg" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="hlabels"></div>
-<ul class="sr"><li>サウナ — 月に1度ほど、整いに行きます。</li><li>研究 — 逆U字や漸近線のあるグラフを見ると、ワクワクします。</li><li>料理 — 毎日作っています。いまはイタリアンを勉強中です。</li><li>筋トレ — 筋トレを習慣にしています。</li></ul>
+<ul class="sr"><li>サウナ — 月に1度ほど、整いに行きます。</li><li>研究 — 逆U字や漸近線のあるグラフを見ると、ワクワクします。</li><li>料理 — 毎日作っています。いまはイタリアンを勉強中です。</li><li>筋トレ — 習慣にしています。</li></ul>
 <div class="hd"><span class="n">07</span><h2 id="h-hobbies">Hobbies</h2></div>
 </section>
 
 <style>
 #p-contact{left:50%;top:46%;width:min(600px,92vw);transform:translate(-50%,-46%)}
 #p-contact.on{transform:translate(-50%,-50%)}
-#p-contact>.glass{padding:38px 42px 34px}
+#p-contact>.glass{padding:38px 42px 34px;background:rgba(8,11,20,.93)}
 .to{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
-.to span:last-child{font:300 clamp(18px,2.2vw,26px) "DM Mono",monospace;letter-spacing:.02em;overflow-wrap:anywhere}
+.to span:last-child{font:300 clamp(18px,2.2vw,26px) "DM Mono","Noto Sans JP",monospace;letter-spacing:.02em;overflow-wrap:anywhere}
 .acts{display:flex;gap:28px;flex-wrap:wrap}
 .acts button.lnk{background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;padding:0}
 #toast{position:fixed;z-index:16;right:48px;bottom:40px;width:min(340px,86vw);display:flex;align-items:center;gap:14px;padding:14px 18px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1)}
@@ -532,9 +534,9 @@ body.sec-contact #toast{opacity:1;transform:none;transition-delay:.4s}
 /* phones (portrait) and short landscape screens: menu behind a button */
 @media (max-width:700px),(max-height:500px),(max-aspect-ratio:4/5){
 .menubtn{display:flex;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:26;min-height:48px;padding:0 24px 0 20px;align-items:center;border:0;background:linear-gradient(90deg,var(--cy),#A8E9FF);color:#06102E;font:600 italic 22px "Barlow Condensed",sans-serif;letter-spacing:.08em;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);cursor:pointer;transition:opacity .3s}
-body.open .menubtn{opacity:0;pointer-events:none}
-.menu{position:fixed;inset:0;z-index:24;left:0;right:0;bottom:0;transform:none;justify-content:center;padding:0 24px 0 max(30px,env(safe-area-inset-left));background:rgba(4,7,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s}
-body.menu-open .menu{opacity:1;pointer-events:auto}
+body.open .menubtn{opacity:0;pointer-events:none;visibility:hidden}
+.menu{position:fixed;inset:0;z-index:24;left:0;right:0;bottom:0;transform:none;justify-content:center;padding:0 24px 0 max(30px,env(safe-area-inset-left));background:rgba(4,7,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+body.menu-open .menu{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s,visibility 0s}
 .menu button{transform:rotate(-7deg) translateX(-24px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s;min-height:54px}
 body.menu-open .menu button{transform:rotate(-7deg);opacity:1;transition-delay:calc(var(--o)*.035s)}
 .menu .w{font-size:42px}.menu .n{display:inline}
@@ -551,22 +553,23 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
 @media (max-width:700px){
 .title{left:max(20px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top))}
 .title svg{width:44px;height:21px;margin-bottom:14px}.title h1{font-size:26px;letter-spacing:.2em}.title .ro{font-size:11px;letter-spacing:.32em;margin-top:6px}
-.title .rule{margin:14px 0 10px}.title .tag{font-size:10.5px}.title p{font-size:11.5px}
+.title .rule{margin:14px 0 10px}.title .tag{font-size:11.5px}.title p{font-size:12.5px}
 .cal{right:max(16px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));gap:4px}.cal .d{font-size:30px;gap:8px}.cal .d span+span{font-size:15px}
 .cal .m{padding:2px 10px 2px 8px}.cal .m svg{width:16px;height:16px}.cal .m b{font-size:12px}.cal .m small{display:none}
-#p-profile{width:94vw}.paper{padding:28px 22px 34px;max-height:80dvh;overflow:auto}.paper .lb{position:static;display:block;margin-bottom:10px}
+#p-profile{width:94vw}.paper{padding:28px 22px 58px;max-height:80dvh;overflow:auto}.paper .lb{position:static;display:block;margin-bottom:10px}
 .paper h2{font-size:27px}.paper .ro{font-size:16px;margin-bottom:14px}.paper .row{grid-template-columns:46px minmax(0,1fr);font-size:14px;padding:8px 0}
 .paper .sk{font-size:13px;gap:4px 18px}.paper .sig{width:62px;height:30px;right:20px;bottom:16px}#p-research{width:94vw;max-height:82dvh}#p-research>.glass{padding:24px 20px 20px}.rc{padding:18px 0}.rc h3{font-size:16.5px}.org{height:118px}.figs b{font-size:32px}
 #p-projects{left:3vw;right:3vw;width:auto}#p-projects>.glass{padding:24px 20px 14px;max-height:80dvh;overflow:auto}.pl li{padding:13px 0}.pl .t{font-size:15px}
 #p-apps{width:94vw}.ipad{padding:10px;border-radius:26px}.home{padding:12px 14px 30px;border-radius:18px}.home .hd{margin-top:16px}.icons{gap:14px 20px;margin-top:24px}.icons .ic{width:72px}.icons b{font-size:12px}
 #p-this-site{left:3vw;right:3vw;width:auto;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateY(16px)}#p-this-site.on{transform:none}
 #p-this-site>.glass{padding:18px 20px 12px;max-height:38dvh;overflow:auto}#p-this-site .sub{display:none}.cfg .r{padding:7px 0}.dbg{font-size:9px}
-#p-vision .st{left:7vw;top:19%;max-width:86vw}#p-vision h2{font-size:clamp(23px,6.6vw,32px)}#p-vision p{font-size:13.5px}
+#p-vision .vst{left:7vw;top:19%;max-width:86vw}#p-vision h2{font-size:clamp(23px,6.6vw,32px)}#p-vision p{font-size:14.5px}
 #p-vision .pl3{left:7vw;right:7vw;bottom:calc(84px + env(safe-area-inset-bottom))}#p-vision .moon{width:32vw;top:8%;right:6vw}
-#p-hobbies .hd{left:20px;top:max(70px,calc(env(safe-area-inset-top) + 56px));bottom:auto}#p-hobbies .moon{left:auto!important;right:7vw!important;top:13%!important;width:16vw!important}#p-hobbies .lb b{font-size:21px}#p-hobbies .lb span{font-size:12.5px}
+#p-hobbies .hd{left:20px;top:max(70px,calc(env(safe-area-inset-top) + 56px));bottom:auto}#p-hobbies .moon{left:auto!important;right:7vw!important;top:13%!important;width:16vw!important}#p-hobbies .lb b{font-size:21px}#p-hobbies .lb span{font-size:13.5px}
 #p-contact{width:94vw}#p-contact>.glass{padding:24px 20px 20px}.acts{gap:4px 20px}
 }
 /* landscape phones */
+@media (max-aspect-ratio:4/5) and (min-width:701px){#p-hobbies .hd{left:40px;top:max(80px,calc(env(safe-area-inset-top) + 64px));bottom:auto}}
 @media (max-height:500px) and (min-width:701px){
 .title{left:max(28px,env(safe-area-inset-left));top:18px}.title svg{width:40px;height:19px;margin-bottom:8px}.title h1{font-size:24px}.title .ro,.title .rule,.title p{display:none}.title .tag{margin-top:8px}
 .cal{top:16px}.cal .d{font-size:30px}.cal .m small{display:none}
@@ -575,7 +578,7 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
 #p-profile{width:min(560px,70vw)}.paper{padding:24px 30px}
 #p-research{width:90vw}#p-this-site>.glass{max-height:80dvh;overflow:auto}
 #p-apps{width:min(640px,80vw)}.home{padding:10px 20px 22px}.icons{margin-top:16px}.icons .ic{width:70px}
-#p-vision .st{top:14%}#p-vision h2{font-size:30px;margin:10px 0}#p-vision .pl3{bottom:18px}#p-vision .moon{width:16vw;top:6%}
+#p-vision .vst{top:10%;max-width:min(52vw,calc(100vw - 12vw - min(240px,28vw) - 64px))}#p-vision h2{font-size:24px;margin:8px 0 10px}#p-vision p{font-size:13px}#p-vision p+p{margin-top:8px!important}#p-vision .pl3{left:auto;right:max(28px,env(safe-area-inset-right));bottom:24px;width:min(240px,28vw);grid-template-columns:1fr;gap:8px}#p-vision .pl3 div{font-size:12.5px}#p-vision .moon{width:16vw;top:6%}
 #p-hobbies .hd{bottom:auto;top:60px}
 }
 </style>
@@ -592,12 +595,14 @@ body.menu-open .title,body.menu-open .cal{opacity:0}
     document.body.classList.add('nogl'); q('#loader').classList.add('done');
     document.querySelectorAll('.menu button').forEach(function(b){ add(b, 'click', function(){ open(b.dataset.sec); }); });
     add(q('#esc'), 'click', close); add(q('#mini'), 'click', close); add(document, 'keydown', function(e){ if(e.key === 'Escape') close(); });
-    add(q('#menuBtn'), 'click', function(){ document.body.classList.toggle('menu-open'); });
+    add(q('#menuBtn'), 'click', function(){ var on = document.body.classList.toggle('menu-open'); this.setAttribute('aria-expanded', on); });
     var au = null; add(q('#snd'), 'click', function(){ if(!au){ au = new Audio('assets/bgm.mp3'); au.loop = true; } if(au.paused){ au.play().catch(function(){}); this.textContent = 'SOUND ON'; } else { au.pause(); this.textContent = 'SOUND OFF'; } });
-    add(q('#ja'), 'click', function(){ document.body.classList.remove('lang-en'); }); add(q('#en'), 'click', function(){ document.body.classList.add('lang-en'); });
+    function lang(l){ document.body.classList.toggle('lang-en', l === 'en'); document.documentElement.lang = l; q('#ja').setAttribute('aria-pressed', l === 'ja'); q('#en').setAttribute('aria-pressed', l === 'en'); try{ localStorage.setItem('lang', l); }catch(e){} }
+    add(q('#ja'), 'click', function(){ lang('ja'); }); add(q('#en'), 'click', function(){ lang('en'); });
+    try{ if(localStorage.getItem('lang') === 'en') lang('en'); }catch(e){}
   }, 8000); })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
 <script type="module">
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -613,6 +618,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 {
 if(!window.gsap){ window.gsap = { defaults(){}, to(o, v){ for(const k in v){ if(!['duration','ease','onUpdate','onComplete','overwrite','delay'].includes(k)) o[k] = v[k]; } if(v.onUpdate) v.onUpdate(); if(v.onComplete) v.onComplete(); return { kill(){}, isActive(){ return false; } }; } }; }
 if(window.__unbindFallback) window.__unbindFallback(); window.__ready = true;
+if(document.body.classList.contains('nogl')){ document.querySelectorAll('.panel.on').forEach(p => p.classList.remove('on')); document.body.className = document.body.className.split(' ').filter(c => c && c !== 'nogl' && c !== 'open' && c !== 'menu-open' && !c.startsWith('sec-')).join(' '); }
 gsap.defaults({ overwrite:'auto' });
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -631,24 +637,54 @@ const HOB = [
     p:[[0,0],[0,190],[345,190],[10,186],[38,112],[75,66],[110,56],[145,74],[175,128],[195,186],[215,150],[245,92],[280,60],[315,46],[345,40],[0,34],[345,34]],
     l:[[0,1],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[10,11],[11,12],[12,13],[13,14]], d:[[15,16]] },
   { o:[1030,160], ja:'料理', en:'Cooking', tja:'毎日作っています。いまはイタリアンを勉強中です。', ten:'I cook every day — learning Italian right now.', p:pan, l:[...Array.from({length:10},(_,i)=>[i,(i+1)%10]),[0,10],[10,11]] },
-  { o:[1020,520], ja:'筋トレ', en:'Workout', tja:'筋トレを習慣にしています。', ten:'Strength training is part of my routine.',
+  { o:[1020,520], ja:'筋トレ', en:'Workout', tja:'習慣にしています。', ten:'Part of my routine.',
     p:[[0,0],[24,0],[24,92],[0,92],[24,16],[42,16],[42,76],[24,76],[42,46],[178,46],[178,16],[196,16],[196,76],[178,76],[196,0],[220,0],[220,92],[196,92]],
     l:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[8,9],[10,11],[11,12],[12,13],[14,15],[15,16],[16,17],[17,14]] } ];
-const HOB_P = [[360,215],[190,470],[235,765],[250,1005]];
+/* desktop: fixed sky (1440x900). phones/tablets portrait and short landscape: the constellations and their labels
+   are laid out in screen pixels from the measured label heights, so text never runs into the next figure */
+HOB.forEach(h => { const X = h.p.map(p => p[0]), Y = h.p.map(p => p[1]); h.bx = Math.min(...X); h.by = Math.min(...Y); h.bw = Math.max(...X) - h.bx; h.bh = Math.max(...Y) - h.by; });
 let skyMode = '';
+function skyKind(){ return innerWidth/innerHeight < .8 ? 'p' : (innerHeight < 500 || innerWidth < 700) ? 'r' : 'l'; }
+function skyLines(P, h, sw){ const st = sw ? ` style="stroke-width:${sw}"` : '';
+  return `<g class="c">${h.l.map(([a,b]) => `<line${st} x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${(h.d||[]).map(([a,b]) => `<line class="dash"${st} x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${(i%3?2.2:3.2)*(sw ? .55 : 1)}"/>`).join('')}</g>`; }
+function hobLabel(h){ return `<div class="lb"><b>${h.en}<small>${h.ja}</small></b><span><span class="ja">${h.tja}</span><span class="en">${h.ten}</span></span></div>`; }
 function buildSky(){
-  const portrait = innerWidth/innerHeight < .8, mode = portrait ? 'p' : 'l'; if(mode === skyMode) return placeHobbyLabels(); skyMode = mode;
-  const sky = $('#sky'); sky.setAttribute('viewBox', portrait ? '0 0 720 1280' : '0 0 1440 900');
-  sky.querySelectorAll('g.c').forEach(g => g.remove()); let html = '';
-  HOB.forEach((h,k) => { const o = portrait ? HOB_P[k] : h.o; const P = h.p.map(([x,y]) => [o[0]+x, o[1]+y]);
-    html += `<g class="c">${h.l.map(([a,b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${(h.d||[]).map(([a,b]) => `<line class="dash" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.2}"/>`).join('')}</g>`;
-    h.lab = [Math.min(...P.map(p=>p[0])), Math.max(...P.map(p=>p[1]))+26]; h.cx = (Math.min(...P.map(p=>p[0])) + Math.max(...P.map(p=>p[0]))) / 2; });
-  sky.insertAdjacentHTML('beforeend', html); placeHobbyLabels();
-}
-function placeHobbyLabels(){
-  const portrait = skyMode === 'p', VW = portrait ? 720 : 1440, VH = portrait ? 1280 : 900;
-  const W = innerWidth, H = innerHeight, s = Math.min(W/VW, H/VH), ox = (W-VW*s)/2, oy = (H-VH*s)/2;
-  $('#hlabels').innerHTML = HOB.map(h => `<div class="lb" style="left:${portrait ? Math.max(12, Math.min(ox+h.cx*s-110, W-232)) : ox+h.lab[0]*s}px;top:${oy+h.lab[1]*s}px"><b>${h.en}<small>${h.ja}</small></b><span><span class="ja">${h.tja}</span><span class="en">${h.ten}</span></span></div>`).join('');
+  const mode = skyKind(); skyMode = mode;
+  const sky = $('#sky'), W = innerWidth, H = innerHeight, box = $('#hlabels');
+  sky.querySelectorAll('g.c').forEach(g => g.remove());
+  sky.querySelector('#sg feGaussianBlur').setAttribute('stdDeviation', mode === 'l' ? 2.4 : 1.3);
+  box.innerHTML = HOB.map(hobLabel).join(''); const L = [...box.children];
+  if(mode === 'l'){
+    sky.setAttribute('viewBox', '0 0 1440 900');
+    const s = Math.min(W/1440, H/900), ox = (W-1440*s)/2, oy = (H-900*s)/2;
+    sky.insertAdjacentHTML('beforeend', HOB.map((h,k) => { const P = h.p.map(([x,y]) => [h.o[0]+x, h.o[1]+y]);
+      const lx = ox + Math.min(...P.map(p=>p[0]))*s, nx = k === 1 ? ox + HOB[2].o[0]*s - 20 : k === 0 ? ox + HOB[1].o[0]*s - 20 : W - 24;
+      L[k].style.left = lx+'px'; L[k].style.maxWidth = Math.min(440, nx - lx)+'px'; L[k].style.top = (oy + (Math.max(...P.map(p=>p[1]))+26)*s)+'px'; return skyLines(P, h); }).join(''));
+    return;
+  }
+  sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const hd = $('#p-hobbies .hd').getBoundingClientRect(), top = hd.bottom + (mode === 'p' ? 18 : 14), bot = H - (mode === 'p' ? 66 : 58), GAP = 10;
+  let html = '';
+  if(mode === 'p'){
+    const lw = Math.min(300, W - 40); L.forEach(el => { el.style.maxWidth = lw+'px'; });
+    const lh = L.map(el => el.offsetHeight), sumH = HOB.reduce((a,h) => a + h.bh, 0), sumL = lh.reduce((a,b) => a + b, 0);
+    const sc = Math.max(.25, Math.min(.62, (W - 48)/345, (bot - top - sumL - HOB.length*GAP - (HOB.length+1)*12)/sumH));
+    const gap = Math.max(12, (bot - top - sumL - HOB.length*GAP - sumH*sc)/(HOB.length+1)), OFF = [-.1, .06, -.05, .08];
+    let y = top + gap;
+    HOB.forEach((h,k) => { const w = h.bw*sc, x0 = Math.max(20, Math.min(W - 20 - w, W/2 + OFF[k]*W - w/2));
+      html += skyLines(h.p.map(([x,yy]) => [+(x0 + (x-h.bx)*sc).toFixed(1), +(y + (yy-h.by)*sc).toFixed(1)]), h, .6);
+      const lwk = L[k].offsetWidth; L[k].style.left = Math.max(16, Math.min(W - 16 - lwk, x0 + w/2 - lwk/2))+'px'; L[k].style.top = (y + h.bh*sc + GAP)+'px';
+      y += h.bh*sc + GAP + lh[k] + gap; });
+  } else {
+    const M = Math.max(28, Math.min(56, W*.04)), cw = (W - 2*M)/HOB.length;
+    L.forEach(el => { el.style.maxWidth = (cw - 16)+'px'; });
+    const lmax = Math.max(...L.map(el => el.offsetHeight)), sh = bot - top - GAP - lmax;
+    const sc = Math.max(.2, Math.min(.6, ...HOB.map(h => (cw - 24)/h.bw), sh/Math.max(...HOB.map(h => h.bh)))), yb = top + sh;
+    HOB.forEach((h,k) => { const cl = M + k*cw, x0 = cl + (cw - h.bw*sc)/2, y0 = yb - h.bh*sc;
+      html += skyLines(h.p.map(([x,yy]) => [+(x0 + (x-h.bx)*sc).toFixed(1), +(y0 + (yy-h.by)*sc).toFixed(1)]), h, .6);
+      L[k].style.left = (cl + 8)+'px'; L[k].style.top = (yb + GAP)+'px'; });
+  }
+  sky.insertAdjacentHTML('beforeend', html);
 }
 buildSky();
 
@@ -679,7 +715,7 @@ function setSound(on){ soundOn = on; const b = $('#snd'); b.setAttribute('aria-p
   if(on){ b.textContent = abuf || !bgmOk ? 'SOUND ON' : 'LOADING…'; bgmOn().then(() => { if(soundOn) b.textContent = 'SOUND ON'; }); } else { b.textContent = 'SOUND OFF'; bgmOff(); } }
 document.addEventListener('visibilitychange', () => { if(!actx || !soundOn) return; if(document.hidden) actx.suspend(); else actx.resume(); });
 $('#snd').addEventListener('click', () => setSound(!soundOn));
-function setLang(l){ document.body.classList.toggle('lang-en', l==='en'); if(typeof moon==='function') setTimeout(moon,0); document.documentElement.lang = l; $('#ja').setAttribute('aria-pressed', l==='ja'); $('#en').setAttribute('aria-pressed', l==='en'); tick(784); try{localStorage.setItem('lang',l)}catch(e){} }
+function setLang(l){ document.body.classList.toggle('lang-en', l==='en'); if(typeof moon==='function') setTimeout(moon,0); buildSky(); document.documentElement.lang = l; $('#ja').setAttribute('aria-pressed', l==='ja'); $('#en').setAttribute('aria-pressed', l==='en'); tick(784); try{localStorage.setItem('lang',l)}catch(e){} }
 $('#ja').addEventListener('click', () => setLang('ja')); $('#en').addEventListener('click', () => setLang('en'));
 try{ if(localStorage.getItem('lang')==='en') setLang('en'); }catch(e){}
 $('#copy').addEventListener('click', async () => {
@@ -702,7 +738,7 @@ const HOME = { p:new THREE.Vector3(0.12,1.56,1.86), t:new THREE.Vector3(-0.02,0.
 let homeKey = '';
 function setHome(){
   const a = innerWidth/innerHeight, k = a < .62 ? 'tall' : a < 1 ? 'portrait' : innerHeight < 500 ? 'short' : 'wide'; if(k === homeKey) return; homeKey = k;
-  if(k === 'tall'){ HOME.p.set(1.15,1.95,2.15); HOME.t.set(-.04,.93,-.04); }
+  if(k === 'tall'){ HOME.p.set(1.15,1.95,2.3); HOME.t.set(.04,.93,-.04); }
   else if(k === 'portrait'){ HOME.p.set(.95,1.85,2.1); HOME.t.set(-.04,.9,-.04); }
   else if(k === 'short'){ HOME.p.set(.1,1.62,2.0); HOME.t.set(.02,.86,-.06); }
   else { HOME.p.set(.12,1.56,1.86); HOME.t.set(-.02,.86,-.06); }
@@ -979,7 +1015,7 @@ function wire(on){
   if(renderer) renderer.shadowMap.needsUpdate = true;
   if(finish) gsap.to(finish.uniforms.gamp, { value: on ? .007 : .018, duration: RM ? 0 : .7 });
   scene.traverse(o => { if(o.isMesh && o.userData.mat) o.material = on ? wireMat : o.userData.mat; });
-  floor.visible = !on; dust.visible = !on;  scene.fog = on ? null : new THREE.Fog(0x07080D, 2.4, 6.5);
+  floor.visible = !on; dust.visible = !on && !lowFx;  scene.fog = on ? null : new THREE.Fog(0x07080D, 2.4, 6.5);
 }
 let controls = null;
 function orbit(on){
@@ -991,9 +1027,10 @@ const SECS = ['profile','research','projects','apps','this-site','vision','hobbi
 let lastFocus = null;
 function open(sec, fromHash){
   if(!SECS.includes(sec) || sec === current) return;
+  const wasOpen = !!current;
   if(current) closePanel(true);
-  current = sec; lastFocus = getComputedStyle($('#menuBtn')).display !== 'none' ? $('#menuBtn') : (document.activeElement && document.activeElement !== document.body ? document.activeElement : $('.menu button[data-sec="'+sec+'"]')); setHover(null); tick(988); sweep();
-  if(diveCall){ diveCall.kill(); diveCall = null; } document.body.classList.remove('diving','scrfull','rdive'); document.body.classList.toggle('scrmode', sec==='research' && scrMode()); if(sec==='research' && renderer){ document.body.classList.add('rdive'); diveCall = gsap.delayedCall(RM ? 0 : .95, dive); } if(sec!=='research') $('#p-research').style.transform = '';
+  current = sec; if(!wasOpen) lastFocus = getComputedStyle($('#menuBtn')).display !== 'none' ? $('#menuBtn') : (document.activeElement && document.activeElement !== document.body ? document.activeElement : $('.menu button[data-sec="'+sec+'"]')); setHover(null); tick(988); sweep();
+  if(diveCall){ diveCall.kill(); diveCall = null; } document.body.classList.remove('diving','scrfull','rdive'); document.body.classList.toggle('scrmode', sec==='research' && scrMode()); if(sec==='research' && renderer){ document.body.classList.add('rdive'); diveCall = gsap.delayedCall(RM ? 0 : .6, dive); } if(sec!=='research') $('#p-research').style.transform = '';
   bcMark(sec); document.body.classList.remove('thint'); bcStop();
   document.body.classList.add('open', 'sec-'+sec);
   let shot = SHOTS[sec]; const asp = innerWidth/innerHeight;
@@ -1008,9 +1045,9 @@ function open(sec, fromHash){
   const p = $('#p-'+sec); p.classList.add('on');
   setTimeout(() => { p.querySelectorAll('[data-scroll]').forEach(moreCheck); }, 900); p.querySelectorAll('[data-scroll]').forEach(el => { el.scrollTop = 0; });
   setTimeout(() => { (p.querySelector('a,button') || $('#esc')).focus({ preventScroll:true }); }, 60);
-  if(!fromHash) history.replaceState(null, '', '#'+sec);
+  if(!fromHash){ if(history.state && history.state.sp) history.replaceState(history.state, '', '#'+sec); else history.pushState({ sp:1 }, '', '#'+sec); }
 }
-function closePanel(swap){
+function closePanel(swap, fromNav){
   if(!current) return;
   const sec = current;
   $('#p-'+sec).classList.remove('on'); document.body.classList.remove('sec-'+sec);
@@ -1019,7 +1056,7 @@ function closePanel(swap){
   if(swap) return;
   if(diveCall){ diveCall.kill(); diveCall = null; } document.body.classList.remove('open','scrmode','diving','scrfull','rdive'); $('#p-research').style.transform = ''; $('#toast').setAttribute('aria-hidden','true');
   lights(.32,4,1,1,1); fly(HOME, .95); tick(659); sweep();
-  history.replaceState(null, '', location.pathname + location.search);
+  if(!fromNav){ if(history.state && history.state.sp) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
   if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
   if(COARSE) bcResume(1000);
 }
@@ -1034,7 +1071,7 @@ addEventListener('keydown', (e) => {
   if(e.shiftKey && (i <= 0)){ f[f.length-1].focus(); e.preventDefault(); } else if(!e.shiftKey && (i === f.length-1 || i < 0)){ f[0].focus(); e.preventDefault(); }
 });
 addEventListener('keydown', (e) => { if(e.key==='Escape'){ if(document.body.classList.contains('menu-open')) return menuOpen(false); closePanel(); } });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if(SECS.includes(h) && h!==current) open(h, true); else if(!h && current) closePanel(); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if(SECS.includes(h) && h!==current) open(h, true); else if(!h && current) closePanel(false, true); });
 
 function moreCheck(el){ el.classList.toggle('more', el.scrollTop + el.clientHeight < el.scrollHeight - 6); }
 $$('[data-scroll]').forEach(el => el.addEventListener('scroll', () => moreCheck(el), { passive:true }));
@@ -1044,12 +1081,13 @@ function moon(){
   const now = new Date(), syn = 29.530588853, ref = Date.UTC(2000,0,6,18,14);
   const age = (((now - ref)/86400000) % syn + syn) % syn, p = age/syn;
   const DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  $('#cMD').textContent = (now.getMonth()+1)+'/'+String(now.getDate()).padStart(2,'0');
-  $('#cDow').textContent = DOW[now.getDay()];
-  $('#cTime').textContent = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' TOKYO';
+  const tk = new Date(now.getTime() + (now.getTimezoneOffset() + 540)*60000);
+  $('#cMD').textContent = (tk.getMonth()+1)+'/'+String(tk.getDate()).padStart(2,'0');
+  $('#cDow').textContent = DOW[tk.getDay()];
+  $('#cTime').textContent = String(tk.getHours()).padStart(2,'0')+':'+String(tk.getMinutes()).padStart(2,'0')+' TOKYO';
   const names = [['NEW MOON','新月'],['WAXING CRESCENT','三日月'],['FIRST QUARTER','上弦の月'],['WAXING GIBBOUS','十三夜月'],['FULL MOON','満月'],['WANING GIBBOUS','寝待月'],['LAST QUARTER','下弦の月'],['WANING CRESCENT','有明月']];
   const idx = Math.floor((p*8)+.5) % 8; const en = document.body.classList.contains('lang-en');
-  $('#cPh').textContent = en ? names[idx][0] : names[idx][1] + ' · ' + age.toFixed(1);
+  $('#cPh').textContent = names[idx][en ? 0 : 1] + ' · ' + age.toFixed(1);
   const r = 10, k = Math.cos(2*Math.PI*p), waxing = p < .5;
   const rx = Math.abs(k*r).toFixed(2), s1 = waxing ? 1 : 0;
   const sweepIn = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
@@ -1078,7 +1116,7 @@ function dive(){
   document.body.classList.add('diving'); tick(523, .25);
   if(tw) tw.kill();
   const shot = diveShot(), p0 = camera.position.clone(), t0 = target.clone(), o = { k:0 };
-  tw = gsap.to(o, { k:1, duration:RM ? 0 : .95, ease:'power3.in', onUpdate:() => { camera.position.lerpVectors(p0, shot.p, o.k); target.lerpVectors(t0, shot.t, o.k); },
+  tw = gsap.to(o, { k:1, duration:RM ? 0 : .75, ease:'power2.in', onUpdate:() => { camera.position.lerpVectors(p0, shot.p, o.k); target.lerpVectors(t0, shot.t, o.k); },
     onComplete:() => { if(current !== 'research') return; document.body.classList.remove('diving','rdive'); document.body.classList.add('scrfull'); const g = $('#p-research [data-scroll]'); if(g) g.scrollTop = 0; } });
 }
 function placeScreen(){
@@ -1125,7 +1163,7 @@ function resize(){
 addEventListener('resize', resize); if(window.visualViewport) visualViewport.addEventListener('resize', resize); resize();
 
 let touched = false;
-let first = true, cx = 0, cy = 0, last = 0, fAcc = 0, fN = 0, good = 0;
+let lowFx = false, first = true, cx = 0, cy = 0, last = 0, fAcc = 0, fN = 0, good = 0;
 function setDPR(){ renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); composer.setSize(innerWidth, innerHeight); }
 function loop(ts){
   requestAnimationFrame(loop);
@@ -1148,6 +1186,7 @@ function loop(ts){
   fAcc += dt; fN++;
   if(fAcc >= 3){ const avg = fAcc/fN; fAcc = 0; fN = 0;
     if(avg > .027 && DPR > 1){ DPR = Math.max(1, DPR - .25); good = 0; setDPR(); }
+    else if(avg > .04 && DPR > .75){ DPR = .75; good = 0; setDPR(); lowFx = true; dust.visible = false; }
     else if(avg < .0125 && DPR < DPR_MAX){ if(++good >= 5){ DPR = Math.min(DPR_MAX, DPR + .25); good = 0; setDPR(); } } else good = 0; }
   if(first){ first = false; setTimeout(() => $('#loader').classList.add('done'), RM ? 0 : 500); if(COARSE) setTimeout(() => { if(!current) bcStart(); }, 1500); }
 }
@@ -1155,7 +1194,7 @@ if(renderer){ requestAnimationFrame(loop); setTimeout(() => $('#loader').classLi
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.body.classList.add('nogl'); $('#loader').classList.add('done'); });
 } else setTimeout(() => $('#loader').classList.add('done'), 300);
 /* canvas textures that use web fonts: redraw once the fonts are ready */
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { TEX_REDRAW.forEach(f => f()); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { TEX_REDRAW.forEach(f => f()); buildSky(); });
 const h0 = location.hash.slice(1); if(SECS.includes(h0)) setTimeout(() => open(h0, true), 600);
 }
 </script>
@@ -1179,7 +1218,7 @@ body.scrfull #p-research .rflow b{font-size:16.5px}
 body.scrfull #p-research .rflow small{color:rgba(232,236,245,.84);font-size:14.5px;line-height:1.75}
 body.scrfull #p-research .rc h3 small{color:rgba(232,236,245,.74)}
 body.scrfull #p-research .lnk{color:var(--mist)}
-.scrhint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(5,8,20,.78);border:1px solid rgba(124,151,255,.35);padding:8px 14px 10px;font:300 11px "DM Mono",monospace;letter-spacing:.22em;color:rgba(232,236,245,.85);pointer-events:none}
+.scrhint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(5,8,20,.78);border:1px solid rgba(124,151,255,.35);padding:8px 14px 10px;font:300 11px "DM Mono","Noto Sans JP",monospace;letter-spacing:.22em;color:rgba(232,236,245,.85);pointer-events:none}
 .scrhint::after{content:"";width:10px;height:10px;border-right:1.5px solid #9DB4FF;border-bottom:1.5px solid #9DB4FF;transform:rotate(45deg)}
 body.scrfull #p-research.on .scrhint{display:flex}
 body.scrfull #p-research.on .scrhint.hide{display:none}
@@ -1188,22 +1227,22 @@ body.scrfull #p-research.on .scrhint.hide{display:none}
 .scrhint{bottom:calc(78px + env(safe-area-inset-bottom))}
 #p-this-site{left:12px;right:auto;top:calc(60px + env(safe-area-inset-top));bottom:auto;width:min(252px,66vw);transform:translateY(-10px)}
 #p-this-site.on{transform:none}
-#p-this-site>.glass{background:linear-gradient(180deg,rgba(10,14,26,.98),rgba(6,9,18,.98));-webkit-backdrop-filter:none;backdrop-filter:none;max-height:34dvh;padding:14px 16px 12px;scrollbar-width:thin;scrollbar-color:rgba(124,151,255,.55) transparent}
+#p-this-site>.glass{background:linear-gradient(180deg,rgba(10,14,26,.98),rgba(6,9,18,.98));-webkit-backdrop-filter:none;backdrop-filter:none;max-height:46dvh;padding:14px 16px 12px;scrollbar-width:thin;scrollbar-color:rgba(124,151,255,.55) transparent}
 #p-this-site>.glass::-webkit-scrollbar{width:6px}
 #p-this-site>.glass::-webkit-scrollbar-thumb{background:rgba(124,151,255,.45);border-radius:3px}
 #p-this-site .hd h2{font-size:24px}
 #p-this-site .sub{display:block;font-size:12.5px;line-height:1.65;color:rgba(232,236,245,.88);margin:0 0 4px}
 .cfg .r{grid-template-columns:52px minmax(0,1fr);gap:8px;padding:7px 0}
-.cfg .r span:first-child{font-size:10px;color:#9DB4FF}
+.cfg .r span:first-child{font-size:10.5px;color:#9DB4FF}
 .cfg .r span:last-child{font-size:13px;line-height:1.55;color:var(--mist)}
 #p-this-site .lnk{margin-top:10px!important}
-#p-this-site .meta{font-size:10px}
+#p-this-site .meta{font-size:11px}
 .dbg{font-size:10.5px;padding:4px 9px;background:rgba(5,8,20,.92);border-color:rgba(124,151,255,.55);transform:translateY(-26px)}
 .dbg::before{width:14px;left:-16px;background:#9DB4FF}
 .orbit{display:none}
 /* ===== v7: HOBBIES mobile ===== */
 #p-hobbies{background:linear-gradient(180deg,rgba(4,6,16,.55),rgba(4,6,16,.32) 42%,rgba(4,6,16,.84))}
-#p-hobbies .lb span{color:rgba(238,241,248,.94);font-size:13.5px;line-height:1.75;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+#p-hobbies .lb span{color:rgba(238,241,248,.94);font-size:14px;line-height:1.75;text-shadow:0 1px 10px rgba(0,0,0,.85)}
 #p-hobbies .lb b{font-size:23px;text-shadow:0 1px 10px rgba(0,0,0,.85)}
 #p-hobbies .hd h2{text-shadow:0 2px 14px rgba(0,0,0,.8)}
 /* RESEARCH mobile serif sizes */
