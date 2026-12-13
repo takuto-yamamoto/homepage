@@ -132,15 +132,18 @@ body.thint #beacons{opacity:1}body.open #beacons,body.menu-open #beacons{opacity
 @keyframes bcr{0%{transform:scale(.35);opacity:0}12%{opacity:.55}55%{transform:scale(3.1);opacity:0}100%{transform:scale(3.1);opacity:0}}
 #beacons.rm .bc.on i::before{animation:none;transform:scale(1.5);opacity:.45}
 #beacons.rm .bc.on i::after{display:none}
-/* once every desk object has been opened, the same ripple moves to Vision in the menu */
-.menu .vbc{position:absolute;right:-4px;top:50%;width:26px;height:26px;margin-top:-13px;pointer-events:none;opacity:0;transition:opacity .4s}
+/* once every desk object has been opened, the ripple moves on: first on MENU
+   (while nothing is open), then on Vision once the menu is open */
+.menu .vbc{position:absolute;right:-34px;top:50%;width:22px;height:22px;margin-top:-11px;pointer-events:none;opacity:0;transition:opacity .4s}
 .menu .vbc::before,.menu .vbc::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(92,214,255,.55);opacity:0}
-body.vnext .menu .vbc{opacity:1}
-body.vnext .menu .vbc::before{animation:bcr 3.8s cubic-bezier(.25,.55,.35,1) infinite}
-body.vnext .menu .vbc::after{animation:bcr 3.8s cubic-bezier(.25,.55,.35,1) 1.9s infinite}
+body.vnext:not(.open) .menu .vbc{opacity:1}
+body.vnext:not(.open) .menu .vbc::before{animation:bcr 3.8s cubic-bezier(.25,.55,.35,1) infinite}
+body.vnext:not(.open) .menu .vbc::after{animation:bcr 3.8s cubic-bezier(.25,.55,.35,1) 1.9s infinite}
 body.vnext .menu button[data-sec="vision"] .w{color:rgba(232,236,245,.95)}
-body.open .menu .vbc{opacity:0}
-@media (prefers-reduced-motion:reduce){body.vnext .menu .vbc::before{animation:none;transform:scale(1.5);opacity:.45}body.vnext .menu .vbc::after{display:none}}
+/* the MENU button is a clipped slab, so its ripple is a soft pulse of the slab itself */
+@keyframes menupulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+body.vnext:not(.open):not(.menu-open) .menubtn{animation:menupulse 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body.vnext .menu .vbc::before{animation:none;transform:scale(1.5);opacity:.45}body.vnext .menu .vbc::after{display:none}body.vnext .menubtn{animation:none;filter:brightness(1.25)}}
 .tip{position:fixed;left:0;top:0;z-index:12;pointer-events:none;will-change:transform;font:600 italic 18px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#06102E;padding:2px 16px 2px 12px;background:linear-gradient(90deg,var(--cy),#A8E9FF);clip-path:polygon(3% 0,100% 0,96% 100%,0 100%);transform:translate3d(-999px,-999px,0);opacity:0;transition:opacity .2s}
 .tip.on{opacity:1}
 </style>
